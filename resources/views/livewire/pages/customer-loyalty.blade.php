@@ -97,6 +97,8 @@
                                             @endif
                                         </div>
                                         <div class="mt-0.5 text-[11px] text-slate-500">
+                                            <span class="font-semibold text-slate-600">{{ $pg->branch?->name ?? 'Semua Cabang' }}</span>
+                                            <span>•</span>
                                             @if($pg->starts_at || $pg->ends_at)
                                                 {{ $pg->starts_at?->format('d M Y') ?? '...' }} – {{ $pg->ends_at?->format('d M Y') ?? '...' }}
                                             @else
@@ -114,6 +116,14 @@
                     <form wire:submit="createEvent" class="flex flex-wrap items-end gap-2 border-t border-slate-100 pt-3">
                         <div class="flex-1 min-w-[160px]">
                             <input type="text" wire:model="newEventName" required placeholder="Nama Event Baru (cth: Promo Ramadhan)" class="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs">
+                        </div>
+                        <div>
+                            <select wire:model="newEventBranchId" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                <option value="">Semua Cabang</option>
+                                @foreach($branches as $br)
+                                    <option value="{{ $br->id }}">{{ $br->name }}</option>
+                                @endforeach
+                            </select>
                         </div>
                         <div>
                             <input type="date" wire:model="newEventStartsAt" placeholder="Mulai" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs">

@@ -50,6 +50,10 @@ class CustomerLoyalty extends Component
 
     public ?string $newEventEndsAt = null;
 
+    public ?int $newEventBranchId = null;
+
+    public ?int $eventBranchId = null;
+
     // Redeem form
     public ?int $redeemCustomerId = null;
 
@@ -62,6 +66,7 @@ class CustomerLoyalty extends Component
         $program = LoyaltyProgram::query()->where('tenant_id', $ctx->tenantId())->latest('id')->first();
         if ($program) {
             $this->selectedProgramId = $program->id;
+            $this->eventBranchId = $program->branch_id;
             $this->eventStartsAt = $program->starts_at?->format('Y-m-d');
             $this->eventEndsAt = $program->ends_at?->format('Y-m-d');
         }
@@ -212,6 +217,7 @@ class CustomerLoyalty extends Component
 
         $program = LoyaltyProgram::query()->create([
             'tenant_id' => $ctx->tenantId(),
+            'branch_id' => $this->newEventBranchId ?: null,
             'name' => $this->newEventName,
             'type' => 'points',
             'target_amount' => 10000,
@@ -221,9 +227,11 @@ class CustomerLoyalty extends Component
         ]);
 
         $this->selectedProgramId = $program->id;
+        $this->eventBranchId = $program->branch_id;
         $this->eventStartsAt = $program->starts_at?->format('Y-m-d');
         $this->eventEndsAt = $program->ends_at?->format('Y-m-d');
         $this->newEventName = '';
+        $this->newEventBranchId = null;
         $this->newEventStartsAt = null;
         $this->newEventEndsAt = null;
 
@@ -307,11 +315,12 @@ class CustomerLoyalty extends Component
         $tenant = $ctx->tenant();
         $tenantId = $tenant?->id;
         $loyaltyEnabled = $subscriptionGuard->hasFeature($tenant, 'loyalty_module', false);
-        $programs = LoyaltyProgram::query()->with('rewards.product')->where('tenant_id', $tenantId)->latest('id')->get();
+        $programs = LoyaltyProgram::query()->with(['rewards.product', 'branch'])->where('tenant_id', $tenantId)->latest('id')->get();
         $program = $this->selectedProgramId
             ? ($programs->firstWhere('id', $this->selectedProgramId) ?? $programs->first())
             : $programs->first();
-        $activeProgram = $programs->first(fn (LoyaltyProgram $p): bool => $p->isCurrentlyRunning());
+        $activeProgram = $programs->first(fn (LoyaltyProgram $p): bool => $p->isCurrentlyRunning() && $p->appliesToBranch($ctx->branchId()));
+        $branches = \App\Models\Branch::query()->where('tenant_id', $tenantId)->where('is_active', true)->orderBy('name')->get(['id', 'name']);
 
         $customers = Customer::query()
             ->when(
@@ -341,6 +350,7 @@ class CustomerLoyalty extends Component
             'customers' => $customers,
             'program' => $program,
             'programs' => $programs,
+            'branches' => $branches,
             'products' => $products,
             'transactions' => $transactions,
             'redemptions' => $redemptions,
