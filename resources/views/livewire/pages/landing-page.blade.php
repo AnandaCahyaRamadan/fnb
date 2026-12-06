@@ -65,19 +65,19 @@
                 <a href="#faq" class="hover:text-slate-900 transition-colors">FAQ</a>
             </nav>
 
-            <div class="flex items-center gap-2.5">
+            <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
                 @if (auth()->user())
                     <a href="{{ auth()->user()->is_super_admin ? route('saas.admin') : route('dashboard') }}"
-                        class="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 transition-colors">
+                        class="whitespace-nowrap rounded-lg bg-orange-600 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-semibold text-white hover:bg-orange-700 transition-colors">
                         Buka Dashboard
                     </a>
                 @else
                     <a href="{{ route('login') }}"
-                        class="rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+                        class="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs sm:px-3.5 sm:py-2 sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
                         Masuk
                     </a>
                     <a href="{{ route('register') }}"
-                        class="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 transition-colors">
+                        class="whitespace-nowrap rounded-lg bg-orange-600 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-semibold text-white hover:bg-orange-700 transition-colors">
                         Daftar Gratis
                     </a>
                 @endif
