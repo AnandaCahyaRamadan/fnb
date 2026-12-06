@@ -27,6 +27,19 @@
         </div>
     </div>
 
+    <!-- Date Filter Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Filter Tanggal</span>
+        <div class="flex flex-wrap items-center gap-2">
+            <input type="date" wire:model.live="dateFrom" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-orange-500 focus:outline-none">
+            <span class="text-xs text-slate-400">s/d</span>
+            <input type="date" wire:model.live="dateTo" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-orange-500 focus:outline-none">
+            @if($dateFrom || $dateTo)
+                <button type="button" wire:click="resetDates" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Semua</button>
+            @endif
+        </div>
+    </div>
+
     <!-- KPI Cards -->
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors">

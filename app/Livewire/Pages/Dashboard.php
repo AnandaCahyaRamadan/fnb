@@ -16,6 +16,22 @@ use Livewire\Component;
 #[Title('Dashboard — SajiPOS')]
 class Dashboard extends Component
 {
+    public ?string $dateFrom = null;
+
+    public ?string $dateTo = null;
+
+    public function mount(): void
+    {
+        $this->dateFrom = now()->startOfMonth()->format('Y-m-d');
+        $this->dateTo = now()->format('Y-m-d');
+    }
+
+    public function resetDates(): void
+    {
+        $this->dateFrom = null;
+        $this->dateTo = null;
+    }
+
     public function render(TenantContextService $ctx)
     {
         $tenant = $ctx->tenant();
@@ -24,6 +40,8 @@ class Dashboard extends Component
         $todayOrdersQuery = Order::query()
             ->where('tenant_id', $tenant?->id)
             ->when($branch, fn ($q) => $q->where('branch_id', $branch->id))
+            ->when($this->dateFrom, fn ($q) => $q->whereDate('ordered_at', '>=', $this->dateFrom))
+            ->when($this->dateTo, fn ($q) => $q->whereDate('ordered_at', '<=', $this->dateTo))
             ->where('status', 'completed');
 
         $totalRevenue = (float) (clone $todayOrdersQuery)->sum('total');
@@ -33,6 +51,8 @@ class Dashboard extends Component
             ->whereHas('order', function ($q) use ($tenant, $branch): void {
                 $q->where('tenant_id', $tenant?->id)
                     ->when($branch, fn ($b) => $b->where('branch_id', $branch->id))
+                    ->when($this->dateFrom, fn ($b) => $b->whereDate('ordered_at', '>=', $this->dateFrom))
+                    ->when($this->dateTo, fn ($b) => $b->whereDate('ordered_at', '<=', $this->dateTo))
                     ->where('status', 'completed');
             })
             ->sum('total_cost');
