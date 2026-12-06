@@ -62,7 +62,12 @@
                                 @endif
                                 <div class="p-4 pb-0">
                                     <div class="flex items-center justify-between gap-2">
-                                        <span class="truncate rounded-md bg-orange-50 px-2 py-0.5 text-[10px] font-bold text-orange-700">{{ $product->category?->name ?? 'Menu' }}</span>
+                                        <div class="flex items-center gap-1.5 min-w-0">
+                                            <span class="truncate rounded-md bg-orange-50 px-2 py-0.5 text-[10px] font-bold text-orange-700">{{ $product->category?->name ?? 'Menu' }}</span>
+                                            @if($product->earns_loyalty_point)
+                                                <span class="shrink-0 rounded-md bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 border border-amber-200">+1 Poin</span>
+                                            @endif
+                                        </div>
                                         @if($product->variants->isNotEmpty())
                                             <span class="shrink-0 text-[10px] font-medium text-slate-400">{{ $product->variants->count() }} varian</span>
                                         @endif

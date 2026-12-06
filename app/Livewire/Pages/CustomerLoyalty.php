@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Pages;
 
+use App\Models\Branch;
 use App\Models\Customer;
 use App\Models\LoyaltyProgram;
 use App\Models\LoyaltyTransaction;
@@ -215,7 +216,7 @@ class CustomerLoyalty extends Component
             'newEventEndsAt' => ['nullable', 'date', 'after_or_equal:newEventStartsAt'],
         ]);
 
-        $isOwner = $ctx->roleSlug() === 'owner';
+        $isOwner = strtolower($ctx->activeRoleName()) === 'owner';
         $program = LoyaltyProgram::query()->create([
             'tenant_id' => $ctx->tenantId(),
             'branch_id' => $isOwner ? ($this->newEventBranchId ?: null) : $ctx->branchId(),
@@ -321,7 +322,7 @@ class CustomerLoyalty extends Component
             ? ($programs->firstWhere('id', $this->selectedProgramId) ?? $programs->first())
             : $programs->first();
         $activeProgram = $programs->first(fn (LoyaltyProgram $p): bool => $p->isCurrentlyRunning() && $p->appliesToBranch($ctx->branchId()));
-        $branches = \App\Models\Branch::query()->where('tenant_id', $tenantId)->where('is_active', true)->orderBy('name')->get(['id', 'name']);
+        $branches = Branch::query()->where('tenant_id', $tenantId)->where('is_active', true)->orderBy('name')->get(['id', 'name']);
 
         $customers = Customer::query()
             ->when(
@@ -356,7 +357,7 @@ class CustomerLoyalty extends Component
             'transactions' => $transactions,
             'redemptions' => $redemptions,
             'loyaltyEnabled' => $loyaltyEnabled,
-            'isOwner' => $ctx->roleSlug() === 'owner',
+            'isOwner' => strtolower($ctx->activeRoleName()) === 'owner',
         ]);
     }
 }

@@ -34,6 +34,8 @@ class CatalogManager extends Component
 
     public float|string|null $prodPrice = 0;
 
+    public bool $prodEarnsPoint = true;
+
     public string $prodDesc = '';
 
     public bool $prodTrackStock = true;
@@ -48,6 +50,8 @@ class CatalogManager extends Component
     public ?int $editProdCategoryId = null;
 
     public float|string|null $editProdPrice = 0;
+
+    public bool $editProdEarnsPoint = true;
 
     public string $editProdDesc = '';
 
@@ -118,6 +122,7 @@ class CatalogManager extends Component
             'image_path' => $imagePath,
             'description' => $this->prodDesc ?: null,
             'base_price' => $this->prodPrice,
+            'earns_loyalty_point' => $this->prodEarnsPoint,
             'track_stock' => $this->prodTrackStock,
             'is_active' => true,
         ]);
@@ -126,6 +131,7 @@ class CatalogManager extends Component
         $this->prodName = '';
         $this->prodSku = '';
         $this->prodPrice = 0;
+        $this->prodEarnsPoint = true;
         $this->prodDesc = '';
         $this->prodImage = null;
         $msg = 'Produk berhasil dibuat. Anda dapat menambahkan varian, addon, dan resep.';
@@ -141,6 +147,7 @@ class CatalogManager extends Component
         $this->editProdSku = $product->sku;
         $this->editProdCategoryId = $product->category_id;
         $this->editProdPrice = (float) $product->base_price;
+        $this->editProdEarnsPoint = (bool) $product->earns_loyalty_point;
         $this->editProdDesc = $product->description ?? '';
         $this->editProdTrackStock = (bool) $product->track_stock;
         $this->editProdImage = null;
@@ -178,6 +185,7 @@ class CatalogManager extends Component
             'image_path' => $imagePath,
             'description' => $this->editProdDesc ?: null,
             'base_price' => $this->editProdPrice,
+            'earns_loyalty_point' => $this->editProdEarnsPoint,
             'track_stock' => $this->editProdTrackStock,
         ]);
 

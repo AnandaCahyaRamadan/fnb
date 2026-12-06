@@ -78,6 +78,10 @@
                             <label class="mb-1 block text-xs font-semibold text-slate-600">Harga Dasar</label>
                             <input type="number" wire:model="prodPrice" required min="0" placeholder="Contoh: 22000" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
                         </div>
+                        <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 pt-1">
+                            <input type="checkbox" wire:model="prodEarnsPoint" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                            <span>Pembelian menu ini dapat poin loyalty</span>
+                        </label>
                     </div>
                     <div>
                         <label class="mb-1 block text-xs font-semibold text-slate-600">Kategori</label>
@@ -153,6 +157,10 @@
                 <div>
                     <label class="mb-1 block text-xs font-semibold text-slate-600">Harga Dasar (Rp)</label>
                     <input type="number" wire:model="editProdPrice" required min="0" placeholder="Harga jual" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+                        <input type="checkbox" wire:model="editProdEarnsPoint" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                        <span>Dapat poin loyalty</span>
+                    </label>
                 </div>
                 <div class="sm:col-span-2">
                     <label class="mb-1 block text-xs font-semibold text-slate-600">Deskripsi</label>

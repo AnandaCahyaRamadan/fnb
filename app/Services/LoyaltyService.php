@@ -49,16 +49,21 @@ class LoyaltyService
             ->where('is_active', true)
             ->latest('id')
             ->get()
-            ->first(fn (LoyaltyProgram $p): bool => $p->isCurrentlyRunning());
+            ->first(fn (LoyaltyProgram $p): bool => $p->isCurrentlyRunning() && $p->appliesToBranch($order->branch_id));
 
-        if (! $program || $program->target_amount <= 0) {
+        if (! $program) {
             return null;
         }
 
-        $earned = (int) floor((float) $order->total / $program->target_amount);
-        if ($earned <= 0) {
+        $hasEligibleProduct = $order->items()
+            ->whereHas('product', fn ($q) => $q->where('earns_loyalty_point', true))
+            ->exists();
+
+        if (! $hasEligibleProduct) {
             return null;
         }
+
+        $earned = 1;
 
         return LoyaltyTransaction::query()->create([
             'customer_id' => $customer->id,

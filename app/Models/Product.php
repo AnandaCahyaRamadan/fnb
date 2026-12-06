@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['tenant_id', 'category_id', 'name', 'sku', 'image_key', 'image_path', 'description', 'base_price', 'track_stock', 'is_active'])]
+#[Fillable(['tenant_id', 'category_id', 'name', 'sku', 'image_key', 'image_path', 'description', 'base_price', 'track_stock', 'is_active', 'earns_loyalty_point'])]
 class Product extends Model
 {
     protected function casts(): array
@@ -17,6 +17,7 @@ class Product extends Model
             'base_price' => 'decimal:2',
             'track_stock' => 'boolean',
             'is_active' => 'boolean',
+            'earns_loyalty_point' => 'boolean',
         ];
     }
 
