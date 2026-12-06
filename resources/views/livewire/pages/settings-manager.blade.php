@@ -1,0 +1,265 @@
+<div class="space-y-6">
+    @if($errorMessage)
+        <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">{{ $errorMessage }}</div>
+    @endif
+
+    <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+        <button type="button" wire:click="$set('tab', 'branches')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'branches' ? 'bg-orange-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Cabang ({{ $branches->count() }})</button>
+        <button type="button" wire:click="$set('tab', 'staff')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'staff' ? 'bg-orange-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Staf &amp; Role RBAC</button>
+        <button type="button" wire:click="$set('tab', 'config')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'config' ? 'bg-orange-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Pengaturan Pajak, QRIS &amp; Stok</button>
+    </div>
+
+    @if($tab === 'branches')
+        <div class="grid gap-6 lg:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-2">
+                <h3 class="mb-4 text-base font-bold text-slate-900">Daftar Cabang &amp; Domain {{ $tenant?->name }}</h3>
+                <div class="space-y-3">
+                    @foreach($branches as $b)
+                        <div class="rounded-xl border border-slate-100 bg-slate-50 p-4 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-sm font-bold text-slate-900">{{ $b->name }} <span class="ml-1 rounded-md bg-orange-100 px-2 py-0.5 text-[11px] text-orange-700">{{ $b->code }}</span></div>
+                                    <div class="text-xs text-slate-500">{{ $b->address ?? 'Belum ada alamat' }}</div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    @if($tenant)
+                                        <a href="{{ route('storefront.branch', ['tenantSlug' => $tenant->slug, 'branchCode' => $b->code]) }}" target="_blank" class="rounded-lg border border-orange-200 bg-white px-2.5 py-1 text-xs font-bold text-orange-700 hover:bg-orange-50">Buka Storefront ↗</a>
+                                    @endif
+                                    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $b->is_default ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600' }}">
+                                        {{ $b->is_default ? 'Cabang Utama' : 'Cabang' }}
+                                    </span>
+                                    @if(! $b->is_default)
+                                        <button type="button" wire:click="deleteBranch({{ $b->id }})" data-swal-confirm="Hapus cabang {{ $b->name }}?" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Hapus</button>
+                                    @endif
+                                </div>
+                            </div>
+                            @if($b->domains->isNotEmpty())
+                                <div class="flex flex-wrap gap-1.5 border-t border-slate-200/70 pt-2">
+                                    @foreach($b->domains as $dom)
+                                        @php
+                                            $port = request()->getPort();
+                                            $portSuffix = ($port && ! in_array($port, [80, 443], true)) ? ':'.$port : '';
+                                        @endphp
+                                        <div class="inline-flex items-center gap-1.5 rounded-lg border {{ $dom->is_active ? 'border-emerald-200 bg-white' : 'border-slate-200 bg-slate-100 opacity-60' }} px-2.5 py-1 text-xs">
+                                            <a href="{{ request()->getScheme() }}://{{ $dom->domain }}{{ $portSuffix }}" target="_blank" class="font-mono font-bold text-slate-800 hover:text-orange-600">
+                                                {{ $dom->domain }} ↗
+                                            </a>
+                                            <span class="text-[10px] font-semibold {{ $dom->is_active ? 'text-emerald-600' : 'text-slate-500' }}">
+                                                ({{ $dom->is_active ? 'aktif' : 'nonaktif' }})
+                                            </span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @else
+                                <div class="border-t border-slate-200/70 pt-2 text-[11px] text-slate-500">
+                                    Belum ada domain terdaftar (aktivasi domain cabang hanya melalui Admin SaaS).
+                                </div>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+            <div class="space-y-6">
+                <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                    <h3 class="mb-3 text-base font-bold text-slate-900">Tambah Cabang Baru</h3>
+                    <form wire:submit="createBranch" class="space-y-3">
+                        <input type="text" wire:model="branchName" required placeholder="Nama Cabang (cth: Cabang Malang)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                        <input type="text" wire:model="branchCode" required placeholder="Kode Cabang (cth: MLG01)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm uppercase">
+                        <input type="text" wire:model="branchAddress" placeholder="Alamat lengkap" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                        <button type="submit" class="w-full rounded-xl bg-orange-600 py-2.5 text-xs font-bold text-white hover:bg-orange-700">Tambah Cabang</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    @elseif($tab === 'staff')
+        <div class="grid gap-6 lg:grid-cols-3">
+            <div class="space-y-6 lg:col-span-2">
+                <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                    <h3 class="mb-3 text-base font-bold text-slate-900">Daftar Staf &amp; Cakupan Cabang</h3>
+                    <div class="divide-y divide-slate-100 text-sm">
+                        @foreach($staffRoles as $ur)
+                            <div class="flex items-center justify-between py-2.5">
+                                <div>
+                                    <div class="font-bold text-slate-900">{{ $ur->user->name }}</div>
+                                    <div class="text-xs text-slate-500">{{ $ur->user->email }}</div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="text-right">
+                                        <span class="rounded-lg bg-orange-50 px-2.5 py-0.5 text-xs font-bold text-orange-700">{{ $ur->role->name }}</span>
+                                        <div class="mt-0.5 text-[11px] text-slate-400">{{ $ur->branch?->name ?? 'Semua Cabang Tenant' }}</div>
+                                    </div>
+                                    @if(!($ur->user_id === auth()->id() && $ur->role->name === 'Owner'))
+                                        <button type="button" wire:click="removeStaffRole({{ $ur->id }})" wire:confirm="Cabut penugasan role {{ $ur->role->name }} dari {{ $ur->user->name }}?" class="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Cabut</button>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Matriks Role &amp; Permissions ({{ $tenant?->name }})</h3>
+                            <p class="text-xs text-slate-500">Centang hak akses untuk mengatur menu sidebar dan izin akses masing-masing role di tenant ini.</p>
+                        </div>
+                        <button type="button" wire:click="openCreateRoleModal" class="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800">+ Buat Role Baru</button>
+                    </div>
+                    <div class="space-y-3">
+                        @foreach($roles as $role)
+                            <div class="rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+                                <div class="flex items-center justify-between">
+                                    <div class="text-xs font-extrabold text-slate-900">{{ $role->name }}</div>
+                                    @if($role->name === 'Owner')
+                                        <span class="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">Akses Penuh</span>
+                                    @else
+                                        <button type="button" wire:click="deleteRole({{ $role->id }})" wire:confirm="Hapus role {{ $role->name }} secara permanen?" class="rounded-lg border border-rose-200 bg-white px-2.5 py-1 text-[11px] font-bold text-rose-600 hover:bg-rose-50">
+                                            Hapus Role
+                                        </button>
+                                    @endif
+                                </div>
+                                <div class="mt-2.5 grid gap-1.5 sm:grid-cols-2">
+                                    @foreach($allPermissions as $perm)
+                                        @php $hasPerm = $role->name === 'Owner' || $role->permissions->contains('id', $perm->id); @endphp
+                                        <label class="flex items-center gap-2 rounded-lg bg-white border border-slate-200/80 px-2.5 py-1.5 text-[11px] {{ $role->name === 'Owner' ? 'opacity-70' : 'cursor-pointer hover:border-orange-300' }}">
+                                            <input type="checkbox"
+                                                   @checked($hasPerm)
+                                                   @disabled($role->name === 'Owner')
+                                                   wire:click="toggleRolePermission({{ $role->id }}, {{ $perm->id }})"
+                                                   class="rounded text-orange-600">
+                                            <span class="font-medium text-slate-700">{{ $perm->display_name }}</span>
+                                        </label>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 h-fit">
+                <h3 class="mb-3 text-base font-bold text-slate-900">Undang / Tambah Staf</h3>
+                <form wire:submit="addStaff" class="space-y-3">
+                    <input type="text" wire:model="staffName" required placeholder="Nama Lengkap" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                    <input type="email" wire:model="staffEmail" required placeholder="Email Login" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                    <input type="text" wire:model="staffPhone" placeholder="No. HP" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                    <input type="password" wire:model="staffPassword" required placeholder="Password awal" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                    <select wire:model="staffRoleId" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+                        <option value="">Pilih Role...</option>
+                        @foreach($roles as $role)
+                            <option value="{{ $role->id }}">{{ $role->name }}</option>
+                        @endforeach
+                    </select>
+                    <select wire:model="staffBranchId" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+                        <option value="">Akses Semua Cabang</option>
+                        @foreach($branches as $b)
+                            <option value="{{ $b->id }}">Khusus {{ $b->name }}</option>
+                        @endforeach
+                    </select>
+                    <button type="submit" class="w-full rounded-xl bg-orange-600 py-2.5 text-xs font-bold text-white hover:bg-orange-700">Simpan Staf</button>
+                </form>
+            </div>
+        </div>
+    @else
+        <form wire:submit="saveSettings" class="grid gap-6 lg:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 h-fit">
+                <h3 class="text-base font-bold text-slate-900">Pengaturan Bisnis &amp; Operasional Cabang</h3>
+                <div>
+                    <label class="mb-1 block text-xs font-semibold text-slate-600">Tarif Pajak PB1 / PPN (%)</label>
+                    <input type="number" step="0.1" min="0" wire:model="taxRate" placeholder="Contoh: 11" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                </div>
+                <label class="flex items-center gap-2 text-sm text-slate-700">
+                    <input type="checkbox" wire:model="allowNegativeStock" class="rounded text-orange-600">
+                    <span>Izinkan transaksi POS saat stok bahan negatif (Negative Stock Policy)</span>
+                </label>
+                <div>
+                    <label class="mb-1 block text-xs font-semibold text-slate-600">Footer Struk Kasir</label>
+                    <input type="text" wire:model="receiptFooter" placeholder="Contoh: Terima kasih telah berkunjung!" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-semibold text-slate-600">Ukuran Printer Struk ({{ $branch?->name }})</label>
+                    <select wire:model="printerWidth" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
+                        <option value="58mm">58mm Thermal</option>
+                        <option value="80mm">80mm Thermal</option>
+                    </select>
+                </div>
+                <button type="submit" class="rounded-xl bg-orange-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-orange-700">Simpan Semua Pengaturan</button>
+            </div>
+
+            <!-- QRIS Statis Cabang -->
+            <div class="space-y-6">
+                @if($branch)
+                    <div class="rounded-2xl border border-orange-200 bg-white p-6 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">QRIS Statis Cabang ({{ $branch->name }})</h3>
+                                <p class="text-xs text-slate-500">Ditampilkan saat pelanggan memilih pembayaran QRIS di kasir maupun storefront cabang ini.</p>
+                            </div>
+                            @if($branchQrisUrl)
+                                <button type="button" wire:click="removeBranchQris" class="text-xs font-bold text-rose-600 hover:underline">Hapus QR Cabang</button>
+                            @endif
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" wire:model="branchQrisMerchantName" placeholder="Nama Merchant Cabang" class="rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                            <input type="text" wire:model="branchQrisNmid" placeholder="NMID Cabang (opsional)" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono">
+                        </div>
+                        <div>
+                            <label class="mb-1 block text-xs font-semibold text-slate-600">Upload QRIS Khusus {{ $branch->code }}</label>
+                            <input type="file" wire:model="branchQrisFile" accept=".png,.jpg,.jpeg,.webp,.svg" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                            @error('branchQrisFile') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                        </div>
+                        @if($branchQrisUrl)
+                            <div class="flex items-center gap-3 rounded-xl border border-orange-100 bg-orange-50/50 p-3">
+                                <img src="{{ $branchQrisUrl }}" alt="QRIS Cabang" class="h-24 w-24 rounded-lg border border-orange-200 bg-white object-contain p-1">
+                                <div class="text-xs">
+                                    <div class="font-bold text-slate-800">{{ $branchQrisMerchantName ?: $tenant?->name }}</div>
+                                    @if($branchQrisNmid) <div class="font-mono text-slate-500">NMID: {{ $branchQrisNmid }}</div> @endif
+                                    <span class="mt-1 inline-block rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">Aktif di Cabang Ini</span>
+                                </div>
+                            </div>
+                        @endif
+                    </div>
+                @endif
+            </div>
+        </form>
+    @endif
+
+    @if($showCreateRoleModal)
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-xs">
+            <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+                <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">Buat Role Baru ({{ $tenant?->name }})</h3>
+                        <p class="text-xs text-slate-500">Draft tidak akan tersimpan ke database sebelum Anda menekan Simpan Role.</p>
+                    </div>
+                    <button type="button" wire:click="discardCreateRole" class="text-slate-400 hover:text-slate-700">✕</button>
+                </div>
+
+                <form wire:submit="createRole" class="mt-4 space-y-4">
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">Nama Role</label>
+                        <input type="text" wire:model="newRoleName" required placeholder="Contoh: Barista Senior" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none">
+                        @error('newRoleName') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div>
+                        <div class="mb-2 text-xs font-semibold text-slate-600">Pilih Hak Akses Awal (Opsional)</div>
+                        <div class="grid max-h-56 gap-1.5 overflow-y-auto sm:grid-cols-2">
+                            @foreach($allPermissions as $perm)
+                                <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-[11px] hover:border-orange-300">
+                                    <input type="checkbox" wire:model="newRolePermissionIds" value="{{ $perm->id }}" class="rounded text-orange-600">
+                                    <span class="font-medium text-slate-700">{{ $perm->display_name }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-3">
+                        <button type="button" wire:click="discardCreateRole" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Batal / Discard</button>
+                        <button type="submit" class="rounded-xl bg-orange-600 px-5 py-2 text-xs font-bold text-white hover:bg-orange-700">Simpan Role</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    @endif
+</div>
