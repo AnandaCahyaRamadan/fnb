@@ -105,13 +105,13 @@
                     memotong stok bahan baku, mencatat HPP, hingga membentuk jurnal akuntansi otomatis.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-3 pt-1">
+                <div class="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                     <a href="{{ route('register') }}"
-                        class="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-6 py-3.5 text-sm font-bold text-white hover:bg-orange-700 transition-colors">
+                        class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-orange-600 px-3 py-3 text-xs font-bold text-white hover:bg-orange-700 transition-colors sm:px-6 sm:py-3.5 sm:text-sm">
                         Mulai Gratis Sekarang
                     </a>
                     <a href="#outlet"
-                        class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 hover:bg-slate-50 transition-colors">
+                        class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3 py-3 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors sm:px-6 sm:py-3.5 sm:text-sm">
                         Lihat Storefront Outlet
                     </a>
                 </div>
