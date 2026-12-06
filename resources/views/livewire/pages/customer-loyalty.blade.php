@@ -117,14 +117,16 @@
                         <div class="flex-1 min-w-[160px]">
                             <input type="text" wire:model="newEventName" required placeholder="Nama Event Baru (cth: Promo Ramadhan)" class="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-xs">
                         </div>
-                        <div>
-                            <select wire:model="newEventBranchId" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
-                                <option value="">Semua Cabang</option>
-                                @foreach($branches as $br)
-                                    <option value="{{ $br->id }}">{{ $br->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
+                        @if($isOwner)
+                            <div>
+                                <select wire:model="newEventBranchId" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                    <option value="">Semua Cabang</option>
+                                    @foreach($branches as $br)
+                                        <option value="{{ $br->id }}">{{ $br->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        @endif
                         <div>
                             <input type="date" wire:model="newEventStartsAt" placeholder="Mulai" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs">
                         </div>

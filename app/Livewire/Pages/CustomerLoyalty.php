@@ -215,9 +215,10 @@ class CustomerLoyalty extends Component
             'newEventEndsAt' => ['nullable', 'date', 'after_or_equal:newEventStartsAt'],
         ]);
 
+        $isOwner = $ctx->roleSlug() === 'owner';
         $program = LoyaltyProgram::query()->create([
             'tenant_id' => $ctx->tenantId(),
-            'branch_id' => $this->newEventBranchId ?: null,
+            'branch_id' => $isOwner ? ($this->newEventBranchId ?: null) : $ctx->branchId(),
             'name' => $this->newEventName,
             'type' => 'points',
             'target_amount' => 10000,
@@ -355,6 +356,7 @@ class CustomerLoyalty extends Component
             'transactions' => $transactions,
             'redemptions' => $redemptions,
             'loyaltyEnabled' => $loyaltyEnabled,
+            'isOwner' => $ctx->roleSlug() === 'owner',
         ]);
     }
 }
