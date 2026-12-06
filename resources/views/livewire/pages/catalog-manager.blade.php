@@ -78,7 +78,7 @@
                             <label class="mb-1 block text-xs font-semibold text-slate-600">Harga Dasar</label>
                             <input type="number" wire:model="prodPrice" required min="0" placeholder="Contoh: 22000" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
                         </div>
-                        <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 pt-1">
+                        <label class="col-span-2 inline-flex items-center gap-2 text-xs font-semibold text-slate-700 pt-1">
                             <input type="checkbox" wire:model="prodEarnsPoint" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
                             <span>Pembelian menu ini dapat poin loyalty</span>
                         </label>
