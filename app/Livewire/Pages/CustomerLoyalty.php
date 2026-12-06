@@ -317,7 +317,13 @@ class CustomerLoyalty extends Component
         $tenant = $ctx->tenant();
         $tenantId = $tenant?->id;
         $loyaltyEnabled = $subscriptionGuard->hasFeature($tenant, 'loyalty_module', false);
-        $programs = LoyaltyProgram::query()->with(['rewards.product', 'branch'])->where('tenant_id', $tenantId)->latest('id')->get();
+        $isOwner = strtolower($ctx->activeRoleName()) === 'owner';
+        $programs = LoyaltyProgram::query()
+            ->with(['rewards.product', 'branch'])
+            ->where('tenant_id', $tenantId)
+            ->when(! $isOwner, fn ($q) => $q->where(fn ($b) => $b->whereNull('branch_id')->orWhere('branch_id', $ctx->branchId())))
+            ->latest('id')
+            ->get();
         $program = $this->selectedProgramId
             ? ($programs->firstWhere('id', $this->selectedProgramId) ?? $programs->first())
             : $programs->first();
