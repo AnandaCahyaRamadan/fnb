@@ -32,6 +32,8 @@ class PurchaseManager extends Component
 
     public string $receivePaymentMode = 'unpaid';
 
+    public string $paymentSource = 'bank';
+
     public ?string $errorMessage = null;
 
     public function createSupplier(TenantContextService $ctx): void
@@ -112,7 +114,7 @@ class PurchaseManager extends Component
         $this->errorMessage = null;
         try {
             $po = PurchaseOrder::query()->where('tenant_id', $ctx->tenantId())->findOrFail($poId);
-            $inventory->receivePurchaseOrder($po, $ctx->user()?->id, $payNow, 'bank');
+            $inventory->receivePurchaseOrder($po, $ctx->user()?->id, $payNow, $this->paymentSource);
             session()->flash('status', 'PO '.$po->order_number.' diterima! Stok, Moving Average Cost, dan Jurnal Pembelian telah diperbarui.');
         } catch (Throwable $e) {
             $this->errorMessage = $e->getMessage();
@@ -124,7 +126,7 @@ class PurchaseManager extends Component
         $this->errorMessage = null;
         try {
             $po = PurchaseOrder::query()->where('tenant_id', $ctx->tenantId())->findOrFail($poId);
-            $inventory->payPurchaseOrder($po, $ctx->user()?->id, 'bank');
+            $inventory->payPurchaseOrder($po, $ctx->user()?->id, $this->paymentSource);
             session()->flash('status', 'Utang PO '.$po->order_number.' telah dilunasi & dijurnal.');
         } catch (Throwable $e) {
             $this->errorMessage = $e->getMessage();

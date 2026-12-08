@@ -41,6 +41,10 @@
 
                             <div class="mt-3 flex flex-wrap justify-end gap-2">
                                 @if($po->status === 'draft')
+                                    <select wire:model="paymentSource" class="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+                                        <option value="bank">Sumber: Bank (1002)</option>
+                                        <option value="cash">Sumber: Kas (1001)</option>
+                                    </select>
                                     <button type="button" wire:click="receivePo({{ $po->id }}, false)" class="rounded-xl border border-blue-300 bg-white px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-50">Terima Barang (Catat Utang)</button>
                                     <button type="button" wire:click="receivePo({{ $po->id }}, true)" class="rounded-xl bg-blue-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-800">Terima &amp; Bayar Lunas</button>
                                 @elseif($po->payment_status === 'unpaid')
