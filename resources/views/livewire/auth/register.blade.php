@@ -1,4 +1,4 @@
-<div class="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4 py-8 sm:px-6 lg:px-8"
+<div class="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 py-8 sm:px-6 lg:px-8"
      style="background-image: linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px); background-size: 36px 36px;">
     <style>
         @keyframes fadeUpIn {
@@ -15,7 +15,7 @@
 
             <div class="relative z-10">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white font-extrabold text-sm">S</div>
+                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-extrabold text-sm">S</div>
                     <span class="text-lg font-extrabold tracking-tight">SajiPOS</span>
                 </a>
             </div>
@@ -25,9 +25,9 @@
                     Mulai Trial 14 Hari Gratis untuk Bisnis F&amp;B Anda.
                 </h2>
                 <ul class="space-y-2 text-xs text-slate-300">
-                    <li class="flex items-center gap-2"><span class="text-orange-400 font-bold">✓</span> Akun Owner &amp; cabang pertama langsung aktif</li>
-                    <li class="flex items-center gap-2"><span class="text-orange-400 font-bold">✓</span> Chart of Accounts &amp; jurnal otomatis</li>
-                    <li class="flex items-center gap-2"><span class="text-orange-400 font-bold">✓</span> Storefront menu online siap pakai</li>
+                    <li class="flex items-center gap-2"><span class="text-blue-400 font-bold">✓</span> Akun Owner &amp; cabang pertama langsung aktif</li>
+                    <li class="flex items-center gap-2"><span class="text-blue-400 font-bold">✓</span> Chart of Accounts &amp; jurnal otomatis</li>
+                    <li class="flex items-center gap-2"><span class="text-blue-400 font-bold">✓</span> Storefront menu online siap pakai</li>
                 </ul>
             </div>
         </div>
@@ -37,12 +37,12 @@
         <div class="mb-6">
             <div class="mb-4 flex items-center justify-between">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-2 lg:hidden">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white font-extrabold text-sm">
+                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-extrabold text-sm">
                         S
                     </div>
                     <span class="text-lg font-extrabold tracking-tight text-slate-900">SajiPOS</span>
                 </a>
-                <a href="{{ route('home') }}" class="ml-auto text-xs font-semibold text-slate-500 hover:text-orange-600 transition-colors">
+                <a href="{{ route('home') }}" class="ml-auto text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors">
                     ← Kembali ke Beranda
                 </a>
             </div>
@@ -54,30 +54,30 @@
             <div class="grid gap-4 sm:grid-cols-2">
                 <div>
                     <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Nama Pemilik</label>
-                    <input type="text" wire:model="name" required placeholder="Contoh: Budi Santoso" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none">
+                    <input type="text" wire:model="name" required placeholder="Contoh: Budi Santoso" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                     @error('name') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                 </div>
                 <div>
                     <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">No. HP / WhatsApp</label>
-                    <input type="text" wire:model="phone" placeholder="Contoh: 081234567890" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none">
+                    <input type="text" wire:model="phone" placeholder="Contoh: 081234567890" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                 </div>
             </div>
 
             <div>
                 <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Email Login</label>
-                <input type="email" wire:model="email" required placeholder="Contoh: owner@kopinusantara.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none">
+                <input type="email" wire:model="email" required placeholder="Contoh: owner@kopinusantara.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                 @error('email') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
             </div>
 
             <div class="grid gap-4 sm:grid-cols-2">
                 <div>
                     <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Kata Sandi</label>
-                    <input type="password" wire:model="password" required placeholder="Minimal 8 karakter" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none">
+                    <input type="password" wire:model="password" required placeholder="Minimal 8 karakter" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                     @error('password') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                 </div>
                 <div>
                     <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Konfirmasi Kata Sandi</label>
-                    <input type="password" wire:model="password_confirmation" required placeholder="Ulangi kata sandi" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none">
+                    <input type="password" wire:model="password_confirmation" required placeholder="Ulangi kata sandi" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                 </div>
             </div>
 
@@ -86,35 +86,35 @@
                 <div class="grid gap-4 sm:grid-cols-3">
                     <div class="sm:col-span-3">
                         <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Nama Bisnis / Brand (Tenant)</label>
-                        <input type="text" wire:model="business_name" required placeholder="Contoh: Kopi Nusantara" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none">
+                        <input type="text" wire:model="business_name" required placeholder="Contoh: Kopi Nusantara" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                         @error('business_name') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                     </div>
                     <div class="sm:col-span-2">
                         <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Nama Cabang Pertama</label>
-                        <input type="text" wire:model="branch_name" required placeholder="Contoh: Cabang Pusat" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none">
+                        <input type="text" wire:model="branch_name" required placeholder="Contoh: Cabang Pusat" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                     </div>
                     <div>
                         <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Kode Cabang</label>
-                        <input type="text" wire:model="branch_code" required placeholder="Contoh: PST01" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase focus:border-orange-500 focus:outline-none">
+                        <input type="text" wire:model="branch_code" required placeholder="Contoh: PST01" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase focus:border-blue-500 focus:outline-none">
                     </div>
                 </div>
             </div>
 
             <div>
                 <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Pilih Paket SaaS (Trial 14 Hari)</label>
-                <select wire:model="plan_id" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none">
+                <select wire:model="plan_id" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                     @foreach($plans as $plan)
                         <option value="{{ $plan->id }}">{{ $plan->name }} — Rp {{ number_format($plan->price, 0, ',', '.') }} / {{ $plan->billing_cycle }}</option>
                     @endforeach
                 </select>
             </div>
 
-            <button type="submit" class="w-full rounded-xl bg-orange-600 py-3 text-sm font-bold text-white shadow-sm hover:bg-orange-700 transition">
+            <button type="submit" class="w-full rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-700 transition">
                 Buat Bisnis &amp; Mulai Trial
             </button>
 
             <p class="text-center text-xs text-slate-500">
-                Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-orange-600 hover:underline">Masuk di sini</a>
+                Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-blue-600 hover:underline">Masuk di sini</a>
             </p>
         </form>
         </div>

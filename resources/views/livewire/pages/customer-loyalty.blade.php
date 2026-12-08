@@ -4,8 +4,8 @@
     @endif
 
     <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
-        <button type="button" wire:click="$set('tab', 'customers')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'customers' ? 'bg-orange-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Daftar Pelanggan &amp; Member</button>
-        <button type="button" wire:click="$set('tab', 'loyalty')" class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'loyalty' ? 'bg-orange-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">
+        <button type="button" wire:click="$set('tab', 'customers')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'customers' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Daftar Pelanggan &amp; Member</button>
+        <button type="button" wire:click="$set('tab', 'loyalty')" class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'loyalty' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">
             <span>Program Loyalty &amp; Penukaran Reward</span>
             @if(! $loyaltyEnabled)
                 <span class="rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-800">Growth+</span>
@@ -41,10 +41,10 @@
                                             {{ $c->is_member ? 'Member Aktif' : 'Guest' }}
                                         </span>
                                     </td>
-                                    <td class="py-3 text-right font-extrabold text-orange-600">{{ (int) ($c->points_balance ?? 0) }} pts</td>
+                                    <td class="py-3 text-right font-extrabold text-blue-600">{{ (int) ($c->points_balance ?? 0) }} pts</td>
                                     <td class="py-3 text-right">
                                         @if(!$c->is_member)
-                                            <button type="button" wire:click="activateMember({{ $c->id }})" class="rounded-lg bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700 hover:bg-orange-100">Upgrade Member</button>
+                                            <button type="button" wire:click="activateMember({{ $c->id }})" class="rounded-lg bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 hover:bg-blue-100">Upgrade Member</button>
                                         @endif
                                     </td>
                                 </tr>
@@ -61,10 +61,10 @@
                     <input type="text" wire:model="custPhone" placeholder="No. Telepon" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
                     <input type="email" wire:model="custEmail" placeholder="Email (opsional)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
                     <label class="flex items-center gap-2 text-xs font-medium text-slate-700">
-                        <input type="checkbox" wire:model="custIsMember" class="rounded text-orange-600">
+                        <input type="checkbox" wire:model="custIsMember" class="rounded text-blue-600">
                         <span>Aktifkan sebagai Member Loyalty</span>
                     </label>
-                    <button type="submit" class="w-full rounded-xl bg-orange-600 py-2.5 text-xs font-bold text-white hover:bg-orange-700">Simpan Pelanggan</button>
+                    <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Simpan Pelanggan</button>
                 </form>
             </div>
         </div>
@@ -73,7 +73,7 @@
             <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-700 font-extrabold">★</div>
             <h3 class="mt-4 text-lg font-extrabold text-slate-900">Program Loyalty &amp; Reward Terkunci</h3>
             <p class="mt-2 text-sm text-slate-600">Paket langganan Anda saat ini tidak mencakup modul Loyalty Poin &amp; Penukaran Reward. Upgrade ke paket <strong>Growth</strong> atau <strong>Enterprise</strong> untuk mengaktifkan fitur ini.</p>
-            <a href="{{ route('subscription') }}" wire:navigate class="mt-5 inline-block rounded-xl bg-orange-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-orange-700">Lihat &amp; Upgrade Paket →</a>
+            <a href="{{ route('subscription') }}" wire:navigate class="mt-5 inline-block rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Lihat &amp; Upgrade Paket →</a>
         </div>
     @else
         <div class="grid gap-6 lg:grid-cols-3">
@@ -88,12 +88,12 @@
                         <div class="divide-y divide-slate-100 rounded-xl border border-slate-200 overflow-hidden">
                             @foreach($programs as $pg)
                                 <button type="button" wire:click="selectProgram({{ $pg->id }})"
-                                    class="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition {{ $program?->id === $pg->id ? 'bg-orange-50/80' : 'bg-white hover:bg-slate-50' }}">
+                                    class="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition {{ $program?->id === $pg->id ? 'bg-blue-50/80' : 'bg-white hover:bg-slate-50' }}">
                                     <div class="min-w-0">
                                         <div class="flex items-center gap-2">
-                                            <span class="truncate text-xs font-bold {{ $program?->id === $pg->id ? 'text-orange-700' : 'text-slate-800' }}">{{ $pg->name }}</span>
+                                            <span class="truncate text-xs font-bold {{ $program?->id === $pg->id ? 'text-blue-700' : 'text-slate-800' }}">{{ $pg->name }}</span>
                                             @if($program?->id === $pg->id)
-                                                <span class="rounded bg-orange-600 px-1.5 py-0.5 text-[10px] font-bold text-white">Dipilih</span>
+                                                <span class="rounded bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold text-white">Dipilih</span>
                                             @endif
                                         </div>
                                         <div class="mt-0.5 text-[11px] text-slate-500">
@@ -133,7 +133,7 @@
                         <div>
                             <input type="date" wire:model="newEventEndsAt" placeholder="Selesai" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs">
                         </div>
-                        <button type="submit" class="rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-orange-700">+ Buat Event</button>
+                        <button type="submit" class="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-700">+ Buat Event</button>
                     </form>
                 </div>
 
@@ -162,7 +162,7 @@
                             <label class="mb-1 block text-[11px] font-semibold text-slate-500">Selesai Event</label>
                             <input type="date" wire:model="eventEndsAt" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs">
                         </div>
-                        <button type="submit" class="rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-orange-700">Simpan Periode</button>
+                        <button type="submit" class="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-700">Simpan Periode</button>
                         @if($program?->starts_at || $program?->ends_at)
                             <span class="text-[11px] text-slate-500">Aktif: {{ $program->starts_at?->format('d M Y') ?? 'Kapan saja' }} – {{ $program->ends_at?->format('d M Y') ?? 'Tanpa batas' }}</span>
                         @endif
@@ -227,7 +227,7 @@
                                 @endforeach
                             </select>
                         </div>
-                        <button type="submit" class="w-full rounded-xl bg-orange-600 py-2.5 text-xs font-bold text-white hover:bg-orange-700">Proses Penukaran</button>
+                        <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Proses Penukaran</button>
                     </form>
                 </div>
 

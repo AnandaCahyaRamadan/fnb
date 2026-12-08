@@ -27,7 +27,7 @@
                     <option value="cancelled">Cancelled</option>
                 </select>
                 @if($canManagePos)
-                    <a href="{{ route('pos') }}" wire:navigate class="rounded-xl bg-orange-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-orange-700">+ Order Baru</a>
+                    <a href="{{ route('pos') }}" wire:navigate class="rounded-xl bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-700">+ Order Baru</a>
                 @endif
             </div>
         </div>
@@ -80,7 +80,7 @@
                                 @elseif($canManagePos && $order->status === 'paid')
                                     <button type="button" wire:click="markCompleted({{ $order->id }})" class="rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-emerald-700">Tandai Selesai</button>
                                 @endif
-                                <button type="button" wire:click="viewOrder({{ $order->id }})" class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-orange-50 hover:text-orange-700">Detail</button>
+                                <button type="button" wire:click="viewOrder({{ $order->id }})" class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700">Detail</button>
                             </td>
                         </tr>
                     @empty

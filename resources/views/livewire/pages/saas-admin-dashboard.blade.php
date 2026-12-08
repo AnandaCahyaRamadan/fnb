@@ -4,20 +4,20 @@
     @endif
 
     <!-- Top Context Header -->
-    <div class="flex flex-col justify-between gap-4 rounded-2xl border border-orange-200/80 bg-gradient-to-r from-orange-50 via-amber-50/50 to-white p-5 sm:flex-row sm:items-center">
+    <div class="flex flex-col justify-between gap-4 rounded-2xl border border-blue-200/80 bg-gradient-to-r from-blue-50 via-amber-50/50 to-white p-5 sm:flex-row sm:items-center">
         <div>
             <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-orange-700">Platform Super Admin</span>
+                <span class="inline-flex rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-blue-700">Platform Super Admin</span>
                 <span class="text-xs font-semibold text-slate-500">{{ $platformAdminCount }} Internal Admin • {{ $totalUsers }} Total User</span>
             </div>
             <h2 class="mt-1.5 text-xl font-extrabold text-slate-900">Control Center Internal SaaS SajiPOS</h2>
             <p class="mt-0.5 text-sm text-slate-600">Kelola pertumbuhan MRR, onboarding tenant, kuota cabang &amp; user, domain kustom, paket SaaS, billing, hingga audit sistem.</p>
         </div>
         <div class="grid grid-cols-1 sm:flex sm:flex-wrap lg:flex-nowrap shrink-0 gap-2">
-            <button type="button" wire:click="syncAllSubscriptions" class="inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-orange-200 bg-white px-3.5 py-2 text-xs font-bold text-orange-700 hover:bg-orange-50 transition">
+            <button type="button" wire:click="syncAllSubscriptions" class="inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-blue-200 bg-white px-3.5 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50 transition">
                 ↻ Sync Trial/Expired
             </button>
-            <button type="button" wire:click="$set('showCreateTenantModal', true)" class="inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-orange-700 transition">
+            <button type="button" wire:click="$set('showCreateTenantModal', true)" class="inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-700 transition">
                 + Onboard Tenant Baru
             </button>
         </div>
@@ -185,7 +185,7 @@
                                     </td>
                                     <td class="px-4 py-3 text-right">
                                         <div class="inline-flex items-center gap-1.5">
-                                            <select wire:change="updateTenantPlanDirect({{ $t->id }}, $event.target.value)" class="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-700 focus:border-orange-500 focus:outline-none">
+                                            <select wire:change="updateTenantPlanDirect({{ $t->id }}, $event.target.value)" class="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none">
                                                 @foreach($plans as $pl)
                                                     <option value="{{ $pl->id }}" @selected($sub?->plan_id === $pl->id)>{{ $pl->name }}</option>
                                                 @endforeach
@@ -488,7 +488,7 @@
                                 @foreach($subHistories as $hist)
                                     <tr>
                                         <td class="py-2.5 font-bold text-slate-900">{{ $hist->subscription?->tenant?->name }}</td>
-                                        <td class="py-2.5 font-semibold uppercase text-orange-700">{{ str_replace('_', ' ', $hist->action) }}</td>
+                                        <td class="py-2.5 font-semibold uppercase text-blue-700">{{ str_replace('_', ' ', $hist->action) }}</td>
                                         <td class="py-2.5 text-slate-500">{{ $hist->oldPlan?->name ?? '-' }} → {{ $hist->newPlan?->name ?? '-' }}</td>
                                         <td class="py-2.5 text-right text-slate-400">{{ $hist->created_at?->format('d M Y H:i') }}</td>
                                     </tr>

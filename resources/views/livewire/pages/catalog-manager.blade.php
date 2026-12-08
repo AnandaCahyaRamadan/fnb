@@ -1,10 +1,10 @@
 <div class="space-y-6">
     <!-- Tabs -->
     <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
-        <button type="button" wire:click="$set('tab', 'products')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'products' ? 'bg-orange-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">Daftar Produk &amp; Menu</button>
-        <button type="button" wire:click="$set('tab', 'categories')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'categories' ? 'bg-orange-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">Kategori</button>
+        <button type="button" wire:click="$set('tab', 'products')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'products' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">Daftar Produk &amp; Menu</button>
+        <button type="button" wire:click="$set('tab', 'categories')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'categories' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">Kategori</button>
         @if($selectedProduct)
-            <button type="button" wire:click="$set('tab', 'detail')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'detail' ? 'bg-orange-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">Detail &amp; Resep: {{ $selectedProduct->name }}</button>
+            <button type="button" wire:click="$set('tab', 'detail')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'detail' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">Detail &amp; Resep: {{ $selectedProduct->name }}</button>
         @endif
     </div>
 
@@ -48,7 +48,7 @@
                                         @endif
                                     </td>
                                     <td class="py-3 text-right space-x-1">
-                                        <button type="button" wire:click="selectProduct({{ $p->id }})" class="rounded-lg bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700 hover:bg-orange-100">Atur Opsi &amp; Resep</button>
+                                        <button type="button" wire:click="selectProduct({{ $p->id }})" class="rounded-lg bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 hover:bg-blue-100">Atur Opsi &amp; Resep</button>
                                         <button type="button" wire:click="toggleProductActive({{ $p->id }})" class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold {{ $p->is_active ? 'text-amber-700 hover:bg-amber-50' : 'text-emerald-700 hover:bg-emerald-50' }}">
                                             {{ $p->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
                                         </button>
@@ -79,7 +79,7 @@
                             <input type="number" wire:model="prodPrice" required min="0" placeholder="Contoh: 22000" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
                         </div>
                         <label class="col-span-2 inline-flex items-center gap-2 text-xs font-semibold text-slate-700 pt-1">
-                            <input type="checkbox" wire:model="prodEarnsPoint" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                            <input type="checkbox" wire:model="prodEarnsPoint" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
                             <span>Pembelian menu ini dapat poin loyalty</span>
                         </label>
                     </div>
@@ -102,13 +102,13 @@
                         @error('prodImage') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                     </div>
                     <label class="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 text-xs text-slate-700">
-                        <input type="checkbox" wire:model="prodTrackStock" class="mt-0.5 rounded text-orange-600">
+                        <input type="checkbox" wire:model="prodTrackStock" class="mt-0.5 rounded text-blue-600">
                         <div>
                             <div class="font-semibold text-slate-800">Lacak &amp; potong stok otomatis saat terjual</div>
                             <div class="mt-0.5 text-[11px] text-slate-500">Stok bahan dipotong sesuai resep ketika order selesai. Matikan hanya untuk item jasa/non-stok.</div>
                         </div>
                     </label>
-                    <button type="submit" class="w-full rounded-xl bg-orange-600 py-2.5 text-xs font-bold text-white hover:bg-orange-700">Simpan Produk</button>
+                    <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Simpan Produk</button>
                 </form>
             </div>
         </div>
@@ -129,7 +129,7 @@
                 <h3 class="mb-3 text-base font-bold text-slate-900">Tambah Kategori</h3>
                 <form wire:submit="createCategory" class="flex gap-2">
                     <input type="text" wire:model="catName" required placeholder="Nama kategori..." class="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm">
-                    <button type="submit" class="rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white hover:bg-orange-700">Tambah</button>
+                    <button type="submit" class="rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">Tambah</button>
                 </form>
             </div>
         </div>
@@ -158,7 +158,7 @@
                     <label class="mb-1 block text-xs font-semibold text-slate-600">Harga Dasar (Rp)</label>
                     <input type="number" wire:model="editProdPrice" required min="0" placeholder="Harga jual" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
                     <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
-                        <input type="checkbox" wire:model="editProdEarnsPoint" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                        <input type="checkbox" wire:model="editProdEarnsPoint" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
                         <span>Dapat poin loyalty</span>
                     </label>
                 </div>
@@ -172,10 +172,10 @@
                 </div>
                 <div class="flex items-end justify-between gap-2">
                     <label class="flex items-center gap-2 text-xs font-medium text-slate-700">
-                        <input type="checkbox" wire:model="editProdTrackStock" class="rounded text-orange-600">
+                        <input type="checkbox" wire:model="editProdTrackStock" class="rounded text-blue-600">
                         <span>Lacak Stok</span>
                     </label>
-                    <button type="submit" class="rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white hover:bg-orange-700">Simpan Perubahan</button>
+                    <button type="submit" class="rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">Simpan Perubahan</button>
                 </div>
             </form>
         </div>
@@ -189,7 +189,7 @@
                         @forelse($selectedProduct->variants as $v)
                             <div class="flex justify-between rounded-xl bg-slate-50 px-3 py-2 text-xs">
                                 <span class="font-bold text-slate-800">{{ $v->name }}</span>
-                                <span class="font-semibold text-orange-600">Rp {{ number_format($v->price, 0, ',', '.') }}</span>
+                                <span class="font-semibold text-blue-600">Rp {{ number_format($v->price, 0, ',', '.') }}</span>
                             </div>
                         @empty
                             <div class="text-xs text-slate-400">Belum ada varian (menggunakan harga dasar).</div>
@@ -198,7 +198,7 @@
                     <form wire:submit="addVariant" class="mt-4 flex gap-2">
                         <input type="text" wire:model="variantName" required placeholder="Contoh: Large" class="flex-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs">
                         <input type="number" wire:model="variantPrice" required min="0" placeholder="Harga" class="w-28 rounded-xl border border-slate-200 px-3 py-1.5 text-xs">
-                        <button type="submit" class="rounded-xl bg-orange-600 px-3.5 py-1.5 text-xs font-bold text-white">+ Varian</button>
+                        <button type="submit" class="rounded-xl bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white">+ Varian</button>
                     </form>
                 </div>
 
@@ -208,7 +208,7 @@
                         @forelse($selectedProduct->addons as $a)
                             <div class="flex justify-between rounded-xl bg-slate-50 px-3 py-2 text-xs">
                                 <span><strong class="text-slate-800">{{ $a->name }}</strong> <span class="text-slate-400">({{ $a->group_name }})</span></span>
-                                <span class="font-semibold text-orange-600">+Rp {{ number_format($a->additional_price, 0, ',', '.') }}</span>
+                                <span class="font-semibold text-blue-600">+Rp {{ number_format($a->additional_price, 0, ',', '.') }}</span>
                             </div>
                         @empty
                             <div class="text-xs text-slate-400">Belum ada addon.</div>
@@ -219,7 +219,7 @@
                         <input type="text" wire:model="addonName" required placeholder="Nama Addon" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs">
                         <div class="flex gap-1">
                             <input type="number" wire:model="addonPrice" required min="0" placeholder="Harga" class="w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs">
-                            <button type="submit" class="rounded-xl bg-orange-600 px-3 py-1.5 text-xs font-bold text-white">+</button>
+                            <button type="submit" class="rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-bold text-white">+</button>
                         </div>
                     </form>
                 </div>
@@ -232,7 +232,7 @@
                             <input type="number" wire:model="branchOverridePrice" min="0" placeholder="Rp {{ number_format($selectedProduct->base_price, 0, ',', '.') }}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
                         </div>
                         <label class="flex items-center gap-2 text-xs font-medium text-slate-700">
-                            <input type="checkbox" wire:model="branchIsAvailable" class="rounded text-orange-600">
+                            <input type="checkbox" wire:model="branchIsAvailable" class="rounded text-blue-600">
                             <span>Menu tersedia dijual di cabang ini</span>
                         </label>
                         <button type="submit" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800">Simpan Pengaturan Cabang</button>
@@ -253,7 +253,7 @@
                                 <div class="text-[11px] text-slate-500">Varian: {{ $r->variant?->name ?? 'Semua / Default' }}</div>
                             </div>
                             <div class="flex items-center gap-3">
-                                <span class="font-bold text-orange-700">{{ number_format($r->quantity, 2) }} {{ $r->ingredient->unit }}</span>
+                                <span class="font-bold text-blue-700">{{ number_format($r->quantity, 2) }} {{ $r->ingredient->unit }}</span>
                                 <button type="button" wire:click="deleteRecipe({{ $r->id }})" class="text-rose-500 hover:text-rose-700">Hapus</button>
                             </div>
                         </div>
@@ -287,7 +287,7 @@
                             <input type="number" step="0.01" min="0.01" wire:model="recipeQty" required placeholder="Qty resep" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
                         </div>
                     </div>
-                    <button type="submit" class="w-full rounded-xl bg-orange-600 py-2.5 text-xs font-bold text-white hover:bg-orange-700">+ Tambah Bahan ke Resep</button>
+                    <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">+ Tambah Bahan ke Resep</button>
                 </form>
             </div>
         </div>

@@ -1,9 +1,9 @@
 <div class="space-y-6">
     @if($subscription)
-        <div class="rounded-2xl border border-orange-200 bg-gradient-to-r from-orange-50 via-white to-amber-50 p-6">
+        <div class="rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 via-white to-amber-50 p-6">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-orange-600">Paket SaaS Aktif</div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Paket SaaS Aktif</div>
                     <h2 class="mt-1 text-2xl font-extrabold text-slate-900">{{ $subscription->plan->name }}</h2>
                     <p class="mt-1 text-sm text-slate-600">
                         Status: <strong class="uppercase text-emerald-700">{{ $subscription->status }}</strong>
@@ -21,11 +21,11 @@
     <div class="grid gap-5 lg:grid-cols-3">
         @foreach($plans as $plan)
             @php $isCurrent = $subscription?->plan_id === $plan->id; @endphp
-            <div class="flex flex-col rounded-2xl border {{ $isCurrent ? 'border-orange-500 ring-2 ring-orange-100' : 'border-slate-200' }} bg-white p-6">
+            <div class="flex flex-col rounded-2xl border {{ $isCurrent ? 'border-blue-500 ring-2 ring-blue-100' : 'border-slate-200' }} bg-white p-6">
                 <div class="flex items-center justify-between">
                     <h3 class="text-lg font-extrabold text-slate-900">{{ $plan->name }}</h3>
                     @if($isCurrent)
-                        <span class="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-bold text-orange-700">Paket Saat Ini</span>
+                        <span class="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-bold text-blue-700">Paket Saat Ini</span>
                     @endif
                 </div>
                 <div class="mt-3 text-2xl font-extrabold text-slate-900">
@@ -40,7 +40,7 @@
                         </li>
                     @endforeach
                 </ul>
-                <button type="button" wire:click="switchPlan({{ $plan->id }})" class="mt-5 rounded-xl {{ $isCurrent ? 'bg-slate-900 text-white hover:bg-slate-800' : 'bg-orange-600 text-white hover:bg-orange-700' }} py-2.5 text-xs font-bold transition">
+                <button type="button" wire:click="switchPlan({{ $plan->id }})" class="mt-5 rounded-xl {{ $isCurrent ? 'bg-slate-900 text-white hover:bg-slate-800' : 'bg-blue-600 text-white hover:bg-blue-700' }} py-2.5 text-xs font-bold transition">
                     {{ $isCurrent ? 'Perpanjang Paket' : 'Pilih & Aktifkan Paket' }}
                 </button>
             </div>

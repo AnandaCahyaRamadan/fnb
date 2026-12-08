@@ -41,8 +41,8 @@
 
                             <div class="mt-3 flex flex-wrap justify-end gap-2">
                                 @if($po->status === 'draft')
-                                    <button type="button" wire:click="receivePo({{ $po->id }}, false)" class="rounded-xl border border-orange-300 bg-white px-3 py-1.5 text-xs font-bold text-orange-700 hover:bg-orange-50">Terima Barang (Catat Utang)</button>
-                                    <button type="button" wire:click="receivePo({{ $po->id }}, true)" class="rounded-xl bg-orange-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-orange-700">Terima &amp; Bayar Lunas</button>
+                                    <button type="button" wire:click="receivePo({{ $po->id }}, false)" class="rounded-xl border border-blue-300 bg-white px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-50">Terima Barang (Catat Utang)</button>
+                                    <button type="button" wire:click="receivePo({{ $po->id }}, true)" class="rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-700">Terima &amp; Bayar Lunas</button>
                                 @elseif($po->payment_status === 'unpaid')
                                     <button type="button" wire:click="payPo({{ $po->id }})" class="rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700">Lunasi Utang Supplier</button>
                                 @endif
@@ -73,7 +73,7 @@
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-semibold text-slate-600">Item Bahan</span>
-                            <button type="button" wire:click="addPoRow" class="text-xs font-bold text-orange-600 hover:underline">+ Baris</button>
+                            <button type="button" wire:click="addPoRow" class="text-xs font-bold text-blue-600 hover:underline">+ Baris</button>
                         </div>
                         @foreach($poItems as $idx => $row)
                             <div class="rounded-xl border border-slate-200 bg-slate-50 p-2.5 space-y-2">
@@ -96,7 +96,7 @@
                         @endforeach
                     </div>
 
-                    <button type="submit" class="w-full rounded-xl bg-orange-600 py-2.5 text-xs font-bold text-white hover:bg-orange-700">Simpan Draft PO</button>
+                    <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Simpan Draft PO</button>
                 </form>
             </div>
 
