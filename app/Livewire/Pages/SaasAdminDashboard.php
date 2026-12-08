@@ -427,7 +427,12 @@ class SaasAdminDashboard extends Component
 
         $oldPlanId = $sub?->plan_id;
         if ($sub) {
-            $sub->update(['plan_id' => $plan->id]);
+            $sub->update([
+                'plan_id' => $plan->id,
+                'status' => 'active',
+                'start_date' => now()->toDateString(),
+                'end_date' => $plan->billing_cycle === 'yearly' ? now()->addYear()->toDateString() : now()->addMonth()->toDateString(),
+            ]);
         } else {
             $sub = Subscription::query()->create([
                 'tenant_id' => $tenant->id,
