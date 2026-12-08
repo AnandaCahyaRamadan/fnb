@@ -340,7 +340,7 @@
                                     $href = $item['url'] ?? route($item['route']);
                                 @endphp
                                 <a href="{{ $href }}" wire:navigate @click="sidebarOpen = false"
-                                    class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ $isActive ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                                    class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ $isActive ? 'bg-blue-100/80 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
                                     <svg class="h-4.5 w-4.5 shrink-0 {{ $isActive ? 'text-blue-600' : 'text-slate-400' }}"
                                         fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}" />
