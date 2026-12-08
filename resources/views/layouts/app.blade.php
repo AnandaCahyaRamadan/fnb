@@ -210,6 +210,22 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
     <style>
+        .notyf__toast {
+            border-radius: 0.75rem !important;
+            overflow: hidden !important;
+            padding: 0.65rem 1rem !important;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18) !important;
+            font-size: 0.78rem !important;
+            font-weight: 600 !important;
+            max-width: 22rem !important;
+        }
+        .notyf__toast--success { background: #059669 !important; color: #ffffff !important; }
+        .notyf__toast--error { background: #dc2626 !important; color: #ffffff !important; }
+        .notyf__ripple { display: none !important; }
+        .notyf__dismiss,
+        .notyf__dismiss-btn { background: transparent !important; color: rgba(255, 255, 255, 0.85) !important; }
+    </style>
+    <style>
         main .grid {
             align-items: start;
         }
@@ -614,22 +630,25 @@
             Livewire.hook('commit', ({ succeed }) => succeed(() => setTimeout(upgradeWireConfirm, 50)));
         }
 
-        document.addEventListener('click', (e) => {
-            const btn = e.target.closest('[data-swal-confirm]');
-            if (!btn || btn.dataset.swalBypass === '1') {
-                if (btn) delete btn.dataset.swalBypass;
-                return;
-            }
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            const msg = btn.dataset.swalConfirm || 'Lanjutkan tindakan ini?';
-            window.swalConfirm('Konfirmasi', msg, 'Ya, Lanjutkan').then((res) => {
-                if (res.isConfirmed) {
-                    btn.dataset.swalBypass = '1';
-                    btn.click();
+        if (!window.__swalConfirmBound) {
+            window.__swalConfirmBound = true;
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-swal-confirm]');
+                if (!btn || btn.dataset.swalBypass === '1') {
+                    if (btn) delete btn.dataset.swalBypass;
+                    return;
                 }
-            });
-        }, true);
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                const msg = btn.dataset.swalConfirm || 'Lanjutkan tindakan ini?';
+                window.swalConfirm('Konfirmasi', msg, 'Ya, Lanjutkan').then((res) => {
+                    if (res.isConfirmed) {
+                        btn.dataset.swalBypass = '1';
+                        btn.click();
+                    }
+                });
+            }, true);
+        }
 
         if (!window.__toastListenerBound) {
             window.__toastListenerBound = true;
