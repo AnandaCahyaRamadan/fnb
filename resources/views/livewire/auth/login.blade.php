@@ -51,13 +51,7 @@
             <div class="mb-7">
                 <div class="mb-4 flex items-center justify-between">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2 lg:hidden">
-                        <div
-                            class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-blue-700 text-white font-extrabold text-sm">
-                            S
-                        </div>
-                        <span class="text-lg font-extrabold tracking-tight text-slate-900">
-                            {{ $isDomainLocked && $domainTenant ? $domainTenant->name : 'Raya POS' }}
-                        </span>
+                        <img src="{{ asset('images/landing/logo.png') }}" alt="Raya POS" class="h-8 w-auto object-contain" />
                     </a>
                     <a href="{{ route('home') }}"
                         class="ml-auto text-xs font-semibold text-slate-500 hover:text-blue-700 transition-colors">
