@@ -74,6 +74,7 @@
                         <div>
                             <label class="mb-1 block text-xs font-semibold text-slate-600">Tanggal</label>
                             <input type="date" wire:model="journalDate" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                            @error('journalDate') <p class="mt-1 text-[11px] font-medium text-rose-600">{{ $message }}</p> @enderror
                         </div>
                     </div>
                     <div>
@@ -84,6 +85,7 @@
                                 <option value="{{ $acc->id }}">{{ $acc->code }} — {{ $acc->name }} ({{ $acc->account_type }})</option>
                             @endforeach
                         </select>
+                        @error('debitAccountId') <p class="mt-1 text-[11px] font-medium text-rose-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="mb-1 block text-xs font-semibold text-slate-600">Akun Kredit</label>
@@ -93,10 +95,12 @@
                                 <option value="{{ $acc->id }}">{{ $acc->code }} — {{ $acc->name }} ({{ $acc->account_type }})</option>
                             @endforeach
                         </select>
+                        @error('creditAccountId') <p class="mt-1 text-[11px] font-medium text-rose-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="mb-1 block text-xs font-semibold text-slate-600">Nominal (Rp)</label>
                         <input type="number" min="1" wire:model="journalAmount" required placeholder="Contoh: 150000" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                        @error('journalAmount') <p class="mt-1 text-[11px] font-medium text-rose-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="mb-1 block text-xs font-semibold text-slate-600">Keterangan</label>
@@ -117,6 +121,7 @@
                             <th class="pb-2">Nama Akun</th>
                             <th class="pb-2">Tipe</th>
                             <th class="pb-2 text-right">Saldo Normal</th>
+                            <th class="pb-2 text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -126,12 +131,38 @@
                                 $credit = (float) ($acc->total_credit ?? 0);
                                 $balance = in_array($acc->account_type, ['asset', 'expense'], true) ? ($debit - $credit) : ($credit - $debit);
                             @endphp
-                            <tr>
-                                <td class="py-2.5 font-mono text-xs font-bold text-slate-600">{{ $acc->code }}</td>
-                                <td class="py-2.5 font-semibold text-slate-900">{{ $acc->name }}</td>
-                                <td class="py-2.5"><span class="rounded-lg bg-slate-100 px-2 py-0.5 text-xs uppercase text-slate-600">{{ $acc->account_type }}</span></td>
-                                <td class="py-2.5 text-right font-bold text-slate-900">Rp {{ number_format($balance, 0, ',', '.') }}</td>
-                            </tr>
+                            @if($editAccId === $acc->id)
+                                <tr class="bg-blue-50/40">
+                                    <td colspan="5" class="py-2.5">
+                                        <form wire:submit="updateAccount" class="flex flex-wrap items-center gap-2">
+                                            <input type="text" wire:model="editAccCode" required placeholder="Kode" class="w-24 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                            <input type="text" wire:model="editAccName" required placeholder="Nama Akun" class="flex-1 min-w-[140px] rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                            <select wire:model="editAccType" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                                <option value="asset">Asset</option>
+                                                <option value="liability">Liability</option>
+                                                <option value="equity">Equity</option>
+                                                <option value="revenue">Revenue</option>
+                                                <option value="expense">Expense</option>
+                                            </select>
+                                            <button type="submit" class="rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-800">Simpan</button>
+                                            <button type="button" wire:click="cancelEditAccount" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @else
+                                <tr>
+                                    <td class="py-2.5 font-mono text-xs font-bold text-slate-600">{{ $acc->code }}</td>
+                                    <td class="py-2.5 font-semibold text-slate-900">{{ $acc->name }}</td>
+                                    <td class="py-2.5"><span class="rounded-lg bg-slate-100 px-2 py-0.5 text-xs uppercase text-slate-600">{{ $acc->account_type }}</span></td>
+                                    <td class="py-2.5 text-right font-bold text-slate-900">Rp {{ number_format($balance, 0, ',', '.') }}</td>
+                                    <td class="py-2.5 text-right">
+                                        <div class="inline-flex items-center gap-1.5">
+                                            <button type="button" wire:click="startEditAccount({{ $acc->id }})" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 hover:border-blue-500 hover:text-blue-700">Edit</button>
+                                            <button type="button" wire:click="deleteAccount({{ $acc->id }})" data-swal-confirm="Hapus akun {{ $acc->name }}?" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Hapus</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endif
                         @endforeach
                     </tbody>
                 </table>

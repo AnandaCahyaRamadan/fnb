@@ -38,6 +38,14 @@ class AccountingManager extends Component
 
     public string $accType = 'expense';
 
+    public ?int $editAccId = null;
+
+    public string $editAccCode = '';
+
+    public string $editAccName = '';
+
+    public string $editAccType = 'expense';
+
     public ?string $errorMessage = null;
 
     public function mount(): void
@@ -66,6 +74,10 @@ class AccountingManager extends Component
             'debitAccountId' => ['required', 'exists:accounts,id'],
             'creditAccountId' => ['required', 'exists:accounts,id', 'different:debitAccountId'],
             'journalAmount' => ['required', 'numeric', 'gt:0'],
+        ], [
+            'creditAccountId.different' => 'Akun Kredit tidak boleh sama dengan Akun Debit.',
+            'journalDate.required' => 'Tanggal wajib diisi.',
+            'journalAmount.gt' => 'Nominal harus lebih dari 0.',
         ]);
 
         try {
@@ -85,6 +97,7 @@ class AccountingManager extends Component
             $this->journalDescription = '';
             $this->journalAmount = 0;
             session()->flash('status', 'Jurnal seimbang berhasil diposting (immutable).');
+            $this->dispatch('toast', icon: 'success', message: 'Jurnal seimbang berhasil diposting.');
         } catch (Throwable $e) {
             $this->errorMessage = $e->getMessage();
         }
@@ -136,6 +149,68 @@ class AccountingManager extends Component
         $this->accCode = '';
         $this->accName = '';
         session()->flash('status', 'Akun baru berhasil ditambahkan ke Bagan Akun.');
+    }
+
+    public function startEditAccount(int $accountId, TenantContextService $ctx): void
+    {
+        $account = Account::query()->where('tenant_id', $ctx->tenantId())->findOrFail($accountId);
+        $this->editAccId = $account->id;
+        $this->editAccCode = $account->code;
+        $this->editAccName = $account->name;
+        $this->editAccType = $account->account_type;
+    }
+
+    public function updateAccount(TenantContextService $ctx, SubscriptionGuardService $subscriptionGuard): void
+    {
+        if (! $subscriptionGuard->hasFullAccounting($ctx->tenant()) || ! $this->editAccId) {
+            return;
+        }
+
+        $this->validate([
+            'editAccCode' => ['required', 'string', 'max:30'],
+            'editAccName' => ['required', 'string', 'max:140'],
+            'editAccType' => ['required', 'in:asset,liability,equity,revenue,expense'],
+        ]);
+
+        $account = Account::query()->where('tenant_id', $ctx->tenantId())->findOrFail($this->editAccId);
+        $account->update([
+            'code' => $this->editAccCode,
+            'name' => $this->editAccName,
+            'account_type' => $this->editAccType,
+        ]);
+
+        $this->editAccId = null;
+        $this->dispatch('toast', icon: 'success', message: 'Akun berhasil diperbarui.');
+    }
+
+    public function cancelEditAccount(): void
+    {
+        $this->editAccId = null;
+    }
+
+    public function deleteAccount(int $accountId, TenantContextService $ctx, SubscriptionGuardService $subscriptionGuard): void
+    {
+        if (! $subscriptionGuard->hasFullAccounting($ctx->tenant())) {
+            return;
+        }
+
+        $account = Account::query()->where('tenant_id', $ctx->tenantId())->findOrFail($accountId);
+
+        $systemCodes = ['1001', '1002', '1101', '2001', '3001', '4001', '5001', '5101', '5102', '5103', '5104'];
+        if (in_array($account->code, $systemCodes, true)) {
+            $this->dispatch('toast', icon: 'error', message: 'Akun bawaan sistem tidak boleh dihapus.');
+
+            return;
+        }
+
+        if ($account->items()->exists()) {
+            $this->dispatch('toast', icon: 'error', message: 'Akun tidak bisa dihapus karena sudah memiliki transaksi jurnal.');
+
+            return;
+        }
+
+        $account->delete();
+        $this->dispatch('toast', icon: 'success', message: 'Akun berhasil dihapus.');
     }
 
     public function render(TenantContextService $ctx, AccountingService $accounting, SubscriptionGuardService $subscriptionGuard)
