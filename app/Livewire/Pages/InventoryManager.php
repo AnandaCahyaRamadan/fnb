@@ -33,6 +33,16 @@ class InventoryManager extends Component
 
     public float|string|null $ingMinStock = 0;
 
+    public ?int $editIngId = null;
+
+    public string $editIngName = '';
+
+    public string $editIngSku = '';
+
+    public string $editIngUnit = 'gram';
+
+    public float|string|null $editIngMinStock = 0;
+
     // Stock Adjustment
     public string $adjReason = 'Stock Opname';
 
@@ -82,6 +92,54 @@ class InventoryManager extends Component
         $this->ingSku = '';
         $this->ingMinStock = 0;
         session()->flash('status', 'Bahan baku '.$ing->name.' berhasil ditambahkan.');
+    }
+
+    public function startEditIngredient(int $ingredientId, TenantContextService $ctx): void
+    {
+        $ingredient = Ingredient::query()->where('tenant_id', $ctx->tenantId())->findOrFail($ingredientId);
+        $stock = Stock::query()->where('branch_id', $ctx->branchId())->where('ingredient_id', $ingredient->id)->first();
+
+        $this->editIngId = $ingredient->id;
+        $this->editIngName = $ingredient->name;
+        $this->editIngSku = $ingredient->sku;
+        $this->editIngUnit = $ingredient->unit;
+        $this->editIngMinStock = $stock ? (float) $stock->minimum_stock : 0;
+    }
+
+    public function updateIngredient(TenantContextService $ctx): void
+    {
+        if (! $ctx->hasPermission('inventory.manage') || ! $this->editIngId) {
+            return;
+        }
+
+        $this->validate([
+            'editIngName' => ['required', 'string', 'max:140'],
+            'editIngSku' => ['required', 'string', 'max:60'],
+            'editIngUnit' => ['required', 'string', 'max:30'],
+            'editIngMinStock' => ['required', 'numeric', 'min:0'],
+        ]);
+
+        $ingredient = Ingredient::query()->where('tenant_id', $ctx->tenantId())->findOrFail($this->editIngId);
+        $ingredient->update([
+            'name' => $this->editIngName,
+            'sku' => strtoupper($this->editIngSku),
+            'unit' => $this->editIngUnit,
+        ]);
+
+        if ($ctx->branchId()) {
+            Stock::query()->updateOrCreate(
+                ['branch_id' => $ctx->branchId(), 'ingredient_id' => $ingredient->id],
+                ['minimum_stock' => $this->editIngMinStock]
+            );
+        }
+
+        $this->editIngId = null;
+        $this->dispatch('toast', icon: 'success', message: 'Bahan baku berhasil diperbarui.');
+    }
+
+    public function cancelEditIngredient(): void
+    {
+        $this->editIngId = null;
     }
 
     public function submitAdjustment(TenantContextService $ctx, InventoryService $inventory): void

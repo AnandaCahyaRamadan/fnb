@@ -49,12 +49,38 @@
                 <h3 class="mb-3 text-base font-bold text-slate-900">Master Bahan Baku Tenant</h3>
                 <div class="divide-y divide-slate-100">
                     @foreach($ingredients as $ing)
-                        <div class="flex items-center justify-between py-2.5 text-sm">
-                            <div>
-                                <div class="font-bold text-slate-900">{{ $ing->name }}</div>
-                                <div class="text-xs text-slate-400">{{ $ing->sku }}</div>
-                            </div>
-                            <span class="rounded-lg bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">Satuan: {{ $ing->unit }}</span>
+                        <div class="py-2.5 text-sm">
+                            @if($editIngId === $ing->id)
+                                <form wire:submit="updateIngredient" class="space-y-2 rounded-xl border border-blue-200 bg-blue-50/40 p-3">
+                                    <div class="grid gap-2 sm:grid-cols-2">
+                                        <input type="text" wire:model="editIngName" required placeholder="Nama bahan" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                        <input type="text" wire:model="editIngSku" required placeholder="SKU" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs uppercase">
+                                        <select wire:model="editIngUnit" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                            <option value="gram">gram</option>
+                                            <option value="ml">ml</option>
+                                            <option value="pcs">pcs</option>
+                                            <option value="kg">kg</option>
+                                            <option value="liter">liter</option>
+                                        </select>
+                                        <input type="number" min="0" step="0.01" wire:model="editIngMinStock" required placeholder="Min. stok" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button type="submit" class="rounded-lg bg-blue-700 px-3 py-1 text-xs font-bold text-white hover:bg-blue-800">Simpan</button>
+                                        <button type="button" wire:click="cancelEditIngredient" class="rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+                                    </div>
+                                </form>
+                            @else
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="font-bold text-slate-900">{{ $ing->name }}</div>
+                                        <div class="text-xs text-slate-400">{{ $ing->sku }}</div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="rounded-lg bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">Satuan: {{ $ing->unit }}</span>
+                                        <button type="button" wire:click="startEditIngredient({{ $ing->id }})" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-blue-500 hover:text-blue-700">Edit</button>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                     @endforeach
                 </div>
