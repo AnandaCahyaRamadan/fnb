@@ -19,7 +19,7 @@ use Livewire\Component;
 use Throwable;
 
 #[Layout('layouts::app')]
-#[Title('Pelanggan & Loyalty — SajiPOS')]
+#[Title('Pelanggan & Loyalty — Raya POS')]
 class CustomerLoyalty extends Component
 {
     public string $tab = 'customers';

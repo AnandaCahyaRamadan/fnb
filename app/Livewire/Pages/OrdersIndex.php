@@ -12,7 +12,7 @@ use Livewire\Component;
 use Throwable;
 
 #[Layout('layouts::app')]
-#[Title('Riwayat & Validasi Order — SajiPOS')]
+#[Title('Riwayat & Validasi Order — Raya POS')]
 class OrdersIndex extends Component
 {
     public string $search = '';

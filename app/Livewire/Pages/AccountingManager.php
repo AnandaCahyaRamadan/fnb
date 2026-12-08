@@ -13,7 +13,7 @@ use Livewire\Component;
 use Throwable;
 
 #[Layout('layouts::app')]
-#[Title('Akuntansi & Jurnal — SajiPOS')]
+#[Title('Akuntansi & Jurnal — Raya POS')]
 class AccountingManager extends Component
 {
     public string $tab = 'journals';

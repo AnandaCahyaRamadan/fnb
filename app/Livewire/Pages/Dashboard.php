@@ -13,7 +13,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts::app')]
-#[Title('Dashboard — SajiPOS')]
+#[Title('Dashboard — Raya POS')]
 class Dashboard extends Component
 {
     public ?string $dateFrom = null;

@@ -51,7 +51,7 @@
                     S
                 </div>
                 <div class="leading-tight">
-                    <span class="block text-base font-extrabold tracking-tight text-slate-900">SajiPOS</span>
+                    <span class="block text-base font-extrabold tracking-tight text-slate-900">Raya POS</span>
                     <span class="block text-[11px] font-medium text-slate-500">Sistem Kasir &amp; Operasional
                         F&amp;B</span>
                 </div>
@@ -135,7 +135,7 @@
             {{-- Hero Visual Photo --}}
             <div class="lg:col-span-6 lg:-mt-8">
                 <div class="overflow-hidden rounded-2xl">
-                    <img src="{{ asset('images/landing/hero-pos.jpg') }}" alt="Kasir SajiPOS" class="h-[400px] sm:h-[460px] w-full object-cover scale-105 mix-blend-multiply brightness-110 contrast-110" />
+                    <img src="{{ asset('images/landing/hero-pos.jpg') }}" alt="Kasir Raya POS" class="h-[400px] sm:h-[460px] w-full object-cover scale-105 mix-blend-multiply brightness-110 contrast-110" />
                 </div>
             </div>
         </div>
@@ -419,7 +419,7 @@
                                     <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
                                 </div>
                                 <span class="rounded-md bg-white px-3 py-0.5 text-[11px] font-mono text-slate-500 border border-slate-200">
-                                    sajipos.id/store/{{ $tenant->slug }}
+                                    Raya POS.id/store/{{ $tenant->slug }}
                                 </span>
                                 <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">Live</span>
                             </div>
@@ -549,7 +549,7 @@
                 <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
                     <button type="button" @click="openFaq = openFaq === 1 ? null : 1"
                         class="flex w-full items-center justify-between px-6 py-4 text-left text-sm font-bold text-slate-900">
-                        <span>Apakah SajiPOS bisa digunakan untuk banyak cabang sekaligus?</span>
+                        <span>Apakah Raya POS bisa digunakan untuk banyak cabang sekaligus?</span>
                         <span class="text-blue-600" x-text="openFaq === 1 ? '−' : '+'"></span>
                     </button>
                     <div x-show="openFaq === 1" x-collapse class="px-6 pb-4 text-sm text-slate-600">
@@ -616,7 +616,7 @@
                         <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-extrabold text-sm">
                             S
                         </div>
-                        <span class="text-lg font-extrabold tracking-tight text-slate-900">SajiPOS</span>
+                        <span class="text-lg font-extrabold tracking-tight text-slate-900">Raya POS</span>
                     </div>
                     <p class="max-w-xs text-sm leading-relaxed text-slate-500">
                         Platform kasir POS, stok bahan baku, loyalty event, dan akuntansi double-entry untuk bisnis F&amp;B modern.
@@ -645,14 +645,14 @@
                 <div class="lg:col-span-3 space-y-3">
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-900">Dukungan</p>
                     <ul class="space-y-2.5 text-sm text-slate-600">
-                        <li>support@sajipos.id</li>
+                        <li>support@Raya POS.id</li>
                         <li>Senin – Minggu, 08.00 – 22.00 WIB</li>
                     </ul>
                 </div>
             </div>
 
             <div class="flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row">
-                <p>&copy; {{ date('Y') }} SajiPOS. Seluruh hak cipta dilindungi.</p>
+                <p>&copy; {{ date('Y') }} Raya POS. Seluruh hak cipta dilindungi.</p>
                 <p>Dibuat untuk operasional F&amp;B multi-cabang.</p>
             </div>
         </div>
@@ -673,7 +673,7 @@
             </svg>
         </button>
 
-        <a href="https://wa.me/6281234567890?text=Halo%20SajiPOS%2C%20saya%20ingin%20tanya%20tentang%20aplikasi%20kasir%20F%26B"
+        <a href="https://wa.me/6281234567890?text=Halo%20Raya POS%2C%20saya%20ingin%20tanya%20tentang%20aplikasi%20kasir%20F%26B"
            target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 hover:bg-[#20BD5A] hover:-translate-y-0.5 transition-all">
             <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">

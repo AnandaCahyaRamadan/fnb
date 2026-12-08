@@ -13,7 +13,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts::app')]
-#[Title('Langganan SaaS — SajiPOS')]
+#[Title('Langganan SaaS — Raya POS')]
 class SubscriptionManager extends Component
 {
     public string $paymentMethod = 'bank_transfer';

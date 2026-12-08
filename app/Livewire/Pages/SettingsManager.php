@@ -22,7 +22,7 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 
 #[Layout('layouts::app')]
-#[Title('Cabang, Staf & Pengaturan — SajiPOS')]
+#[Title('Cabang, Staf & Pengaturan — Raya POS')]
 class SettingsManager extends Component
 {
     use WithFileUploads;

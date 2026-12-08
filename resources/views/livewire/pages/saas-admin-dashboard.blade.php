@@ -10,7 +10,7 @@
                 <span class="inline-flex rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-blue-700">Platform Super Admin</span>
                 <span class="text-xs font-semibold text-slate-500">{{ $platformAdminCount }} Internal Admin • {{ $totalUsers }} Total User</span>
             </div>
-            <h2 class="mt-1.5 text-xl font-extrabold text-slate-900">Control Center Internal SaaS SajiPOS</h2>
+            <h2 class="mt-1.5 text-xl font-extrabold text-slate-900">Control Center Internal SaaS Raya POS</h2>
             <p class="mt-0.5 text-sm text-slate-600">Kelola pertumbuhan MRR, onboarding tenant, kuota cabang &amp; user, domain kustom, paket SaaS, billing, hingga audit sistem.</p>
         </div>
         <div class="grid grid-cols-1 sm:flex sm:flex-wrap lg:flex-nowrap shrink-0 gap-2">
@@ -259,7 +259,7 @@
 
             <div class="rounded-2xl border border-slate-200 bg-white p-5 h-fit">
                 <h3 class="mb-3 text-base font-bold text-slate-900">Tambah Admin Internal SaaS</h3>
-                <p class="mb-3 text-xs text-slate-500">Buat akun baru khusus tim internal pengelola platform SajiPOS.</p>
+                <p class="mb-3 text-xs text-slate-500">Buat akun baru khusus tim internal pengelola platform Raya POS.</p>
                 <form wire:submit="createPlatformAdmin" class="space-y-3">
                     <input type="text" wire:model="adminName" required placeholder="Nama Lengkap" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
                     <input type="email" wire:model="adminEmail" required placeholder="Email Internal" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">

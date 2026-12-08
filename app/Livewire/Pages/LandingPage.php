@@ -9,7 +9,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts::guest')]
-#[Title('SajiPOS — Platform POS SaaS Multi-Cabang F&B')]
+#[Title('Raya POS — Platform POS SaaS Multi-Cabang F&B')]
 class LandingPage extends Component
 {
     public function render()

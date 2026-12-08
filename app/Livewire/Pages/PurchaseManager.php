@@ -14,7 +14,7 @@ use Livewire\Component;
 use Throwable;
 
 #[Layout('layouts::app')]
-#[Title('Pembelian & Supplier — SajiPOS')]
+#[Title('Pembelian & Supplier — Raya POS')]
 class PurchaseManager extends Component
 {
     public string $supName = '';

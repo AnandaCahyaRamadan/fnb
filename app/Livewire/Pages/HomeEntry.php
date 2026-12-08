@@ -17,7 +17,7 @@ class HomeEntry extends Component
 
         $title = $domain && $tenant && $branch
             ? "{$tenant->name} — {$branch->name} | Pesan Online"
-            : 'SajiPOS — Platform POS SaaS Multi-Cabang F&B';
+            : 'Raya POS — Platform POS SaaS Multi-Cabang F&B';
 
         return view('livewire.pages.home-entry', [
             'isDomainLocked' => $domainContext->isDomainLocked(),

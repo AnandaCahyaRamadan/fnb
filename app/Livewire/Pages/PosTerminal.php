@@ -16,7 +16,7 @@ use Livewire\Component;
 use Throwable;
 
 #[Layout('layouts::app')]
-#[Title('Kasir POS — SajiPOS')]
+#[Title('Kasir POS — Raya POS')]
 class PosTerminal extends Component
 {
     public string $search = '';

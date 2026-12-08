@@ -16,7 +16,7 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 
 #[Layout('layouts::app')]
-#[Title('Katalog & Resep — SajiPOS')]
+#[Title('Katalog & Resep — Raya POS')]
 class CatalogManager extends Component
 {
     use WithFileUploads;

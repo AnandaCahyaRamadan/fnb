@@ -204,7 +204,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'SajiPOS - POS SaaS F&B' }}</title>
+    <title>{{ $title ?? 'Raya POS - POS SaaS F&B' }}</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -314,7 +314,7 @@
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <div class="truncate text-base font-extrabold tracking-tight text-slate-900">SajiPOS</div>
+                        <div class="truncate text-base font-extrabold tracking-tight text-slate-900">Raya POS</div>
                         <div class="truncate text-[11px] font-medium text-slate-500">F&amp;B Multi-Branch SaaS</div>
                     </div>
                 </div>
@@ -583,7 +583,7 @@
 
         window.confirmLogout = function() {
             Swal.fire({
-                title: 'Keluar dari SajiPOS?',
+                title: 'Keluar dari Raya POS?',
                 text: 'Sesi Anda akan diakhiri.',
                 icon: 'question',
                 showCancelButton: true,

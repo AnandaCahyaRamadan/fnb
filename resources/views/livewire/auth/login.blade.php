@@ -10,13 +10,13 @@
     <div class="animate-fade-up grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10 lg:grid-cols-12">
         {{-- Left Visual Panel --}}
         <div class="relative hidden lg:col-span-5 lg:flex lg:flex-col lg:justify-between bg-slate-900 p-8 text-white">
-            <img src="{{ asset('images/landing/cafe-pos.jpg') }}" alt="SajiPOS" class="absolute inset-0 h-full w-full object-cover opacity-40" />
+            <img src="{{ asset('images/landing/cafe-pos.jpg') }}" alt="Raya POS" class="absolute inset-0 h-full w-full object-cover opacity-40" />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/60 to-slate-900/40"></div>
 
             <div class="relative z-10">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
                     <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-extrabold text-sm">S</div>
-                    <span class="text-lg font-extrabold tracking-tight">{{ $isDomainLocked && $domainTenant ? $domainTenant->name : 'SajiPOS' }}</span>
+                    <span class="text-lg font-extrabold tracking-tight">{{ $isDomainLocked && $domainTenant ? $domainTenant->name : 'Raya POS' }}</span>
                 </a>
             </div>
 
@@ -41,7 +41,7 @@
                         S
                     </div>
                     <span class="text-lg font-extrabold tracking-tight text-slate-900">
-                        {{ $isDomainLocked && $domainTenant ? $domainTenant->name : 'SajiPOS' }}
+                        {{ $isDomainLocked && $domainTenant ? $domainTenant->name : 'Raya POS' }}
                     </span>
                 </a>
                 <a href="{{ route('home') }}" class="ml-auto text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors">
@@ -122,9 +122,9 @@
                         <div class="font-bold text-slate-900">Finance</div>
                         <div class="text-slate-500 truncate">finance@kopisenja.test</div>
                     </button>
-                    <button type="button" wire:click="loginDemo('superadmin@sajipos.test')" class="col-span-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-left text-xs hover:border-indigo-400 hover:bg-indigo-100/70 transition">
+                    <button type="button" wire:click="loginDemo('superadmin@Raya POS.test')" class="col-span-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-left text-xs hover:border-indigo-400 hover:bg-indigo-100/70 transition">
                         <div class="font-bold text-indigo-900">Internal SaaS Super Admin</div>
-                        <div class="text-indigo-600 truncate">superadmin@sajipos.test (Manajemen Tenant, Paket &amp; Tagihan SaaS)</div>
+                        <div class="text-indigo-600 truncate">superadmin@Raya POS.test (Manajemen Tenant, Paket &amp; Tagihan SaaS)</div>
                     </button>
                 </div>
             @endif

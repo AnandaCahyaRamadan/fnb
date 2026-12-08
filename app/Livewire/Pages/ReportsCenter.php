@@ -17,7 +17,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts::app')]
-#[Title('Laporan Bisnis & Keuangan — SajiPOS')]
+#[Title('Laporan Bisnis & Keuangan — Raya POS')]
 class ReportsCenter extends Component
 {
     public string $tab = 'pnl';

@@ -22,7 +22,7 @@ use Livewire\Attributes\Url;
 use Livewire\Component;
 
 #[Layout('layouts::app')]
-#[Title('Manajemen Internal SaaS — SajiPOS Platform')]
+#[Title('Manajemen Internal SaaS — Raya POS Platform')]
 class SaasAdminDashboard extends Component
 {
     #[Url]

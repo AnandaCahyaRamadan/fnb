@@ -19,7 +19,7 @@ use Livewire\Component;
 use Throwable;
 
 #[Layout('layouts::app')]
-#[Title('Inventori, Opname & Transfer — SajiPOS')]
+#[Title('Inventori, Opname & Transfer — Raya POS')]
 class InventoryManager extends Component
 {
     public string $tab = 'stocks';

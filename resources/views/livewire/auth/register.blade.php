@@ -10,13 +10,13 @@
     <div class="animate-fade-up grid w-full max-w-6xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10 lg:grid-cols-12">
         {{-- Left Visual Panel --}}
         <div class="relative hidden lg:col-span-4 lg:flex lg:flex-col lg:justify-between bg-slate-900 p-8 text-white">
-            <img src="{{ asset('images/landing/restaurant-kitchen.jpg') }}" alt="SajiPOS" class="absolute inset-0 h-full w-full object-cover opacity-40" />
+            <img src="{{ asset('images/landing/restaurant-kitchen.jpg') }}" alt="Raya POS" class="absolute inset-0 h-full w-full object-cover opacity-40" />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/60 to-slate-900/40"></div>
 
             <div class="relative z-10">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
                     <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-extrabold text-sm">S</div>
-                    <span class="text-lg font-extrabold tracking-tight">SajiPOS</span>
+                    <span class="text-lg font-extrabold tracking-tight">Raya POS</span>
                 </a>
             </div>
 
@@ -40,7 +40,7 @@
                     <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-extrabold text-sm">
                         S
                     </div>
-                    <span class="text-lg font-extrabold tracking-tight text-slate-900">SajiPOS</span>
+                    <span class="text-lg font-extrabold tracking-tight text-slate-900">Raya POS</span>
                 </a>
                 <a href="{{ route('home') }}" class="ml-auto text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors">
                     ← Kembali ke Beranda
