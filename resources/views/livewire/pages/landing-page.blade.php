@@ -632,11 +632,10 @@
             <div class="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
                 <div class="lg:col-span-4 space-y-3">
                     <div class="flex items-center gap-2.5">
-                        <div
-                            class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-extrabold text-sm">
-                            S
-                        </div>
-                        <span class="text-lg font-extrabold tracking-tight text-slate-900">Raya POS</span>
+                        <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+                            <img src="{{ asset('images/landing/logo.png') }}" alt="Raya POS"
+                                class="h-9 w-auto object-contain" />
+                        </a>
                     </div>
                     <p class="max-w-xs text-sm leading-relaxed text-slate-500">
                         Platform kasir POS, stok bahan baku, loyalty event, dan akuntansi double-entry untuk bisnis
