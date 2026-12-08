@@ -2,7 +2,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
         <div class="flex flex-wrap gap-2">
             @foreach(['pnl' => 'Laba Rugi (P&L)', 'balance' => 'Neraca & Arus Kas', 'margin' => 'HPP & Margin Produk', 'sales' => 'Penjualan & Pembelian'] as $tKey => $tLabel)
-                <button type="button" wire:click="$set('tab', '{{ $tKey }}')" class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === $tKey ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">
+                <button type="button" wire:click="$set('tab', '{{ $tKey }}')" class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === $tKey ? 'bg-blue-700 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">
                     <span>{{ $tLabel }}</span>
                     @if($tKey === 'balance' && ! $hasFullAccounting)
                         <span class="rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-800">Growth+</span>
@@ -74,7 +74,7 @@
             <div class="mx-auto max-w-xl rounded-2xl border border-amber-200 bg-white p-8 text-center shadow-2xs">
                 <h3 class="text-lg font-extrabold text-slate-900">Laporan Neraca &amp; Arus Kas Terkunci</h3>
                 <p class="mt-2 text-sm text-slate-600">Laporan Neraca dan Arus Kas rinci tersedia pada paket <strong>Growth</strong> dan <strong>Enterprise</strong>. Upgrade paket Anda untuk membuka akses penuh.</p>
-                <a href="{{ route('subscription') }}" wire:navigate class="mt-5 inline-block rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Upgrade Paket →</a>
+                <a href="{{ route('subscription') }}" wire:navigate class="mt-5 inline-block rounded-xl bg-blue-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Upgrade Paket →</a>
             </div>
         @else
         <div class="grid gap-6 lg:grid-cols-2">
@@ -147,7 +147,7 @@
                                 <td class="py-3 text-right font-semibold">Rp {{ number_format($pm->sales, 0, ',', '.') }}</td>
                                 <td class="py-3 text-right text-slate-600">Rp {{ number_format($pm->cogs, 0, ',', '.') }}</td>
                                 <td class="py-3 text-right font-bold text-emerald-700">Rp {{ number_format($margin, 0, ',', '.') }}</td>
-                                <td class="py-3 text-right font-bold text-blue-600">{{ number_format($pct, 1) }}%</td>
+                                <td class="py-3 text-right font-bold text-blue-700">{{ number_format($pct, 1) }}%</td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -165,7 +165,7 @@
                                 <div class="font-bold uppercase text-slate-900">{{ $pm->payment_method }}</div>
                                 <div class="text-xs text-slate-500">{{ $pm->tx_count }} transaksi pembayaran</div>
                             </div>
-                            <div class="font-extrabold text-blue-600">Rp {{ number_format($pm->total_amount, 0, ',', '.') }}</div>
+                            <div class="font-extrabold text-blue-700">Rp {{ number_format($pm->total_amount, 0, ',', '.') }}</div>
                         </div>
                     @endforeach
                 </div>

@@ -36,12 +36,12 @@
         <div class="mb-6">
             <div class="mb-4 flex items-center justify-between">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-2 lg:hidden">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-extrabold text-sm">
+                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-blue-700 text-white font-extrabold text-sm">
                         S
                     </div>
                     <span class="text-lg font-extrabold tracking-tight text-slate-900">Raya POS</span>
                 </a>
-                <a href="{{ route('home') }}" class="ml-auto text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors">
+                <a href="{{ route('home') }}" class="ml-auto text-xs font-semibold text-slate-500 hover:text-blue-700 transition-colors">
                     ← Kembali ke Beranda
                 </a>
             </div>
@@ -108,12 +108,12 @@
                 </select>
             </div>
 
-            <button type="submit" class="w-full rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-700 transition">
+            <button type="submit" class="w-full rounded-xl bg-blue-700 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-800 transition">
                 Buat Bisnis &amp; Mulai Trial
             </button>
 
             <p class="text-center text-xs text-slate-500">
-                Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-blue-600 hover:underline">Masuk di sini</a>
+                Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-blue-700 hover:underline">Masuk di sini</a>
             </p>
         </form>
         </div>

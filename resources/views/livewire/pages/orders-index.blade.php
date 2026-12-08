@@ -27,7 +27,7 @@
                     <option value="cancelled">Cancelled</option>
                 </select>
                 @if($canManagePos)
-                    <a href="{{ route('pos') }}" wire:navigate class="rounded-xl bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-700">+ Order Baru</a>
+                    <a href="{{ route('pos') }}" wire:navigate class="rounded-xl bg-blue-700 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-800">+ Order Baru</a>
                 @endif
             </div>
         </div>

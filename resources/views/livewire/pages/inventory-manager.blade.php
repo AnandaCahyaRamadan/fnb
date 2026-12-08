@@ -5,7 +5,7 @@
 
     <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
         @foreach(['stocks' => 'Saldo Stok & Avg Cost', 'ingredients' => 'Master Bahan', 'adjustments' => 'Penyesuaian / Opname', 'transfers' => 'Transfer Cabang', 'history' => 'Mutasi & Biaya'] as $tKey => $tLabel)
-            <button type="button" wire:click="$set('tab', '{{ $tKey }}')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === $tKey ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">
+            <button type="button" wire:click="$set('tab', '{{ $tKey }}')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === $tKey ? 'bg-blue-700 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">
                 {{ $tLabel }}
             </button>
         @endforeach
@@ -86,7 +86,7 @@
                         <label class="mb-1 block text-xs font-semibold text-slate-600">Minimum Stok</label>
                         <input type="number" wire:model="ingMinStock" min="0" placeholder="Contoh: 1000" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
                     </div>
-                    <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Simpan Bahan</button>
+                    <button type="submit" class="w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Simpan Bahan</button>
                 </form>
             </div>
         </div>
@@ -139,7 +139,7 @@
                         <label class="mb-1 block text-xs font-semibold text-slate-600">Catatan</label>
                         <input type="text" wire:model="adjNotes" placeholder="Catatan penyesuaian stok..." class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
                     </div>
-                    <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Posting Penyesuaian &amp; Jurnal</button>
+                    <button type="submit" class="w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Posting Penyesuaian &amp; Jurnal</button>
                 </form>
             </div>
         </div>
@@ -191,7 +191,7 @@
                             <label class="mb-1 block text-xs font-semibold text-slate-600">Kuantitas Transfer</label>
                             <input type="number" step="0.01" min="0.01" wire:model="trfQty" required placeholder="Jumlah transfer" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
                         </div>
-                        <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Proses Transfer Cabang</button>
+                        <button type="submit" class="w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Proses Transfer Cabang</button>
                     </form>
                 @endif
             </div>

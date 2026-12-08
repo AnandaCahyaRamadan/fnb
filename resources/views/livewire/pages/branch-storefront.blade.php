@@ -4,7 +4,7 @@
         <div class="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <a href="{{ route('home') }}" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-xs font-extrabold text-white shadow-sm">
+                    <a href="{{ route('home') }}" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-700 text-xs font-extrabold text-white shadow-sm">
                         {{ strtoupper(substr($tenant->name, 0, 2)) }}
                     </a>
                     <div class="min-w-0">
@@ -31,7 +31,7 @@
                 <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600 text-xl font-bold">!</div>
                 <h2 class="mt-4 text-lg font-extrabold text-slate-900">Outlet Sementara Tidak Menerima Pesanan Online</h2>
                 <p class="mt-2 text-sm text-slate-600">Masa trial atau langganan SaaS untuk <strong>{{ $tenant->name }}</strong> telah berakhir. Silakan hubungi pengelola outlet atau login staf untuk mengaktifkan paket.</p>
-                <a href="{{ route('login') }}" class="mt-5 inline-block rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Login Staf / Pemilik</a>
+                <a href="{{ route('login') }}" class="mt-5 inline-block rounded-xl bg-blue-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Login Staf / Pemilik</a>
             </div>
         @else
         <div class="grid gap-6 lg:grid-cols-12">
@@ -45,9 +45,9 @@
                 <div class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
                     <input type="text" wire:model.live.debounce.250ms="search" placeholder="Cari kopi, matcha, pastry..." class="w-full max-w-xs rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-blue-500 focus:bg-white focus:outline-none">
                     <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
-                        <button type="button" wire:click="$set('selectedCategoryId', null)" class="shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition {{ $selectedCategoryId === null ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">Semua</button>
+                        <button type="button" wire:click="$set('selectedCategoryId', null)" class="shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition {{ $selectedCategoryId === null ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">Semua</button>
                         @foreach($categories as $cat)
-                            <button type="button" wire:click="$set('selectedCategoryId', {{ $cat->id }})" class="shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition {{ $selectedCategoryId === $cat->id ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">{{ $cat->name }}</button>
+                            <button type="button" wire:click="$set('selectedCategoryId', {{ $cat->id }})" class="shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition {{ $selectedCategoryId === $cat->id ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">{{ $cat->name }}</button>
                         @endforeach
                     </div>
                 </div>
@@ -81,7 +81,7 @@
 
                             <div class="mt-3 flex items-center justify-between gap-1.5 border-t border-slate-100 px-3 py-2.5 sm:px-4 sm:py-3">
                                 <span class="whitespace-nowrap text-xs sm:text-sm font-extrabold text-slate-900">Rp {{ number_format($price, 0, ',', '.') }}</span>
-                                <button type="button" wire:click="selectProduct({{ $product->id }})" class="shrink-0 whitespace-nowrap rounded-xl bg-blue-600 px-2.5 py-1.5 text-[11px] sm:px-3.5 sm:text-xs font-bold text-white hover:bg-blue-700 transition">
+                                <button type="button" wire:click="selectProduct({{ $product->id }})" class="shrink-0 whitespace-nowrap rounded-xl bg-blue-700 px-2.5 py-1.5 text-[11px] sm:px-3.5 sm:text-xs font-bold text-white hover:bg-blue-800 transition">
                                     + Pesan
                                 </button>
                             </div>
@@ -115,7 +115,7 @@
                                     @if(!empty($row['addon_names']))
                                         <div class="text-[11px] text-slate-500">+ {{ implode(', ', $row['addon_names']) }}</div>
                                     @endif
-                                    <div class="mt-1 text-xs font-semibold text-blue-600">Rp {{ number_format($row['unit_price'], 0, ',', '.') }}</div>
+                                    <div class="mt-1 text-xs font-semibold text-blue-700">Rp {{ number_format($row['unit_price'], 0, ',', '.') }}</div>
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <button type="button" wire:click="decrementItem('{{ $row['key'] }}')" class="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-xs font-bold">-</button>
@@ -136,7 +136,7 @@
                         <div class="flex justify-between text-slate-600"><span>Pajak ({{ $taxPercent }}%)</span><span class="font-semibold">Rp {{ number_format($tax, 0, ',', '.') }}</span></div>
                         <div class="flex justify-between border-t border-slate-100 pt-2 text-base font-extrabold text-slate-900">
                             <span>Total Bayar</span>
-                            <span class="text-blue-600">Rp {{ number_format($grandTotal, 0, ',', '.') }}</span>
+                            <span class="text-blue-700">Rp {{ number_format($grandTotal, 0, ',', '.') }}</span>
                         </div>
                     </div>
 
@@ -144,17 +144,17 @@
                     <form wire:submit="submitOrder" class="space-y-3 border-t border-slate-200 pt-3">
                         <div class="grid grid-cols-3 gap-1.5 rounded-xl bg-slate-100 p-1">
                             @foreach(['take_away' => 'Pickup', 'dine_in' => 'Dine In', 'delivery' => 'Delivery'] as $tKey => $tLabel)
-                                <button type="button" wire:click="$set('orderType', '{{ $tKey }}')" class="rounded-lg py-1.5 text-xs font-bold transition {{ $orderType === $tKey ? 'bg-white text-blue-600 shadow-2xs' : 'text-slate-600' }}">{{ $tLabel }}</button>
+                                <button type="button" wire:click="$set('orderType', '{{ $tKey }}')" class="rounded-lg py-1.5 text-xs font-bold transition {{ $orderType === $tKey ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600' }}">{{ $tLabel }}</button>
                             @endforeach
                         </div>
 
                         <div>
                             <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">Status Keanggotaan</label>
                             <div class="grid {{ $loyaltyEnabled ? 'grid-cols-3' : 'grid-cols-2' }} gap-1.5 rounded-xl bg-slate-100 p-1">
-                                <button type="button" wire:click="$set('memberMode', 'non_member')" class="rounded-lg py-1.5 text-[11px] font-bold transition {{ $memberMode === 'non_member' ? 'bg-white text-blue-600 shadow-2xs' : 'text-slate-600' }}">Belum Member</button>
-                                <button type="button" wire:click="$set('memberMode', 'existing_member')" class="rounded-lg py-1.5 text-[11px] font-bold transition {{ $memberMode === 'existing_member' ? 'bg-white text-blue-600 shadow-2xs' : 'text-slate-600' }}">Sudah Member</button>
+                                <button type="button" wire:click="$set('memberMode', 'non_member')" class="rounded-lg py-1.5 text-[11px] font-bold transition {{ $memberMode === 'non_member' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600' }}">Belum Member</button>
+                                <button type="button" wire:click="$set('memberMode', 'existing_member')" class="rounded-lg py-1.5 text-[11px] font-bold transition {{ $memberMode === 'existing_member' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600' }}">Sudah Member</button>
                                 @if($loyaltyEnabled)
-                                    <button type="button" wire:click="$set('memberMode', 'new_member')" class="rounded-lg py-1.5 text-[11px] font-bold transition {{ $memberMode === 'new_member' ? 'bg-white text-blue-600 shadow-2xs' : 'text-slate-600' }}">Daftar Member</button>
+                                    <button type="button" wire:click="$set('memberMode', 'new_member')" class="rounded-lg py-1.5 text-[11px] font-bold transition {{ $memberMode === 'new_member' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600' }}">Daftar Member</button>
                                 @endif
                             </div>
                         </div>
@@ -210,11 +210,11 @@
                                 @if($qrisData['nmid'])
                                     <div class="font-mono text-[10px] text-slate-500">NMID: {{ $qrisData['nmid'] }}</div>
                                 @endif
-                                <div class="text-[11px] font-bold text-blue-600">Total Scan: Rp {{ number_format($grandTotal, 0, ',', '.') }}</div>
+                                <div class="text-[11px] font-bold text-blue-700">Total Scan: Rp {{ number_format($grandTotal, 0, ',', '.') }}</div>
                             </div>
                         @endif
 
-                        <button type="submit" wire:loading.attr="disabled" class="w-full rounded-xl bg-blue-600 py-3 text-sm font-extrabold text-white shadow-sm shadow-blue-200 hover:bg-blue-700 disabled:opacity-50 transition">
+                        <button type="submit" wire:loading.attr="disabled" class="w-full rounded-xl bg-blue-700 py-3 text-sm font-extrabold text-white shadow-sm shadow-blue-200 hover:bg-blue-800 disabled:opacity-50 transition">
                             Buat Pesanan Sekarang
                         </button>
                     </form>
@@ -230,9 +230,9 @@
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-3">
                 <div>
                     <div class="text-[11px] font-semibold text-slate-500">{{ collect($cart)->sum('quantity') }} Item di Keranjang</div>
-                    <div class="text-sm font-extrabold text-blue-600">Rp {{ number_format($grandTotal ?? 0, 0, ',', '.') }}</div>
+                    <div class="text-sm font-extrabold text-blue-700">Rp {{ number_format($grandTotal ?? 0, 0, ',', '.') }}</div>
                 </div>
-                <button type="button" onclick="document.getElementById('storefront-cart')?.scrollIntoView({ behavior: 'smooth' })" class="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700">
+                <button type="button" onclick="document.getElementById('storefront-cart')?.scrollIntoView({ behavior: 'smooth' })" class="rounded-xl bg-blue-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-800">
                     Lihat Pesanan ({{ collect($cart)->sum('quantity') }})
                 </button>
             </div>
@@ -258,7 +258,7 @@
                             @foreach($modalProduct->variants as $v)
                                 <label class="flex cursor-pointer items-center justify-between rounded-xl border p-3 text-xs {{ $modalVariantId == $v->id ? 'border-blue-500 bg-blue-50 text-blue-800' : 'border-slate-200' }}">
                                     <div class="flex items-center gap-2">
-                                        <input type="radio" wire:model.live="modalVariantId" value="{{ $v->id }}" class="text-blue-600">
+                                        <input type="radio" wire:model.live="modalVariantId" value="{{ $v->id }}" class="text-blue-700">
                                         <span class="font-bold">{{ $v->name }}</span>
                                     </div>
                                     <span class="font-semibold">Rp {{ number_format($v->price, 0, ',', '.') }}</span>
@@ -275,10 +275,10 @@
                             @foreach($modalProduct->addons as $addon)
                                 <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 p-2.5 text-xs hover:bg-slate-50">
                                     <div class="flex items-center gap-2">
-                                        <input type="checkbox" wire:model="modalAddonIds" value="{{ $addon->id }}" class="rounded text-blue-600">
+                                        <input type="checkbox" wire:model="modalAddonIds" value="{{ $addon->id }}" class="rounded text-blue-700">
                                         <span class="font-semibold text-slate-800">{{ $addon->name }}</span>
                                     </div>
-                                    <span class="font-bold text-blue-600">+Rp {{ number_format($addon->additional_price, 0, ',', '.') }}</span>
+                                    <span class="font-bold text-blue-700">+Rp {{ number_format($addon->additional_price, 0, ',', '.') }}</span>
                                 </label>
                             @endforeach
                         </div>
@@ -287,7 +287,7 @@
 
                 <div class="mt-6 flex justify-end gap-2">
                     <button type="button" wire:click="$set('showOptionModal', false)" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold">Batal</button>
-                    <button type="button" wire:click="confirmProductOptions" class="rounded-xl bg-blue-600 px-5 py-2 text-xs font-bold text-white hover:bg-blue-700">Tambah ke Pesanan</button>
+                    <button type="button" wire:click="confirmProductOptions" class="rounded-xl bg-blue-700 px-5 py-2 text-xs font-bold text-white hover:bg-blue-800">Tambah ke Pesanan</button>
                 </div>
             </div>
         </div>
@@ -348,7 +348,7 @@
                     <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-center space-y-1.5">
                         <div class="text-[11px] font-bold text-slate-700">Scan QRIS &amp; Tunjukkan ke Kasir</div>
                         <img src="{{ $qrisData['url'] }}" alt="QRIS Statis" class="mx-auto h-36 w-36 rounded-lg border border-slate-200 bg-white object-contain p-1.5">
-                        <div class="text-xs font-extrabold text-blue-600">Rp {{ number_format($completedOrder->total, 0, ',', '.') }}</div>
+                        <div class="text-xs font-extrabold text-blue-700">Rp {{ number_format($completedOrder->total, 0, ',', '.') }}</div>
                     </div>
                 @endif
 
@@ -358,7 +358,7 @@
                     </div>
                 @endif
 
-                <button type="button" wire:click="closeConfirmation" class="mt-5 w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">
+                <button type="button" wire:click="closeConfirmation" class="mt-5 w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">
                     Pesan Menu Lainnya
                 </button>
             </div>

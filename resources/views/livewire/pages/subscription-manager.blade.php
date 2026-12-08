@@ -3,7 +3,7 @@
         <div class="rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 via-white to-amber-50 p-6">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Paket SaaS Aktif</div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Paket SaaS Aktif</div>
                     <h2 class="mt-1 text-2xl font-extrabold text-slate-900">{{ $subscription->plan->name }}</h2>
                     <p class="mt-1 text-sm text-slate-600">
                         Status: <strong class="uppercase text-emerald-700">{{ $subscription->status }}</strong>
@@ -40,7 +40,7 @@
                         </li>
                     @endforeach
                 </ul>
-                <button type="button" wire:click="switchPlan({{ $plan->id }})" class="mt-5 rounded-xl {{ $isCurrent ? 'bg-slate-900 text-white hover:bg-slate-800' : 'bg-blue-600 text-white hover:bg-blue-700' }} py-2.5 text-xs font-bold transition">
+                <button type="button" wire:click="switchPlan({{ $plan->id }})" class="mt-5 rounded-xl {{ $isCurrent ? 'bg-slate-900 text-white hover:bg-slate-800' : 'bg-blue-700 text-white hover:bg-blue-800' }} py-2.5 text-xs font-bold transition">
                     {{ $isCurrent ? 'Perpanjang Paket' : 'Pilih & Aktifkan Paket' }}
                 </button>
             </div>

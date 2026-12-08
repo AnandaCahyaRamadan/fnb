@@ -17,7 +17,7 @@
             <button type="button" wire:click="syncAllSubscriptions" class="inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-blue-200 bg-white px-3.5 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50 transition">
                 ↻ Sync Trial/Expired
             </button>
-            <button type="button" wire:click="$set('showCreateTenantModal', true)" class="inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-700 transition">
+            <button type="button" wire:click="$set('showCreateTenantModal', true)" class="inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-blue-700 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-800 transition">
                 + Onboard Tenant Baru
             </button>
         </div>

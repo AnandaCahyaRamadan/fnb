@@ -10,7 +10,7 @@
         </div>
         <div class="grid grid-cols-1 sm:flex sm:flex-wrap lg:flex-nowrap shrink-0 gap-2">
             @if($ctx->hasPermission('pos.access'))
-                <a href="{{ route('pos') }}" wire:navigate class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-blue-600 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-blue-700 transition">
+                <a href="{{ route('pos') }}" wire:navigate class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-blue-700 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-blue-800 transition">
                     <span>+ Buka Kasir POS</span>
                 </a>
             @endif
@@ -45,7 +45,7 @@
         <div class="rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Total Penjualan</span>
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </span>
             </div>
@@ -90,7 +90,7 @@
             <div class="mb-4 flex items-center justify-between">
                 <h3 class="text-base font-bold text-slate-900">Transaksi Penjualan Terbaru</h3>
                 @if($ctx->hasAnyPermission(['pos.access', 'reports.view']))
-                    <a href="{{ route('orders') }}" wire:navigate class="text-xs font-semibold text-blue-600 hover:underline">Lihat Semua →</a>
+                    <a href="{{ route('orders') }}" wire:navigate class="text-xs font-semibold text-blue-700 hover:underline">Lihat Semua →</a>
                 @endif
             </div>
             <div class="overflow-x-auto">
@@ -136,7 +136,7 @@
                                 <div class="truncate text-sm font-semibold text-slate-800">{{ $item->product_name }}</div>
                                 <div class="text-xs text-slate-500">{{ $item->total_qty }} porsi terjual</div>
                             </div>
-                            <div class="text-sm font-bold text-blue-600">Rp {{ number_format($item->total_sales, 0, ',', '.') }}</div>
+                            <div class="text-sm font-bold text-blue-700">Rp {{ number_format($item->total_sales, 0, ',', '.') }}</div>
                         </div>
                     @empty
                         <div class="text-sm text-slate-400">Belum ada data penjualan.</div>
@@ -148,7 +148,7 @@
                 <div class="mb-3 flex items-center justify-between">
                     <h3 class="text-base font-bold text-slate-900">Stok Minimum Cabang</h3>
                     @if($ctx->hasPermission('inventory.manage'))
-                        <a href="{{ route('inventory') }}" wire:navigate class="text-xs font-semibold text-blue-600 hover:underline">Kelola</a>
+                        <a href="{{ route('inventory') }}" wire:navigate class="text-xs font-semibold text-blue-700 hover:underline">Kelola</a>
                     @endif
                 </div>
                 <div class="space-y-2">

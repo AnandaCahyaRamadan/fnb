@@ -1,5 +1,5 @@
 <div
-    class="min-h-screen bg-[#F8FAFC] bg-grid-pattern text-slate-900 overflow-x-hidden selection:bg-blue-600 selection:text-white">
+    class="min-h-screen bg-[#F8FAFC] bg-grid-pattern text-slate-900 overflow-x-hidden selection:bg-blue-700 selection:text-white">
     <style>
         html {
             scroll-behavior: smooth;
@@ -66,7 +66,7 @@
             <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
                 @if (auth()->user())
                     <a href="{{ auth()->user()->is_super_admin ? route('saas.admin') : route('dashboard') }}"
-                        class="whitespace-nowrap rounded-lg bg-blue-600 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-semibold text-white hover:bg-blue-700 transition-colors">
+                        class="whitespace-nowrap rounded-lg bg-blue-700 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-semibold text-white hover:bg-blue-800 transition-colors">
                         Buka Dashboard
                     </a>
                 @else
@@ -75,7 +75,7 @@
                         Masuk
                     </a>
                     <a href="{{ route('register') }}"
-                        class="whitespace-nowrap rounded-lg bg-blue-600 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-semibold text-white hover:bg-blue-700 transition-colors">
+                        class="whitespace-nowrap rounded-lg bg-blue-700 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-semibold text-white hover:bg-blue-800 transition-colors">
                         Daftar Gratis
                     </a>
                 @endif
@@ -85,7 +85,7 @@
         <div x-data="{ progress: 0 }"
             @scroll.window="const h = document.documentElement.scrollHeight - window.innerHeight; progress = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;"
             class="absolute bottom-0 left-0 right-0 h-[3px] bg-transparent">
-            <div class="h-full bg-gradient-to-r from-blue-600 to-blue-700 transition-[width] duration-150 ease-out"
+            <div class="h-full bg-gradient-to-r from-blue-700 to-blue-700 transition-[width] duration-150 ease-out"
                 :style="'width: ' + progress + '%'"></div>
         </div>
     </header>
@@ -97,7 +97,7 @@
             <div class="lg:col-span-6 space-y-6 lg:pt-6">
                 <h1 class="mb-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.06]">
                     Kelola Kasir, Stok Resep, dan Keuangan dalam
-                    <span class="text-blue-600">Satu Sistem.</span>
+                    <span class="text-blue-700">Satu Sistem.</span>
                 </h1>
 
                 <p class="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -107,7 +107,7 @@
 
                 <div class="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                     <a href="{{ route('register') }}"
-                        class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-3 py-3 text-xs font-bold text-white hover:bg-blue-700 transition-colors sm:px-6 sm:py-3.5 sm:text-sm">
+                        class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-700 px-3 py-3 text-xs font-bold text-white hover:bg-blue-800 transition-colors sm:px-6 sm:py-3.5 sm:text-sm">
                         Mulai Gratis Sekarang
                     </a>
                     <a href="#outlet"
@@ -146,7 +146,7 @@
     <section id="bisnis" data-aos="fade-up" class="py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
-                <p class="text-xs font-bold uppercase tracking-widest text-blue-600">Untuk Semua Skala F&amp;B</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Untuk Semua Skala F&amp;B</p>
                 <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
                     Disesuaikan dengan Alur Kerja Dapur &amp; Kasir Anda
                 </h2>
@@ -204,7 +204,7 @@
         class="bg-white/85 py-16 sm:py-24 border-y border-slate-200/80">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
-                <p class="text-xs font-bold uppercase tracking-widest text-blue-600">Modul Terintegrasi</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Modul Terintegrasi</p>
                 <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
                     Lima Fitur Inti dalam Satu Aplikasi
                 </h2>
@@ -216,12 +216,12 @@
             <div class="mt-10 grid items-start gap-8 lg:grid-cols-12">
                 <div class="lg:col-span-6 space-y-2.5">
                     <button type="button" @click="activeFeature = 'pos'"
-                        :class="activeFeature === 'pos' ? 'border-blue-600 bg-blue-50/50' :
+                        :class="activeFeature === 'pos' ? 'border-blue-700 bg-blue-50/50' :
                             'border-slate-200 bg-white hover:border-slate-300'"
                         class="w-full rounded-xl border p-4 text-left transition-colors">
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-bold text-slate-900">1. Kasir POS &amp; Manajemen Order</span>
-                            <span class="text-sm font-bold text-blue-600"
+                            <span class="text-sm font-bold text-blue-700"
                                 x-text="activeFeature === 'pos' ? '−' : '+'"></span>
                         </div>
                         <p x-show="activeFeature === 'pos'" x-collapse
@@ -232,13 +232,13 @@
                     </button>
 
                     <button type="button" @click="activeFeature = 'stok'"
-                        :class="activeFeature === 'stok' ? 'border-blue-600 bg-blue-50/50' :
+                        :class="activeFeature === 'stok' ? 'border-blue-700 bg-blue-50/50' :
                             'border-slate-200 bg-white hover:border-slate-300'"
                         class="w-full rounded-xl border p-4 text-left transition-colors">
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-bold text-slate-900">2. Stok Bahan Baku, Opname &amp;
                                 Transfer</span>
-                            <span class="text-sm font-bold text-blue-600"
+                            <span class="text-sm font-bold text-blue-700"
                                 x-text="activeFeature === 'stok' ? '−' : '+'"></span>
                         </div>
                         <p x-show="activeFeature === 'stok'" x-collapse
@@ -249,12 +249,12 @@
                     </button>
 
                     <button type="button" @click="activeFeature = 'loyalty'"
-                        :class="activeFeature === 'loyalty' ? 'border-blue-600 bg-blue-50/50' :
+                        :class="activeFeature === 'loyalty' ? 'border-blue-700 bg-blue-50/50' :
                             'border-slate-200 bg-white hover:border-slate-300'"
                         class="w-full rounded-xl border p-4 text-left transition-colors">
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-bold text-slate-900">3. Loyalty Event &amp; Penukaran Poin</span>
-                            <span class="text-sm font-bold text-blue-600"
+                            <span class="text-sm font-bold text-blue-700"
                                 x-text="activeFeature === 'loyalty' ? '−' : '+'"></span>
                         </div>
                         <p x-show="activeFeature === 'loyalty'" x-collapse
@@ -265,12 +265,12 @@
                     </button>
 
                     <button type="button" @click="activeFeature = 'akuntansi'"
-                        :class="activeFeature === 'akuntansi' ? 'border-blue-600 bg-blue-50/50' :
+                        :class="activeFeature === 'akuntansi' ? 'border-blue-700 bg-blue-50/50' :
                             'border-slate-200 bg-white hover:border-slate-300'"
                         class="w-full rounded-xl border p-4 text-left transition-colors">
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-bold text-slate-900">4. Akuntansi Double-Entry Otomatis</span>
-                            <span class="text-sm font-bold text-blue-600"
+                            <span class="text-sm font-bold text-blue-700"
                                 x-text="activeFeature === 'akuntansi' ? '−' : '+'"></span>
                         </div>
                         <p x-show="activeFeature === 'akuntansi'" x-collapse
@@ -281,13 +281,13 @@
                     </button>
 
                     <button type="button" @click="activeFeature = 'cabang'"
-                        :class="activeFeature === 'cabang' ? 'border-blue-600 bg-blue-50/50' :
+                        :class="activeFeature === 'cabang' ? 'border-blue-700 bg-blue-50/50' :
                             'border-slate-200 bg-white hover:border-slate-300'"
                         class="w-full rounded-xl border p-4 text-left transition-colors">
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-bold text-slate-900">5. Multi-Cabang &amp; Storefront
                                 Online</span>
-                            <span class="text-sm font-bold text-blue-600"
+                            <span class="text-sm font-bold text-blue-700"
                                 x-text="activeFeature === 'cabang' ? '−' : '+'"></span>
                         </div>
                         <p x-show="activeFeature === 'cabang'" x-collapse
@@ -303,7 +303,7 @@
                         <div x-show="activeFeature === 'pos'" x-transition:enter="transition ease-out duration-300"
                             x-transition:enter-start="opacity-0 translate-y-2"
                             x-transition:enter-end="opacity-100 translate-y-0" class="space-y-4">
-                            <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Kasir POS</p>
+                            <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Kasir POS</p>
                             <h3 class="text-xl font-extrabold text-slate-900">Antarmuka Kasir Cepat &amp; Ringan</h3>
                             <p class="text-sm text-slate-600">Dirancang agar kasir baru bisa langsung mengoperasikan
                                 tanpa pelatihan panjang.</p>
@@ -321,7 +321,7 @@
                             x-transition:enter="transition ease-out duration-300"
                             x-transition:enter-start="opacity-0 translate-y-2"
                             x-transition:enter-end="opacity-100 translate-y-0" class="space-y-4">
-                            <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Stok &amp; Resep</p>
+                            <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Stok &amp; Resep</p>
                             <h3 class="text-xl font-extrabold text-slate-900">Kontrol Bahan Baku Hingga Gramasi</h3>
                             <p class="text-sm text-slate-600">Pantau sisa bahan di setiap cabang dan lakukan transfer
                                 stok antar outlet.</p>
@@ -329,7 +329,7 @@
                                 <div class="flex justify-between"><span class="text-slate-600">Biji Kopi
                                         Arabica</span><span class="font-bold text-slate-900">12.4 kg</span></div>
                                 <div class="flex justify-between"><span class="text-slate-600">Fresh Milk</span><span
-                                        class="font-bold text-blue-600">8.5 L (Perlu Restock)</span></div>
+                                        class="font-bold text-blue-700">8.5 L (Perlu Restock)</span></div>
                             </div>
                         </div>
 
@@ -337,7 +337,7 @@
                             x-transition:enter="transition ease-out duration-300"
                             x-transition:enter-start="opacity-0 translate-y-2"
                             x-transition:enter-end="opacity-100 translate-y-0" class="space-y-4">
-                            <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Loyalty Event</p>
+                            <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Loyalty Event</p>
                             <h3 class="text-xl font-extrabold text-slate-900">Program Poin Berbasis Event</h3>
                             <p class="text-sm text-slate-600">Atur tanggal mulai &amp; selesai event, aturan kelipatan
                                 belanja, serta katalog reward.</p>
@@ -356,7 +356,7 @@
                             x-transition:enter="transition ease-out duration-300"
                             x-transition:enter-start="opacity-0 translate-y-2"
                             x-transition:enter-end="opacity-100 translate-y-0" class="space-y-4">
-                            <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Akuntansi</p>
+                            <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Akuntansi</p>
                             <h3 class="text-xl font-extrabold text-slate-900">Jurnal Umum Terbentuk Otomatis</h3>
                             <p class="text-sm text-slate-600">Tidak perlu rekap manual di akhir bulan untuk mengetahui
                                 margin keuntungan bersih.</p>
@@ -373,14 +373,14 @@
                             x-transition:enter="transition ease-out duration-300"
                             x-transition:enter-start="opacity-0 translate-y-2"
                             x-transition:enter-end="opacity-100 translate-y-0" class="space-y-4">
-                            <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Multi-Cabang</p>
+                            <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Multi-Cabang</p>
                             <h3 class="text-xl font-extrabold text-slate-900">Satu Akun Owner untuk Semua Outlet</h3>
                             <p class="text-sm text-slate-600">Pisahkan hak akses kasir dan manajer per cabang sambil
                                 tetap memantau seluruh performa bisnis.</p>
                             <div
                                 class="rounded-xl border border-slate-200 bg-white p-4 flex items-center justify-between text-sm">
                                 <span class="font-bold text-slate-900">Cabang Banyuwangi &amp; Surabaya</span>
-                                <span class="text-xs font-semibold text-blue-600">Tersinkronisasi</span>
+                                <span class="text-xs font-semibold text-blue-700">Tersinkronisasi</span>
                             </div>
                         </div>
                     </div>
@@ -394,7 +394,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid items-center gap-10 lg:grid-cols-12">
                 <div class="lg:col-span-5 space-y-4">
-                    <p class="text-xs font-bold uppercase tracking-widest text-blue-600">Storefront Online</p>
+                    <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Storefront Online</p>
                     <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
                         Setiap Outlet Punya Halaman Menu Online Sendiri
                     </h2>
@@ -466,7 +466,7 @@
                                                     {{ $branch->code }}</span>
                                             </div>
                                             <span
-                                                class="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-blue-600 shadow-xs group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                                class="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-blue-700 shadow-xs group-hover:bg-blue-700 group-hover:text-white transition-colors">
                                                 Buka ↗
                                             </span>
                                         </a>
@@ -489,7 +489,7 @@
     <section id="harga" data-aos="fade-up" class="bg-white/85 py-16 sm:py-24 border-y border-slate-200/80">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-2xl text-center">
-                <p class="text-xs font-bold uppercase tracking-widest text-blue-600">Paket Berlangganan</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-blue-700">Paket Berlangganan</p>
                 <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
                     Harga Transparan Sesuai Skala Bisnis
                 </h2>
@@ -501,13 +501,13 @@
             <div class="mt-12 grid gap-6 lg:grid-cols-3">
                 @foreach ($plans as $plan)
                     <div
-                        class="flex flex-col justify-between rounded-2xl border {{ $loop->index === 1 ? 'border-blue-600 bg-blue-50/20 shadow-md' : 'border-slate-200 bg-white' }} p-7">
+                        class="flex flex-col justify-between rounded-2xl border {{ $loop->index === 1 ? 'border-blue-700 bg-blue-50/20 shadow-md' : 'border-slate-200 bg-white' }} p-7">
                         <div>
                             <div class="flex items-center justify-between">
                                 <h3 class="text-xl font-extrabold text-slate-900">{{ $plan->name }}</h3>
                                 @if ($loop->index === 1)
                                     <span
-                                        class="rounded-md bg-blue-600 px-2.5 py-1 text-[11px] font-bold text-white">Populer</span>
+                                        class="rounded-md bg-blue-700 px-2.5 py-1 text-[11px] font-bold text-white">Populer</span>
                                 @endif
                             </div>
                             <div class="mt-4 flex items-baseline gap-1">
@@ -542,7 +542,7 @@
                         </div>
 
                         <a href="{{ route('register') }}"
-                            class="mt-8 block w-full rounded-lg {{ $loop->index === 1 ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-slate-900 text-white hover:bg-slate-800' }} py-3 text-center text-sm font-bold transition-colors">
+                            class="mt-8 block w-full rounded-lg {{ $loop->index === 1 ? 'bg-blue-700 text-white hover:bg-blue-800' : 'bg-slate-900 text-white hover:bg-slate-800' }} py-3 text-center text-sm font-bold transition-colors">
                             Daftar Sekarang
                         </a>
                     </div>
@@ -555,7 +555,7 @@
     <section id="faq" data-aos="fade-up" x-data="{ openFaq: 1 }" class="py-16 sm:py-24">
         <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <div class="text-center">
-                <p class="text-xs font-bold uppercase tracking-widest text-blue-600">FAQ</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-blue-700">FAQ</p>
                 <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
                     Pertanyaan yang Sering Diajukan
                 </h2>
@@ -566,7 +566,7 @@
                     <button type="button" @click="openFaq = openFaq === 1 ? null : 1"
                         class="flex w-full items-center justify-between px-6 py-4 text-left text-sm font-bold text-slate-900">
                         <span>Apakah Raya POS bisa digunakan untuk banyak cabang sekaligus?</span>
-                        <span class="text-blue-600" x-text="openFaq === 1 ? '−' : '+'"></span>
+                        <span class="text-blue-700" x-text="openFaq === 1 ? '−' : '+'"></span>
                     </button>
                     <div x-show="openFaq === 1" x-collapse class="px-6 pb-4 text-sm text-slate-600">
                         Ya. Anda dapat mengelola banyak cabang dari satu dashboard owner, lengkap dengan stok terpisah,
@@ -578,7 +578,7 @@
                     <button type="button" @click="openFaq = openFaq === 2 ? null : 2"
                         class="flex w-full items-center justify-between px-6 py-4 text-left text-sm font-bold text-slate-900">
                         <span>Bagaimana cara kerja pemotongan stok &amp; HPP otomatis?</span>
-                        <span class="text-blue-600" x-text="openFaq === 2 ? '−' : '+'"></span>
+                        <span class="text-blue-700" x-text="openFaq === 2 ? '−' : '+'"></span>
                     </button>
                     <div x-show="openFaq === 2" x-collapse class="px-6 pb-4 text-sm text-slate-600">
                         Setiap menu dapat dihubungkan dengan resep bahan baku. Saat kasir menyelesaikan order, stok
@@ -590,7 +590,7 @@
                     <button type="button" @click="openFaq = openFaq === 3 ? null : 3"
                         class="flex w-full items-center justify-between px-6 py-4 text-left text-sm font-bold text-slate-900">
                         <span>Apakah bisa membuat event loyalty poin dengan periode tertentu?</span>
-                        <span class="text-blue-600" x-text="openFaq === 3 ? '−' : '+'"></span>
+                        <span class="text-blue-700" x-text="openFaq === 3 ? '−' : '+'"></span>
                     </button>
                     <div x-show="openFaq === 3" x-collapse class="px-6 pb-4 text-sm text-slate-600">
                         Bisa. Anda dapat membuat beberapa event loyalty dengan tanggal mulai dan selesai, serta katalog
@@ -615,7 +615,7 @@
             </div>
             <div class="flex flex-wrap shrink-0 gap-3">
                 <a href="{{ route('register') }}"
-                    class="rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-700 transition-colors">
+                    class="rounded-lg bg-blue-700 px-6 py-3 text-sm font-bold text-white hover:bg-blue-800 transition-colors">
                     Daftar Gratis Sekarang
                 </a>
                 <a href="{{ route('login') }}"
@@ -646,22 +646,22 @@
                 <div class="lg:col-span-3 space-y-3">
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-900">Produk</p>
                     <ul class="space-y-2.5 text-sm text-slate-600">
-                        <li><a href="#fitur" class="hover:text-blue-600 transition-colors">Fitur Utama</a></li>
-                        <li><a href="#bisnis" class="hover:text-blue-600 transition-colors">Tipe Bisnis F&amp;B</a>
+                        <li><a href="#fitur" class="hover:text-blue-700 transition-colors">Fitur Utama</a></li>
+                        <li><a href="#bisnis" class="hover:text-blue-700 transition-colors">Tipe Bisnis F&amp;B</a>
                         </li>
-                        <li><a href="#outlet" class="hover:text-blue-600 transition-colors">Storefront Outlet</a></li>
-                        <li><a href="#harga" class="hover:text-blue-600 transition-colors">Harga Paket</a></li>
+                        <li><a href="#outlet" class="hover:text-blue-700 transition-colors">Storefront Outlet</a></li>
+                        <li><a href="#harga" class="hover:text-blue-700 transition-colors">Harga Paket</a></li>
                     </ul>
                 </div>
 
                 <div class="lg:col-span-2 space-y-3">
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-900">Akses</p>
                     <ul class="space-y-2.5 text-sm text-slate-600">
-                        <li><a href="{{ route('login') }}" class="hover:text-blue-600 transition-colors">Masuk</a>
+                        <li><a href="{{ route('login') }}" class="hover:text-blue-700 transition-colors">Masuk</a>
                         </li>
-                        <li><a href="{{ route('register') }}" class="hover:text-blue-600 transition-colors">Daftar
+                        <li><a href="{{ route('register') }}" class="hover:text-blue-700 transition-colors">Daftar
                                 Gratis</a></li>
-                        <li><a href="#faq" class="hover:text-blue-600 transition-colors">FAQ</a></li>
+                        <li><a href="#faq" class="hover:text-blue-700 transition-colors">FAQ</a></li>
                     </ul>
                 </div>
 
@@ -688,7 +688,7 @@
         <button type="button" x-show="showTop" x-cloak x-transition:enter="transition ease-out duration-200"
             x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
             @click="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Kembali ke atas"
-            class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/25 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">
+            class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-700 text-white shadow-lg shadow-blue-700/25 hover:bg-blue-800 hover:-translate-y-0.5 transition-all">
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
             </svg>

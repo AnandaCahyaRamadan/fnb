@@ -52,7 +52,7 @@
                 <div class="mb-4 flex items-center justify-between">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2 lg:hidden">
                         <div
-                            class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-extrabold text-sm">
+                            class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-blue-700 text-white font-extrabold text-sm">
                             S
                         </div>
                         <span class="text-lg font-extrabold tracking-tight text-slate-900">
@@ -60,7 +60,7 @@
                         </span>
                     </a>
                     <a href="{{ route('home') }}"
-                        class="ml-auto text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors">
+                        class="ml-auto text-xs font-semibold text-slate-500 hover:text-blue-700 transition-colors">
                         ← Kembali ke Beranda
                     </a>
                 </div>
@@ -103,20 +103,20 @@
                 <div class="flex items-center justify-between text-sm">
                     <label class="inline-flex items-center gap-2 text-slate-600">
                         <input type="checkbox" wire:model="remember"
-                            class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                            class="rounded border-slate-300 text-blue-700 focus:ring-blue-500">
                         <span>Ingat saya</span>
                     </label>
                     @if (!$isDomainLocked)
                         <a href="{{ route('register') }}"
-                            class="font-semibold text-blue-600 hover:text-blue-700">Daftar Bisnis Baru</a>
+                            class="font-semibold text-blue-700 hover:text-blue-700">Daftar Bisnis Baru</a>
                     @else
-                        <a href="{{ route('home') }}" class="font-semibold text-blue-600 hover:text-blue-700">←
+                        <a href="{{ route('home') }}" class="font-semibold text-blue-700 hover:text-blue-700">←
                             Storefront Cabang</a>
                     @endif
                 </div>
 
                 <button type="submit"
-                    class="w-full rounded-xl bg-blue-600 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-700 transition">
+                    class="w-full rounded-xl bg-blue-700 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-800 transition">
                     Masuk Sekarang
                 </button>
             </form>
@@ -158,10 +158,10 @@
                             <div class="font-bold text-slate-900">Finance</div>
                             <div class="text-slate-500 truncate">finance@kopisenja.test</div>
                         </button>
-                        <button type="button" wire:click="loginDemo('superadmin@Raya POS.test')"
+                        <button type="button" wire:click="loginDemo('superadmin@sajipos.test')"
                             class="col-span-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-left text-xs hover:border-indigo-400 hover:bg-indigo-100/70 transition">
                             <div class="font-bold text-indigo-900">Internal SaaS Super Admin</div>
-                            <div class="text-indigo-600 truncate">superadmin@Raya POS.test (Manajemen Tenant, Paket
+                            <div class="text-indigo-600 truncate">superadmin@sajipos.test (Manajemen Tenant, Paket
                                 &amp; Tagihan SaaS)</div>
                         </button>
                     </div>

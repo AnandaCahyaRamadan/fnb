@@ -8,12 +8,12 @@
             <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-700 font-extrabold">Rp</div>
             <h3 class="mt-4 text-lg font-extrabold text-slate-900">Modul Akuntansi Penuh Terkunci (Paket Basic)</h3>
             <p class="mt-2 text-sm text-slate-600">Paket Anda saat ini hanya mencakup akuntansi dasar (pencatatan otomatis latar belakang &amp; laporan Laba Rugi). Upgrade ke paket <strong>Growth</strong> atau <strong>Enterprise</strong> untuk mengakses Jurnal Umum, Jurnal Manual, Jurnal Pembalik, dan Bagan Akun (COA).</p>
-            <a href="{{ route('subscription') }}" wire:navigate class="mt-5 inline-block rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Lihat &amp; Upgrade Paket →</a>
+            <a href="{{ route('subscription') }}" wire:navigate class="mt-5 inline-block rounded-xl bg-blue-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Lihat &amp; Upgrade Paket →</a>
         </div>
     @else
     <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
-        <button type="button" wire:click="$set('tab', 'journals')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'journals' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Jurnal Umum (Double-Entry)</button>
-        <button type="button" wire:click="$set('tab', 'coa')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'coa' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Bagan Akun (Chart of Accounts)</button>
+        <button type="button" wire:click="$set('tab', 'journals')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'journals' ? 'bg-blue-700 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Jurnal Umum (Double-Entry)</button>
+        <button type="button" wire:click="$set('tab', 'coa')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'coa' ? 'bg-blue-700 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Bagan Akun (Chart of Accounts)</button>
     </div>
 
     @if($tab === 'journals')
@@ -102,7 +102,7 @@
                         <label class="mb-1 block text-xs font-semibold text-slate-600">Keterangan</label>
                         <input type="text" wire:model="journalDescription" required placeholder="Contoh: Bayar listrik bulan ini" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
                     </div>
-                    <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Posting Jurnal</button>
+                    <button type="submit" class="w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Posting Jurnal</button>
                 </form>
             </div>
         </div>
@@ -149,7 +149,7 @@
                         <option value="revenue">Revenue</option>
                         <option value="expense">Expense</option>
                     </select>
-                    <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Simpan Akun</button>
+                    <button type="submit" class="w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Simpan Akun</button>
                 </form>
             </div>
         </div>

@@ -4,9 +4,9 @@
     @endif
 
     <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
-        <button type="button" wire:click="$set('tab', 'branches')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'branches' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Cabang ({{ $branches->count() }})</button>
-        <button type="button" wire:click="$set('tab', 'staff')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'staff' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Staf &amp; Role RBAC</button>
-        <button type="button" wire:click="$set('tab', 'config')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'config' ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Pengaturan Pajak, QRIS &amp; Stok</button>
+        <button type="button" wire:click="$set('tab', 'branches')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'branches' ? 'bg-blue-700 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Cabang ({{ $branches->count() }})</button>
+        <button type="button" wire:click="$set('tab', 'staff')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'staff' ? 'bg-blue-700 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Staf &amp; Role RBAC</button>
+        <button type="button" wire:click="$set('tab', 'config')" class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'config' ? 'bg-blue-700 text-white' : 'bg-white border border-slate-200 text-slate-700' }}">Pengaturan Pajak, QRIS &amp; Stok</button>
     </div>
 
     @if($tab === 'branches')
@@ -41,7 +41,7 @@
                                             $portSuffix = ($port && ! in_array($port, [80, 443], true)) ? ':'.$port : '';
                                         @endphp
                                         <div class="inline-flex items-center gap-1.5 rounded-lg border {{ $dom->is_active ? 'border-emerald-200 bg-white' : 'border-slate-200 bg-slate-100 opacity-60' }} px-2.5 py-1 text-xs">
-                                            <a href="{{ request()->getScheme() }}://{{ $dom->domain }}{{ $portSuffix }}" target="_blank" class="font-mono font-bold text-slate-800 hover:text-blue-600">
+                                            <a href="{{ request()->getScheme() }}://{{ $dom->domain }}{{ $portSuffix }}" target="_blank" class="font-mono font-bold text-slate-800 hover:text-blue-700">
                                                 {{ $dom->domain }} ↗
                                             </a>
                                             <span class="text-[10px] font-semibold {{ $dom->is_active ? 'text-emerald-600' : 'text-slate-500' }}">
@@ -66,7 +66,7 @@
                         <input type="text" wire:model="branchName" required placeholder="Nama Cabang (cth: Cabang Malang)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
                         <input type="text" wire:model="branchCode" required placeholder="Kode Cabang (cth: MLG01)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm uppercase">
                         <input type="text" wire:model="branchAddress" placeholder="Alamat lengkap" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
-                        <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Tambah Cabang</button>
+                        <button type="submit" class="w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Tambah Cabang</button>
                     </form>
                 </div>
             </div>
@@ -126,7 +126,7 @@
                                                    @checked($hasPerm)
                                                    @disabled($role->name === 'Owner')
                                                    wire:click="toggleRolePermission({{ $role->id }}, {{ $perm->id }})"
-                                                   class="rounded text-blue-600">
+                                                   class="rounded text-blue-700">
                                             <span class="font-medium text-slate-700">{{ $perm->display_name }}</span>
                                         </label>
                                     @endforeach
@@ -156,7 +156,7 @@
                             <option value="{{ $b->id }}">Khusus {{ $b->name }}</option>
                         @endforeach
                     </select>
-                    <button type="submit" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Simpan Staf</button>
+                    <button type="submit" class="w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Simpan Staf</button>
                 </form>
             </div>
         </div>
@@ -169,7 +169,7 @@
                     <input type="number" step="0.1" min="0" wire:model="taxRate" placeholder="Contoh: 11" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
                 </div>
                 <label class="flex items-center gap-2 text-sm text-slate-700">
-                    <input type="checkbox" wire:model="allowNegativeStock" class="rounded text-blue-600">
+                    <input type="checkbox" wire:model="allowNegativeStock" class="rounded text-blue-700">
                     <span>Izinkan transaksi POS saat stok bahan negatif (Negative Stock Policy)</span>
                 </label>
                 <div>
@@ -183,7 +183,7 @@
                         <option value="80mm">80mm Thermal</option>
                     </select>
                 </div>
-                <button type="submit" class="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-700">Simpan Semua Pengaturan</button>
+                <button type="submit" class="rounded-xl bg-blue-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Simpan Semua Pengaturan</button>
             </div>
 
             <!-- QRIS Statis Cabang -->
@@ -247,7 +247,7 @@
                         <div class="grid max-h-56 gap-1.5 overflow-y-auto sm:grid-cols-2">
                             @foreach($allPermissions as $perm)
                                 <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-[11px] hover:border-blue-300">
-                                    <input type="checkbox" wire:model="newRolePermissionIds" value="{{ $perm->id }}" class="rounded text-blue-600">
+                                    <input type="checkbox" wire:model="newRolePermissionIds" value="{{ $perm->id }}" class="rounded text-blue-700">
                                     <span class="font-medium text-slate-700">{{ $perm->display_name }}</span>
                                 </label>
                             @endforeach
@@ -256,7 +256,7 @@
 
                     <div class="flex justify-end gap-2 border-t border-slate-100 pt-3">
                         <button type="button" wire:click="discardCreateRole" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Batal / Discard</button>
-                        <button type="submit" class="rounded-xl bg-blue-600 px-5 py-2 text-xs font-bold text-white hover:bg-blue-700">Simpan Role</button>
+                        <button type="submit" class="rounded-xl bg-blue-700 px-5 py-2 text-xs font-bold text-white hover:bg-blue-800">Simpan Role</button>
                     </div>
                 </form>
             </div>
