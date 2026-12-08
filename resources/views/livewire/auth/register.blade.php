@@ -15,8 +15,7 @@
 
             <div class="relative z-10">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-extrabold text-sm">S</div>
-                    <span class="text-lg font-extrabold tracking-tight">Raya POS</span>
+                    <img src="{{ asset('images/landing/logo-putih.png') }}" alt="Raya POS" class="h-7 w-auto object-contain" />
                 </a>
             </div>
 

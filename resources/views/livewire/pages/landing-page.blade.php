@@ -1,4 +1,5 @@
-<div class="min-h-screen bg-[#F8FAFC] bg-grid-pattern text-slate-900 overflow-x-hidden selection:bg-blue-600 selection:text-white">
+<div
+    class="min-h-screen bg-[#F8FAFC] bg-grid-pattern text-slate-900 overflow-x-hidden selection:bg-blue-600 selection:text-white">
     <style>
         html {
             scroll-behavior: smooth;
@@ -19,23 +20,28 @@
         .animate-float-slow {
             animation: floatSlow 4.5s ease-in-out infinite;
         }
+
         .bg-grid-pattern {
             background-image: linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
             background-size: 36px 36px;
         }
+
         .bg-grid-dark {
             background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
             background-size: 40px 40px;
         }
+
         .reveal-section {
             transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
         }
+
         .reveal-section.reveal-hidden {
             opacity: 0;
             transform: translateY(24px);
         }
+
         .reveal-section.reveal-visible {
             opacity: 1;
             transform: translateY(0);
@@ -46,15 +52,7 @@
     <header class="fixed top-0 inset-x-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                <div
-                    class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white font-extrabold text-sm">
-                    S
-                </div>
-                <div class="leading-tight">
-                    <span class="block text-base font-extrabold tracking-tight text-slate-900">Raya POS</span>
-                    <span class="block text-[11px] font-medium text-slate-500">Sistem Kasir &amp; Operasional
-                        F&amp;B</span>
-                </div>
+                <img src="{{ asset('images/landing/logo.png') }}" alt="Raya POS" class="h-9 w-auto object-contain" />
             </a>
 
             <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
@@ -85,14 +83,16 @@
         </div>
         {{-- Scroll Progress Bar --}}
         <div x-data="{ progress: 0 }"
-             @scroll.window="const h = document.documentElement.scrollHeight - window.innerHeight; progress = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;"
-             class="absolute bottom-0 left-0 right-0 h-[3px] bg-transparent">
-            <div class="h-full bg-gradient-to-r from-blue-600 to-blue-700 transition-[width] duration-150 ease-out" :style="'width: ' + progress + '%'"></div>
+            @scroll.window="const h = document.documentElement.scrollHeight - window.innerHeight; progress = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;"
+            class="absolute bottom-0 left-0 right-0 h-[3px] bg-transparent">
+            <div class="h-full bg-gradient-to-r from-blue-600 to-blue-700 transition-[width] duration-150 ease-out"
+                :style="'width: ' + progress + '%'"></div>
         </div>
     </header>
 
     {{-- 2. HERO SECTION --}}
-    <section class="relative pt-28 pb-16 sm:pt-32 sm:pb-24 bg-[#F8FAFC] bg-grid-pattern text-slate-900 border-b border-slate-200/80 overflow-hidden">
+    <section
+        class="relative pt-28 pb-16 sm:pt-32 sm:pb-24 bg-[#F8FAFC] bg-grid-pattern text-slate-900 border-b border-slate-200/80 overflow-hidden">
         <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div class="lg:col-span-6 space-y-6 lg:pt-6">
                 <h1 class="mb-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.06]">
@@ -135,7 +135,8 @@
             {{-- Hero Visual Photo --}}
             <div class="lg:col-span-6 lg:-mt-8">
                 <div class="overflow-hidden rounded-2xl">
-                    <img src="{{ asset('images/landing/hero-pos.jpg') }}" alt="Kasir Raya POS" class="h-[400px] sm:h-[460px] w-full object-cover scale-105 mix-blend-multiply brightness-110 contrast-110" />
+                    <img src="{{ asset('images/landing/hero-pos.jpg') }}" alt="Kasir Raya POS"
+                        class="h-[400px] sm:h-[460px] w-full object-cover scale-105 mix-blend-multiply brightness-110 contrast-110" />
                 </div>
             </div>
         </div>
@@ -199,7 +200,8 @@
     </section>
 
     {{-- 4. INTERACTIVE ACCORDION FEATURE SHOWCASE --}}
-    <section id="fitur" data-aos="fade-up" x-data="{ activeFeature: 'pos' }" class="bg-white/85 py-16 sm:py-24 border-y border-slate-200/80">
+    <section id="fitur" data-aos="fade-up" x-data="{ activeFeature: 'pos' }"
+        class="bg-white/85 py-16 sm:py-24 border-y border-slate-200/80">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
                 <p class="text-xs font-bold uppercase tracking-widest text-blue-600">Modul Terintegrasi</p>
@@ -410,30 +412,41 @@
 
                 <div class="lg:col-span-7 space-y-4">
                     @forelse($tenants as $tenant)
-                        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
+                        <div
+                            class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
                             {{-- Browser Top Bar --}}
-                            <div class="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2.5">
+                            <div
+                                class="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2.5">
                                 <div class="flex items-center gap-1.5">
                                     <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
                                     <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
                                     <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
                                 </div>
-                                <span class="rounded-md bg-white px-3 py-0.5 text-[11px] font-mono text-slate-500 border border-slate-200">
+                                <span
+                                    class="rounded-md bg-white px-3 py-0.5 text-[11px] font-mono text-slate-500 border border-slate-200">
                                     Raya POS.id/store/{{ $tenant->slug }}
                                 </span>
-                                <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">Live</span>
+                                <span
+                                    class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">Live</span>
                             </div>
 
                             {{-- Storefront Banner Preview --}}
                             <div class="relative h-32 w-full overflow-hidden bg-slate-900">
-                                <img src="{{ asset('images/landing/cafe-pos.jpg') }}" alt="{{ $tenant->name }}" class="h-full w-full object-cover opacity-55" />
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent"></div>
-                                <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between text-white">
+                                <img src="{{ asset('images/landing/cafe-pos.jpg') }}" alt="{{ $tenant->name }}"
+                                    class="h-full w-full object-cover opacity-55" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent">
+                                </div>
+                                <div
+                                    class="absolute bottom-4 left-5 right-5 flex items-end justify-between text-white">
                                     <div>
-                                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Storefront Resmi</span>
+                                        <span
+                                            class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Storefront
+                                            Resmi</span>
                                         <h3 class="text-xl font-extrabold">{{ $tenant->name }}</h3>
                                     </div>
-                                    <span class="rounded-full bg-white/15 backdrop-blur-md px-3 py-1 text-xs font-bold text-white border border-white/20">
+                                    <span
+                                        class="rounded-full bg-white/15 backdrop-blur-md px-3 py-1 text-xs font-bold text-white border border-white/20">
                                         {{ $tenant->branches->count() }} Cabang Aktif
                                     </span>
                                 </div>
@@ -441,16 +454,19 @@
 
                             {{-- Branch Links --}}
                             <div class="p-5">
-                                <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">Pilih Cabang untuk Pesan Online</p>
+                                <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">Pilih Cabang
+                                    untuk Pesan Online</p>
                                 <div class="grid gap-3 sm:grid-cols-2">
                                     @foreach ($tenant->branches as $branch)
                                         <a href="{{ route('storefront.branch', ['tenantSlug' => $tenant->slug, 'branchCode' => $branch->code]) }}"
-                                           class="group flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-slate-800 hover:border-blue-500 hover:bg-blue-50/60 hover:text-blue-700 transition-all">
+                                            class="group flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-slate-800 hover:border-blue-500 hover:bg-blue-50/60 hover:text-blue-700 transition-all">
                                             <div>
                                                 <span class="block font-bold">{{ $branch->name }}</span>
-                                                <span class="block text-[11px] text-slate-500">Kode: {{ $branch->code }}</span>
+                                                <span class="block text-[11px] text-slate-500">Kode:
+                                                    {{ $branch->code }}</span>
                                             </div>
-                                            <span class="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-blue-600 shadow-xs group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                            <span
+                                                class="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-blue-600 shadow-xs group-hover:bg-blue-600 group-hover:text-white transition-colors">
                                                 Buka ↗
                                             </span>
                                         </a>
@@ -587,11 +603,14 @@
 
     {{-- 8. CTA BANNER --}}
     <section data-aos="fade-up" class="px-4 pb-16 sm:px-6 lg:px-8">
-        <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:flex-row sm:items-center sm:p-10">
+        <div
+            class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:flex-row sm:items-center sm:p-10">
             <div class="max-w-xl">
-                <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Belum tahu mulai dari mana?</h2>
+                <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Belum tahu mulai dari
+                    mana?</h2>
                 <p class="mt-2 text-sm text-slate-600 sm:text-base">
-                    Buat akun gratis dalam hitungan menit dan kelola kasir, stok, loyalty, dan akuntansi F&amp;B dalam satu tempat.
+                    Buat akun gratis dalam hitungan menit dan kelola kasir, stok, loyalty, dan akuntansi F&amp;B dalam
+                    satu tempat.
                 </p>
             </div>
             <div class="flex flex-wrap shrink-0 gap-3">
@@ -613,13 +632,15 @@
             <div class="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
                 <div class="lg:col-span-4 space-y-3">
                     <div class="flex items-center gap-2.5">
-                        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-extrabold text-sm">
+                        <div
+                            class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-extrabold text-sm">
                             S
                         </div>
                         <span class="text-lg font-extrabold tracking-tight text-slate-900">Raya POS</span>
                     </div>
                     <p class="max-w-xs text-sm leading-relaxed text-slate-500">
-                        Platform kasir POS, stok bahan baku, loyalty event, dan akuntansi double-entry untuk bisnis F&amp;B modern.
+                        Platform kasir POS, stok bahan baku, loyalty event, dan akuntansi double-entry untuk bisnis
+                        F&amp;B modern.
                     </p>
                 </div>
 
@@ -627,7 +648,8 @@
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-900">Produk</p>
                     <ul class="space-y-2.5 text-sm text-slate-600">
                         <li><a href="#fitur" class="hover:text-blue-600 transition-colors">Fitur Utama</a></li>
-                        <li><a href="#bisnis" class="hover:text-blue-600 transition-colors">Tipe Bisnis F&amp;B</a></li>
+                        <li><a href="#bisnis" class="hover:text-blue-600 transition-colors">Tipe Bisnis F&amp;B</a>
+                        </li>
                         <li><a href="#outlet" class="hover:text-blue-600 transition-colors">Storefront Outlet</a></li>
                         <li><a href="#harga" class="hover:text-blue-600 transition-colors">Harga Paket</a></li>
                     </ul>
@@ -636,8 +658,10 @@
                 <div class="lg:col-span-2 space-y-3">
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-900">Akses</p>
                     <ul class="space-y-2.5 text-sm text-slate-600">
-                        <li><a href="{{ route('login') }}" class="hover:text-blue-600 transition-colors">Masuk</a></li>
-                        <li><a href="{{ route('register') }}" class="hover:text-blue-600 transition-colors">Daftar Gratis</a></li>
+                        <li><a href="{{ route('login') }}" class="hover:text-blue-600 transition-colors">Masuk</a>
+                        </li>
+                        <li><a href="{{ route('register') }}" class="hover:text-blue-600 transition-colors">Daftar
+                                Gratis</a></li>
                         <li><a href="#faq" class="hover:text-blue-600 transition-colors">FAQ</a></li>
                     </ul>
                 </div>
@@ -651,7 +675,8 @@
                 </div>
             </div>
 
-            <div class="flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row">
+            <div
+                class="flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row">
                 <p>&copy; {{ date('Y') }} Raya POS. Seluruh hak cipta dilindungi.</p>
                 <p>Dibuat untuk operasional F&amp;B multi-cabang.</p>
             </div>
@@ -660,31 +685,29 @@
 
     {{-- FLOATING ACTION BUTTONS (SCROLL TOP + WHATSAPP) --}}
     <div x-data="{ showTop: false }" @scroll.window="showTop = window.scrollY > 300"
-         class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2.5">
-        <button type="button" x-show="showTop" x-cloak
-                x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 translate-y-2"
-                x-transition:enter-end="opacity-100 translate-y-0"
-                @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
-                aria-label="Kembali ke atas"
-                class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/25 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">
+        class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2.5">
+        <button type="button" x-show="showTop" x-cloak x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+            @click="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Kembali ke atas"
+            class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/25 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
             </svg>
         </button>
 
         <a href="https://wa.me/6281234567890?text=Halo%20Raya POS%2C%20saya%20ingin%20tanya%20tentang%20aplikasi%20kasir%20F%26B"
-           target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 hover:bg-[#20BD5A] hover:-translate-y-0.5 transition-all">
+            target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 hover:bg-[#20BD5A] hover:-translate-y-0.5 transition-all">
             <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.65a11.86 11.86 0 005.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44zM12.07 21.8h-.01a9.86 9.86 0 01-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.52-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.46-4.44 9.9-9.89 9.9zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                <path
+                    d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.65a11.86 11.86 0 005.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44zM12.07 21.8h-.01a9.86 9.86 0 01-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.52-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.46-4.44 9.9-9.89 9.9zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z" />
             </svg>
             <span>Chat WhatsApp</span>
         </a>
     </div>
 
     <script>
-        (function () {
+        (function() {
             const initScrollReveal = () => {
                 const sections = document.querySelectorAll('.reveal-section');
                 if (!('IntersectionObserver' in window)) return;
@@ -697,7 +720,10 @@
                             observer.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+                }, {
+                    threshold: 0.08,
+                    rootMargin: '0px 0px -40px 0px'
+                });
 
                 sections.forEach((el) => {
                     const rect = el.getBoundingClientRect();
