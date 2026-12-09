@@ -1,10 +1,9 @@
 <div class="space-y-6">
     @if($subscription)
-        <div class="rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 via-white to-amber-50 p-6">
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Paket SaaS Aktif</div>
-                    <h2 class="mt-1 text-2xl font-extrabold text-slate-900">{{ $subscription->plan->name }}</h2>
+                    <h2 class="text-xl font-extrabold text-slate-900">Paket {{ $subscription->plan->name }}</h2>
                     <p class="mt-1 text-sm text-slate-600">
                         Status: <strong class="uppercase text-emerald-700">{{ $subscription->status }}</strong>
                         • Berlaku s/d {{ $subscription->end_date?->format('d M Y') ?? '-' }}
