@@ -331,7 +331,8 @@
             <div id="receipt-print-area" class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl print:max-h-none print:max-w-[80mm] print:mx-auto print:overflow-visible print:rounded-none print:border-0 print:p-2 print:shadow-none">
                 <div class="text-center">
                     <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-xl font-bold">✓</div>
-                    <h3 class="mt-3 text-lg font-extrabold text-slate-900">Pembayaran Berhasil</h3>
+                    <img src="{{ asset('images/landing/logo.png') }}" alt="Logo" class="mx-auto h-7 w-auto object-contain" />
+                    <h3 class="mt-2.5 text-lg font-extrabold text-slate-900">Pembayaran Berhasil</h3>
                     <div class="mt-1 text-xs font-bold text-slate-800">{{ $completedOrder->tenant?->name }} — {{ $completedOrder->branch?->name }}</div>
                     @if($completedOrder->branch?->address)
                         <div class="text-[11px] text-slate-500">{{ $completedOrder->branch->address }}</div>
@@ -383,7 +384,15 @@
                     @endif
                 </div>
 
-                @php $receiptFooter = $completedOrder->branch?->setting('receipt_footer'); @endphp
+                @php
+                    $receiptFooter = $completedOrder->branch?->setting('receipt_footer');
+                    $wifiPass = $completedOrder->branch?->setting('wifi_password');
+                @endphp
+                @if($wifiPass)
+                    <div class="mt-2 text-center text-[11px] font-semibold text-slate-600">
+                        WiFi Password: <span class="font-mono">{{ $wifiPass }}</span>
+                    </div>
+                @endif
                 @if($receiptFooter)
                     <div class="mt-3 border-t border-dashed border-slate-200 pt-3 text-center text-[11px] font-medium text-slate-500">
                         {{ $receiptFooter }}

@@ -129,7 +129,7 @@
                 </div>
 
                 <div class="mt-4 flex gap-2">
-                    <button type="button" onclick="window.printReceipt('order-history-receipt')" class="flex-1 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                    <button type="button" onclick="const el = document.getElementById('order-history-receipt'); const w = window.open('', '_blank', 'width=420,height=640'); w.document.write('<!DOCTYPE html><html><head><meta charset=\'utf-8\'><title>Struk Order</title><style>body{font-family:sans-serif;padding:20px;font-size:12px;color:#0f172a}button{display:none}</style></head><body>' + el.innerHTML + '</body></html>'); w.document.close(); w.focus(); setTimeout(() => { w.print(); w.close(); }, 250);" class="flex-1 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
                         🖨️ Cetak Struk
                     </button>
                     <button type="button" wire:click="$set('selectedOrderId', null)" class="flex-1 rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">
