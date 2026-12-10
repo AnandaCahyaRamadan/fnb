@@ -267,7 +267,9 @@
             }
 
             #receipt-print-area,
-            #receipt-print-area * {
+            #receipt-print-area *,
+            #report-print-area,
+            #report-print-area * {
                 visibility: visible !important;
             }
 
@@ -277,6 +279,15 @@
                 right: 0 !important;
                 top: 0 !important;
                 margin: 0 auto !important;
+            }
+
+            #report-print-area {
+                position: absolute !important;
+                left: 0 !important;
+                right: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                padding: 12px !important;
             }
         }
 

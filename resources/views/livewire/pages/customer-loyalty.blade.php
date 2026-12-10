@@ -1,4 +1,5 @@
 <div class="space-y-6">
+    @include('components.loyalty-card-script')
     @if($errorMessage)
         <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">{{ $errorMessage }}</div>
     @endif
@@ -43,9 +44,23 @@
                                     </td>
                                     <td class="py-3 text-right font-extrabold text-blue-700">{{ (int) ($c->points_balance ?? 0) }} pts</td>
                                     <td class="py-3 text-right">
-                                        @if(!$c->is_member)
-                                            <button type="button" wire:click="activateMember({{ $c->id }})" class="rounded-lg bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 hover:bg-blue-100">Upgrade Member</button>
-                                        @endif
+                                        <div class="inline-flex items-center justify-end gap-1.5">
+                                            <button type="button"
+                                                    onclick="window.downloadLoyaltyCard({
+                                                        tenantName: @js(app(\App\Services\TenantContextService::class)->tenant()?->name ?? 'Raya POS'),
+                                                        customerName: @js($c->name),
+                                                        customerNumber: @js($c->customer_number),
+                                                        phone: @js($c->phone ?? '-'),
+                                                        points: {{ (int) ($c->points_balance ?? 0) }},
+                                                        isMember: {{ $c->is_member ? 'true' : 'false' }}
+                                                    })"
+                                                    class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                                                Kartu Loyalty
+                                            </button>
+                                            @if(!$c->is_member)
+                                                <button type="button" wire:click="activateMember({{ $c->id }})" class="rounded-lg bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 hover:bg-blue-100">Upgrade Member</button>
+                                            @endif
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach
@@ -206,6 +221,7 @@
             </div>
 
             <div class="space-y-6">
+    @include('components.loyalty-card-script')
                 <div class="rounded-2xl border border-slate-200 bg-white p-5">
                     <h3 class="mb-3 text-base font-bold text-slate-900">Tukar Reward Member</h3>
                     <form wire:submit="redeem" class="space-y-3">

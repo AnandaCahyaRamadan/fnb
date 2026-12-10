@@ -191,6 +191,18 @@
                         <option value="80mm">80mm Thermal</option>
                     </select>
                 </div>
+                <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+                    <label class="block text-xs font-semibold text-slate-700">Logo Tenant untuk Struk ({{ $tenant?->name }})</label>
+                    @php $currentTenantLogo = $branch?->setting('receipt_logo_path'); @endphp
+                    @if($currentTenantLogo)
+                        <div class="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-2">
+                            <img src="{{ asset('storage/' . $currentTenantLogo) }}" alt="Logo Tenant" class="h-10 w-auto object-contain">
+                            <button type="button" wire:click="removeTenantLogo" class="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100">Hapus Logo</button>
+                        </div>
+                    @endif
+                    <input type="file" wire:model="tenantLogoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-blue-700 hover:file:bg-blue-100">
+                    <p class="text-[11px] text-slate-500">Format PNG/JPG/WebP/SVG, maks 2MB. Otomatis tampil di semua struk cabang tenant ini.</p>
+                </div>
                 <button type="submit" class="rounded-xl bg-blue-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Simpan Semua Pengaturan</button>
             </div>
 

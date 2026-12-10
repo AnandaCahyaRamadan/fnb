@@ -85,6 +85,8 @@ class SettingsManager extends Component
 
     public $branchQrisFile = null;
 
+    public $tenantLogoFile = null;
+
     public ?string $errorMessage = null;
 
     public function mount(TenantContextService $ctx): void
@@ -345,6 +347,7 @@ class SettingsManager extends Component
         }
 
         $this->validate([
+            'tenantLogoFile' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:2048'],
             'tenantQrisFile' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:2048'],
             'branchQrisFile' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:2048'],
         ]);
@@ -358,6 +361,16 @@ class SettingsManager extends Component
             BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'receipt_printer_width'], ['value' => $this->printerWidth]);
             BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'qris_merchant_name'], ['value' => $this->branchQrisMerchantName]);
             BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'qris_nmid'], ['value' => $this->branchQrisNmid]);
+
+            if ($this->tenantLogoFile) {
+                $oldLogoPath = $branch->setting('receipt_logo_path');
+                if ($oldLogoPath && Storage::disk('public')->exists($oldLogoPath)) {
+                    Storage::disk('public')->delete($oldLogoPath);
+                }
+                $storedLogoPath = $this->tenantLogoFile->store('logos', 'public');
+                BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'receipt_logo_path'], ['value' => $storedLogoPath]);
+                $this->tenantLogoFile = null;
+            }
 
             if ($this->branchQrisFile) {
                 $oldBranchPath = $branch->setting('qris_image_path');
@@ -373,6 +386,20 @@ class SettingsManager extends Component
         $msg = 'Pengaturan cabang, pajak, stok, dan QRIS berhasil disimpan.';
         session()->flash('status', $msg);
         $this->dispatch('toast', icon: 'success', message: $msg);
+    }
+
+    public function removeTenantLogo(TenantContextService $ctx): void
+    {
+        $branch = $ctx->branch();
+        if (! $branch) {
+            return;
+        }
+        $oldLogoPath = $branch->setting('receipt_logo_path');
+        if ($oldLogoPath && Storage::disk('public')->exists($oldLogoPath)) {
+            Storage::disk('public')->delete($oldLogoPath);
+        }
+        BranchSetting::query()->where('branch_id', $branch->id)->where('key', 'receipt_logo_path')->delete();
+        $this->dispatch('toast', icon: 'success', message: 'Logo struk berhasil dihapus.');
     }
 
     public function removeTenantQris(TenantContextService $ctx): void
