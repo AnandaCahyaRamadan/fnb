@@ -82,7 +82,7 @@ class PurchaseManager extends Component
             'poSupplierId' => ['required', 'exists:suppliers,id'],
             'poItems.*.ingredient_id' => ['required', 'exists:ingredients,id'],
             'poItems.*.quantity' => ['required', 'numeric', 'gt:0'],
-            'poItems.*.unit_price' => ['required', 'numeric', 'min:0'],
+            'poItems.*.total_price' => ['required', 'numeric', 'min:0'],
         ]);
 
         $count = PurchaseOrder::query()->where('tenant_id', $tenantId)->count() + 1;
@@ -97,15 +97,18 @@ class PurchaseManager extends Component
         ]);
 
         foreach ($this->poItems as $row) {
+            $qty = max(0.0001, (float) $row['quantity']);
+            $unitPrice = round((float) ($row['total_price'] ?? 0) / $qty, 2);
+
             PurchaseOrderItem::query()->create([
                 'purchase_order_id' => $po->id,
                 'ingredient_id' => $row['ingredient_id'],
                 'quantity' => $row['quantity'],
-                'unit_price' => $row['unit_price'],
+                'unit_price' => $unitPrice,
             ]);
         }
 
-        $this->poItems = [['ingredient_id' => '', 'quantity' => 1, 'unit_price' => 0]];
+        $this->poItems = [['ingredient_id' => '', 'quantity' => 1, 'total_price' => 0]];
         session()->flash('status', 'Purchase Order '.$po->order_number.' dibuat (status Draft — stok belum bertambah sampai barang diterima).');
     }
 

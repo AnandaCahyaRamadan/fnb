@@ -96,8 +96,16 @@
                                     @endif
                                 </div>
                                 <div class="grid grid-cols-2 gap-2">
-                                    <input type="number" step="0.01" min="0.01" wire:model="poItems.{{ $idx }}.quantity" required placeholder="Qty" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
-                                    <input type="number" step="0.01" min="0" wire:model="poItems.{{ $idx }}.unit_price" required placeholder="Harga/unit" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                    <input type="number" step="0.01" min="0.01" wire:model.live="poItems.{{ $idx }}.quantity" required placeholder="Qty" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                    <input type="number" step="1" min="0" wire:model.live="poItems.{{ $idx }}.total_price" required placeholder="Total Harga Beli" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                </div>
+                                @php
+                                    $rQty = (float) ($row['quantity'] ?? 0);
+                                    $rTotal = (float) ($row['total_price'] ?? 0);
+                                    $rUnit = $rQty > 0 ? ($rTotal / $rQty) : 0;
+                                @endphp
+                                <div class="text-[11px] font-medium text-slate-500">
+                                    Harga per satuan: <strong class="text-blue-700">Rp {{ number_format($rUnit, 0, ',', '.') }}</strong>
                                 </div>
                             </div>
                         @endforeach
