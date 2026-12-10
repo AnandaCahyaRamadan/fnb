@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'cashier_id',
     'order_number',
     'order_type',
+    'notes',
     'source',
     'status',
     'subtotal',

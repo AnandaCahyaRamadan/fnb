@@ -148,6 +148,7 @@
                                 <button type="button" wire:click="$set('orderType', '{{ $tKey }}')" class="rounded-lg py-1.5 text-xs font-bold transition {{ $orderType === $tKey ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600' }}">{{ $tLabel }}</button>
                             @endforeach
                         </div>
+                        <input type="text" wire:model="orderNotes" placeholder="Catatan pesanan (opsional, cth: kurang es / tanpa gula)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none">
 
                         <div>
                             <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">Status Keanggotaan</label>

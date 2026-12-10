@@ -52,6 +52,8 @@ class BranchStorefront extends Component
 
     public string $orderType = 'take_away';
 
+    public string $orderNotes = '';
+
     public string $paymentMethod = 'qris';
 
     public ?int $completedOrderId = null;
@@ -266,6 +268,11 @@ class BranchStorefront extends Component
                 reference: $this->paymentMethod === 'cash' ? 'BAYAR-DI-KASIR' : 'ONLINE-'.strtoupper(substr(md5((string) microtime(true)), 0, 6)),
             );
 
+            if (trim($this->orderNotes) !== '') {
+                $order->update(['notes' => trim($this->orderNotes)]);
+            }
+
+            $this->orderNotes = '';
             $this->completedOrderId = $order->id;
             $this->cart = [];
         } catch (Throwable $e) {

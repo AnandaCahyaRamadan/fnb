@@ -102,6 +102,10 @@
                         </option>
                     @endforeach
                 </select>
+                @if(!$customerId)
+                    <input type="text" wire:model="openBillName" placeholder="Nama Tamu / Walk-in (opsional, cth: Angga)"
+                           class="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none">
+                @endif
                 @if($selectedCustomer && $selectedCustomer->is_member && $loyaltyEnabled)
                     <div class="mt-1.5 flex items-center justify-between rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800">
                         <span>Member Aktif</span>
@@ -172,15 +176,12 @@
                 </div>
 
                 @if($primaryMethod === 'cash' && !$useSplitPayment)
-                    @php $cashNum = (float) ($cashTendered ?: 0); @endphp
-                    <div>
+                    <div x-data="{ cash: {{ (float) ($cashTendered ?: 0) }}, total: {{ (float) $grandTotal }} }">
                         <label class="mb-1 block text-xs font-medium text-slate-600">Uang Diterima (Opsional untuk hitung kembalian)</label>
-                        <input type="number" min="0" step="1000" wire:model.live="cashTendered" placeholder="Rp {{ number_format($grandTotal, 0, ',', '.') }}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-blue-500 focus:outline-none">
-                        @if($cashNum > $grandTotal && $grandTotal > 0)
-                            <div class="mt-1 text-right text-xs font-bold text-emerald-600">
-                                Kembalian: Rp {{ number_format($cashNum - $grandTotal, 0, ',', '.') }}
-                            </div>
-                        @endif
+                        <input type="number" min="0" step="1000" wire:model="cashTendered" @input="cash = parseFloat($event.target.value) || 0" placeholder="Rp {{ number_format($grandTotal, 0, ',', '.') }}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-blue-500 focus:outline-none">
+                        <div x-show="cash > total && total > 0" class="mt-1 text-right text-xs font-bold text-emerald-600">
+                            Kembalian: <span x-text="'Rp ' + Math.round(cash - total).toLocaleString('id-ID')"></span>
+                        </div>
                     </div>
                 @endif
 
@@ -192,6 +193,10 @@
                                 <option value="qris">QRIS</option>
                                 <option value="cash">Tunai</option>
                             </select>
+                @if(!$customerId)
+                    <input type="text" wire:model="openBillName" placeholder="Nama Tamu / Walk-in (opsional, cth: Angga)"
+                           class="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none">
+                @endif
                         </div>
                         <div>
                             <label class="mb-1 block text-[11px] font-semibold text-slate-500">Nominal Kedua (Rp)</label>
@@ -232,15 +237,15 @@
                     <input type="text" wire:model="paymentReference" placeholder="No. Referensi QRIS (opsional)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none">
                 @endif
 
+                <input type="text" wire:model="orderNotes" placeholder="Catatan pesanan (opsional, cth: kurang es / tanpa gula)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none">
+
                 <button type="button" wire:click="submitCheckout" wire:loading.attr="disabled"
                         class="w-full rounded-xl bg-blue-700 py-3 text-sm font-extrabold text-white shadow-sm shadow-blue-200 hover:bg-blue-800 disabled:opacity-50 transition">
                     <span wire:loading.remove wire:target="submitCheckout">Bayar &amp; Selesaikan Order</span>
                     <span wire:loading wire:target="submitCheckout">Memproses Order &amp; Stok...</span>
                 </button>
 
-                <div class="pt-2 border-t border-slate-100 space-y-2">
-                    <input type="text" wire:model="openBillName" placeholder="Nama Open Bill (cth: Angga) — jika belum pilih pelanggan"
-                           class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-amber-500 focus:outline-none">
+                <div class="pt-2 border-t border-slate-100">
                     <button type="button" wire:click="saveOpenBill" wire:loading.attr="disabled"
                             class="w-full rounded-xl border border-amber-300 bg-amber-50 py-2.5 text-xs font-bold text-amber-800 hover:bg-amber-100 disabled:opacity-50 transition">
                         <span wire:loading.remove wire:target="saveOpenBill">Simpan Open Bill (Bayar Nanti)</span>

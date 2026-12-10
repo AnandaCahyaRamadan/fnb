@@ -32,6 +32,8 @@ class PosTerminal extends Component
 
     public string $orderType = 'dine_in';
 
+    public string $orderNotes = '';
+
     public float|string|null $discount = 0;
 
     // Product option modal
@@ -272,11 +274,16 @@ class PosTerminal extends Component
         }
 
         try {
+            $customerId = $this->customerId;
+            if (! $customerId && trim($this->openBillName) !== '') {
+                $customerId = $this->resolveOrCreateGuestCustomer($tenantId, trim($this->openBillName));
+            }
+
             $order = $posService->checkout(
                 tenantId: $tenantId,
                 branchId: $branchId,
                 cashierId: $userId,
-                customerId: $this->customerId,
+                customerId: $customerId,
                 orderType: $this->orderType,
                 cartItems: array_values($this->cart),
                 payments: $payments,
@@ -284,6 +291,12 @@ class PosTerminal extends Component
                 taxRate: $taxRate,
             );
 
+            if (trim($this->orderNotes) !== '') {
+                $order->update(['notes' => trim($this->orderNotes)]);
+            }
+
+            $this->orderNotes = '';
+            $this->openBillName = '';
             $this->completedOrderId = $order->id;
             $this->dispatch('toast', icon: 'success', message: "Order {$order->order_number} berhasil dibayar.");
             $this->clearCart();
@@ -321,11 +334,7 @@ class PosTerminal extends Component
         }
 
         if (! $customerId && $billName !== '') {
-            $customer = Customer::query()->firstOrCreate(
-                ['tenant_id' => $tenantId, 'name' => $billName],
-                ['loyalty_points' => 0]
-            );
-            $customerId = $customer->id;
+            $customerId = $this->resolveOrCreateGuestCustomer($tenantId, $billName);
         }
 
         $discountValue = max(0.0, (float) ($this->discount ?: 0));
@@ -343,13 +352,39 @@ class PosTerminal extends Component
                 taxRate: $taxRate,
             );
 
+            if (trim($this->orderNotes) !== '') {
+                $order->update(['notes' => trim($this->orderNotes)]);
+            }
+
             $customerLabel = $order->customer?->name ?? $billName ?: 'Pelanggan';
             $this->openBillName = '';
+            $this->orderNotes = '';
             $this->clearCart();
             $this->dispatch('toast', icon: 'success', message: "Open Bill {$order->order_number} atas nama {$customerLabel} berhasil disimpan.");
         } catch (Throwable $e) {
             $this->errorMessage = $e->getMessage();
         }
+    }
+
+    private function resolveOrCreateGuestCustomer(int $tenantId, string $name): int
+    {
+        $customer = Customer::query()
+            ->where('tenant_id', $tenantId)
+            ->where('name', $name)
+            ->first();
+
+        if (! $customer) {
+            $count = Customer::query()->where('tenant_id', $tenantId)->count() + 1;
+            $customer = Customer::query()->create([
+                'tenant_id' => $tenantId,
+                'customer_number' => sprintf('C-%05d', $count),
+                'name' => $name,
+                'is_member' => false,
+                'membership_status' => 'non_member',
+            ]);
+        }
+
+        return $customer->id;
     }
 
     public function closeReceipt(): void
