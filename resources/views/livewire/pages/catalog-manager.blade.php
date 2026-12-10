@@ -187,9 +187,12 @@
                     <h3 class="text-base font-bold text-slate-900">Varian Produk</h3>
                     <div class="mt-3 space-y-2">
                         @forelse($selectedProduct->variants as $v)
-                            <div class="flex justify-between rounded-xl bg-slate-50 px-3 py-2 text-xs">
+                            <div class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 text-xs">
                                 <span class="font-bold text-slate-800">{{ $v->name }}</span>
-                                <span class="font-semibold text-blue-700">Rp {{ number_format($v->price, 0, ',', '.') }}</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-semibold text-blue-700">Rp {{ number_format($v->price, 0, ',', '.') }}</span>
+                                    <button type="button" wire:click="deleteVariant({{ $v->id }})" class="rounded-md px-1.5 py-0.5 text-[11px] font-bold text-rose-600 hover:bg-rose-50">Hapus</button>
+                                </div>
                             </div>
                         @empty
                             <div class="text-xs text-slate-400">Belum ada varian (menggunakan harga dasar).</div>
@@ -206,9 +209,12 @@
                     <h3 class="text-base font-bold text-slate-900">Addon / Topping</h3>
                     <div class="mt-3 space-y-2">
                         @forelse($selectedProduct->addons as $a)
-                            <div class="flex justify-between rounded-xl bg-slate-50 px-3 py-2 text-xs">
+                            <div class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 text-xs">
                                 <span><strong class="text-slate-800">{{ $a->name }}</strong> <span class="text-slate-400">({{ $a->group_name }})</span></span>
-                                <span class="font-semibold text-blue-700">+Rp {{ number_format($a->additional_price, 0, ',', '.') }}</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-semibold text-blue-700">+Rp {{ number_format($a->additional_price, 0, ',', '.') }}</span>
+                                    <button type="button" wire:click="deleteAddon({{ $a->id }})" class="rounded-md px-1.5 py-0.5 text-[11px] font-bold text-rose-600 hover:bg-rose-50">Hapus</button>
+                                </div>
                             </div>
                         @empty
                             <div class="text-xs text-slate-400">Belum ada addon.</div>

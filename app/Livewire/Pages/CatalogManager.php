@@ -301,6 +301,34 @@ class CatalogManager extends Component
         }
     }
 
+    public function deleteVariant(int $variantId, TenantContextService $ctx): void
+    {
+        if (! $ctx->hasPermission('catalog.manage')) {
+            return;
+        }
+
+        \App\Models\ProductVariant::query()
+            ->whereHas('product', fn ($q) => $q->where('tenant_id', $ctx->tenantId()))
+            ->findOrFail($variantId)
+            ->delete();
+
+        $this->dispatch('toast', icon: 'success', message: 'Varian berhasil dihapus.');
+    }
+
+    public function deleteAddon(int $addonId, TenantContextService $ctx): void
+    {
+        if (! $ctx->hasPermission('catalog.manage')) {
+            return;
+        }
+
+        \App\Models\ProductAddon::query()
+            ->whereHas('product', fn ($q) => $q->where('tenant_id', $ctx->tenantId()))
+            ->findOrFail($addonId)
+            ->delete();
+
+        $this->dispatch('toast', icon: 'success', message: 'Addon berhasil dihapus.');
+    }
+
     public function render(TenantContextService $ctx)
     {
         $tenantId = $ctx->tenantId();
