@@ -133,6 +133,21 @@ class PurchaseManager extends Component
         }
     }
 
+    public function cancelPo(int $poId, TenantContextService $ctx): void
+    {
+        $this->errorMessage = null;
+        $po = PurchaseOrder::query()->where('tenant_id', $ctx->tenantId())->findOrFail($poId);
+
+        if ($po->status !== 'draft') {
+            $this->dispatch('toast', icon: 'error', message: 'Hanya PO berstatus Draft yang bisa dibatalkan.');
+
+            return;
+        }
+
+        $po->update(['status' => 'cancelled']);
+        $this->dispatch('toast', icon: 'success', message: "PO {$po->order_number} berhasil dibatalkan.");
+    }
+
     public function render(TenantContextService $ctx)
     {
         $tenantId = $ctx->tenantId();
