@@ -83,7 +83,7 @@
                             <button type="button" wire:click="addPoRow" class="text-xs font-bold text-blue-700 hover:underline">+ Baris</button>
                         </div>
                         @foreach($poItems as $idx => $row)
-                            <div class="rounded-xl border border-slate-200 bg-slate-50 p-2.5 space-y-2">
+                            <div x-data="{ qty: {{ (float) ($row['quantity'] ?? 1) }}, total: {{ (float) ($row['total_price'] ?? 0) }} }" class="rounded-xl border border-slate-200 bg-slate-50 p-2.5 space-y-2">
                                 <div class="flex gap-1.5">
                                     <select wire:model="poItems.{{ $idx }}.ingredient_id" required class="flex-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs">
                                         <option value="">Bahan...</option>
@@ -96,16 +96,11 @@
                                     @endif
                                 </div>
                                 <div class="grid grid-cols-2 gap-2">
-                                    <input type="number" step="0.01" min="0.01" wire:model.live="poItems.{{ $idx }}.quantity" required placeholder="Qty" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
-                                    <input type="number" step="1" min="0" wire:model.live="poItems.{{ $idx }}.total_price" required placeholder="Total Harga Beli" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                    <input type="number" step="0.01" min="0.01" wire:model="poItems.{{ $idx }}.quantity" @input="qty = parseFloat($event.target.value) || 0" required placeholder="Qty" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                                    <input type="number" step="1" min="0" wire:model="poItems.{{ $idx }}.total_price" @input="total = parseFloat($event.target.value) || 0" required placeholder="Total Harga Beli" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
                                 </div>
-                                @php
-                                    $rQty = (float) ($row['quantity'] ?? 0);
-                                    $rTotal = (float) ($row['total_price'] ?? 0);
-                                    $rUnit = $rQty > 0 ? ($rTotal / $rQty) : 0;
-                                @endphp
                                 <div class="text-[11px] font-medium text-slate-500">
-                                    Harga per satuan: <strong class="text-blue-700">Rp {{ number_format($rUnit, 0, ',', '.') }}</strong>
+                                    Harga per satuan: <strong class="text-blue-700" x-text="'Rp ' + (qty > 0 ? Math.round(total / qty).toLocaleString('id-ID') : 0)"></strong>
                                 </div>
                             </div>
                         @endforeach
