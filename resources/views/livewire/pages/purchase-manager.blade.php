@@ -48,7 +48,7 @@
                                     <button type="button" wire:click="receivePo({{ $po->id }}, false)" class="rounded-xl border border-blue-300 bg-white px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-50">Terima Barang (Catat Utang)</button>
                                     <button type="button" wire:click="receivePo({{ $po->id }}, true)" class="rounded-xl bg-blue-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-800">Terima &amp; Bayar Lunas</button>
                                     <button type="button" wire:click="cancelPo({{ $po->id }})" data-swal-confirm="Batalkan PO {{ $po->order_number }}?" class="rounded-xl border border-rose-200 bg-white px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-50">Batalkan</button>
-                                @elseif($po->payment_status === 'unpaid')
+                                @elseif($po->status === 'received' && $po->payment_status === 'unpaid')
                                     <button type="button" wire:click="payPo({{ $po->id }})" class="rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700">Lunasi Utang Supplier</button>
                                 @endif
                             </div>
