@@ -28,6 +28,8 @@ class PosTerminal extends Component
 
     public ?int $customerId = null;
 
+    public string $openBillName = '';
+
     public string $orderType = 'dine_in';
 
     public float|string|null $discount = 0;
@@ -285,6 +287,66 @@ class PosTerminal extends Component
             $this->completedOrderId = $order->id;
             $this->dispatch('toast', icon: 'success', message: "Order {$order->order_number} berhasil dibayar.");
             $this->clearCart();
+        } catch (Throwable $e) {
+            $this->errorMessage = $e->getMessage();
+        }
+    }
+
+    public function saveOpenBill(TenantContextService $ctx, PosOrderService $posService): void
+    {
+        $this->errorMessage = null;
+        $tenantId = $ctx->tenantId();
+        $branchId = $ctx->branchId();
+        $userId = $ctx->user()?->id;
+
+        if (! $tenantId || ! $branchId || ! $userId) {
+            $this->errorMessage = 'Konteks tenant atau cabang tidak valid.';
+
+            return;
+        }
+
+        if (empty($this->cart)) {
+            $this->errorMessage = 'Tambahkan minimal 1 menu ke keranjang.';
+
+            return;
+        }
+
+        $customerId = $this->customerId;
+        $billName = trim($this->openBillName);
+
+        if (! $customerId && $billName === '') {
+            $this->errorMessage = 'Pilih pelanggan atau masukkan nama untuk Open Bill (contoh: Angga).';
+
+            return;
+        }
+
+        if (! $customerId && $billName !== '') {
+            $customer = Customer::query()->firstOrCreate(
+                ['tenant_id' => $tenantId, 'name' => $billName],
+                ['loyalty_points' => 0]
+            );
+            $customerId = $customer->id;
+        }
+
+        $discountValue = max(0.0, (float) ($this->discount ?: 0));
+        $taxRate = (float) ($ctx->tenantSetting('tax_rate', '11')) / 100;
+
+        try {
+            $order = $posService->saveOpenBill(
+                tenantId: $tenantId,
+                branchId: $branchId,
+                cashierId: $userId,
+                customerId: $customerId,
+                orderType: $this->orderType,
+                cartItems: array_values($this->cart),
+                discount: $discountValue,
+                taxRate: $taxRate,
+            );
+
+            $customerLabel = $order->customer?->name ?? $billName ?: 'Pelanggan';
+            $this->openBillName = '';
+            $this->clearCart();
+            $this->dispatch('toast', icon: 'success', message: "Open Bill {$order->order_number} atas nama {$customerLabel} berhasil disimpan.");
         } catch (Throwable $e) {
             $this->errorMessage = $e->getMessage();
         }

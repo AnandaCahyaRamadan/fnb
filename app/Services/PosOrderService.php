@@ -153,6 +153,57 @@ class PosOrderService
     }
 
     /**
+     * Save a POS order as an Open Bill (pending_payment) to be paid later.
+     *
+     * @param  array<int, array<string, mixed>>  $cartItems
+     */
+    public function saveOpenBill(
+        int $tenantId,
+        int $branchId,
+        int $cashierId,
+        ?int $customerId,
+        string $orderType,
+        array $cartItems,
+        float $discount = 0.0,
+        float $taxRate = 0.11,
+    ): Order {
+        return DB::transaction(function () use (
+            $tenantId,
+            $branchId,
+            $cashierId,
+            $customerId,
+            $orderType,
+            $cartItems,
+            $discount,
+            $taxRate
+        ): Order {
+            $order = $this->createOrderWithItems(
+                tenantId: $tenantId,
+                branchId: $branchId,
+                cashierId: $cashierId,
+                customerId: $customerId,
+                orderType: $orderType,
+                cartItems: $cartItems,
+                discount: $discount,
+                taxRate: $taxRate,
+                source: 'pos',
+            );
+
+            Payment::query()->create([
+                'order_id' => $order->id,
+                'payment_number' => 'PAY-'.$order->id.'-1-'.strtoupper(substr(md5((string) microtime(true)), 0, 4)),
+                'payment_method' => 'cash',
+                'amount' => (float) $order->total,
+                'reference_number' => 'OPEN_BILL',
+                'status' => 'pending',
+                'paid_at' => null,
+            ]);
+
+            return $order->fresh(['items.addons', 'payments', 'customer', 'branch']);
+        });
+    }
+
+    /**
      * Cashier validates customer payment: pending_payment -> paid (or completed).
      */
     public function confirmPayment(

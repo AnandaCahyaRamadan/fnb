@@ -237,6 +237,16 @@
                     <span wire:loading.remove wire:target="submitCheckout">Bayar &amp; Selesaikan Order</span>
                     <span wire:loading wire:target="submitCheckout">Memproses Order &amp; Stok...</span>
                 </button>
+
+                <div class="pt-2 border-t border-slate-100 space-y-2">
+                    <input type="text" wire:model="openBillName" placeholder="Nama Open Bill (cth: Angga) — jika belum pilih pelanggan"
+                           class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-amber-500 focus:outline-none">
+                    <button type="button" wire:click="saveOpenBill" wire:loading.attr="disabled"
+                            class="w-full rounded-xl border border-amber-300 bg-amber-50 py-2.5 text-xs font-bold text-amber-800 hover:bg-amber-100 disabled:opacity-50 transition">
+                        <span wire:loading.remove wire:target="saveOpenBill">Simpan Open Bill (Bayar Nanti)</span>
+                        <span wire:loading wire:target="saveOpenBill">Menyimpan Open Bill...</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
