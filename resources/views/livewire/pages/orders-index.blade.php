@@ -176,10 +176,6 @@
                         <div class="border-t text-center text-xs">{{ $receiptFooter }}</div>
                     @endif
                 </div>
-                    <button type="button" wire:click="$set('selectedOrderId', null)" class="flex-1 rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">
-                        Tutup
-                    </button>
-                </div>
 
                 @if($canManagePos && $selectedOrder->status === 'pending_payment')
                     <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50/60 p-4 space-y-3">
