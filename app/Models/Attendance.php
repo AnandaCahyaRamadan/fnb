@@ -13,7 +13,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'shift_id',
     'attendance_date',
     'clock_in',
+    'photo_in',
     'clock_out',
+    'photo_out',
     'status',
     'notes',
 ])]

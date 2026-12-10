@@ -23,6 +23,77 @@
             @endif
         </div>
 
+        @if (!$todayAttendance || !$todayAttendance->clock_out)
+            <div x-data="{
+                    stream: null,
+                    cameraOpen: false,
+                    photoData: @entangle('capturedPhoto'),
+                    errorMsg: '',
+                    async openCamera() {
+                        this.errorMsg = '';
+                        try {
+                            this.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+                            this.cameraOpen = true;
+                            this.$nextTick(() => {
+                                if (this.$refs.video) {
+                                    this.$refs.video.srcObject = this.stream;
+                                }
+                            });
+                        } catch (e) {
+                            this.errorMsg = 'Tidak dapat mengakses kamera. Pastikan izin kamera diizinkan di browser.';
+                        }
+                    },
+                    takePhoto() {
+                        const video = this.$refs.video;
+                        const canvas = this.$refs.canvas;
+                        if (!video || !canvas) return;
+                        canvas.width = video.videoWidth || 480;
+                        canvas.height = video.videoHeight || 360;
+                        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+                        this.photoData = canvas.toDataURL('image/jpeg', 0.8);
+                        this.stopCamera();
+                    },
+                    retakePhoto() {
+                        this.photoData = null;
+                        this.openCamera();
+                    },
+                    stopCamera() {
+                        if (this.stream) {
+                            this.stream.getTracks().forEach(t => t.stop());
+                            this.stream = null;
+                        }
+                        this.cameraOpen = false;
+                    }
+                }"
+                class="mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-700">Foto Selfie Absensi <span class="text-rose-600">*Wajib</span></span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" x-show="!cameraOpen && !photoData" @click="openCamera()" class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800">
+                            Buka Kamera
+                        </button>
+                        <button type="button" x-show="cameraOpen" @click="takePhoto()" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700">
+                            Ambil Foto
+                        </button>
+                        <button type="button" x-show="cameraOpen" @click="stopCamera()" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                            Tutup
+                        </button>
+                        <button type="button" x-show="photoData" @click="retakePhoto()" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                            Ulangi Foto
+                        </button>
+                    </div>
+                </div>
+                <p x-show="errorMsg" x-text="errorMsg" class="text-xs font-semibold text-rose-600"></p>
+                <div x-show="cameraOpen" class="overflow-hidden rounded-xl border border-slate-200 bg-black max-w-xs">
+                    <video x-ref="video" autoplay playsinline muted class="w-full h-auto"></video>
+                </div>
+                <div x-show="photoData" class="max-w-xs">
+                    <img :src="photoData" alt="Preview Selfie" class="rounded-xl border border-slate-200 w-full h-auto">
+                </div>
+                <canvas x-ref="canvas" class="hidden"></canvas>
+            </div>
+        @endif
+
         @if (!$todayAttendance)
             <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
                 <div>
@@ -108,9 +179,25 @@
                             <td class="py-3 font-bold text-slate-900">{{ $att->user?->name ?? '-' }}</td>
                             <td class="py-3 text-xs text-slate-600">{{ $att->shift?->name ?? 'Fleksibel' }}</td>
                             <td class="py-3 font-mono text-xs text-slate-800">
-                                {{ $att->clock_in?->format('H:i') ?? '-' }}</td>
+                                <div class="flex items-center gap-2">
+                                    <span>{{ $att->clock_in?->format('H:i') ?? '-' }}</span>
+                                    @if($att->photo_in)
+                                        <a href="{{ asset('storage/' . $att->photo_in) }}" target="_blank" title="Lihat Foto Masuk">
+                                            <img src="{{ asset('storage/' . $att->photo_in) }}" alt="In" class="h-7 w-7 rounded-md object-cover border border-slate-200">
+                                        </a>
+                                    @endif
+                                </div>
+                            </td>
                             <td class="py-3 font-mono text-xs text-slate-800">
-                                {{ $att->clock_out?->format('H:i') ?? '-' }}</td>
+                                <div class="flex items-center gap-2">
+                                    <span>{{ $att->clock_out?->format('H:i') ?? '-' }}</span>
+                                    @if($att->photo_out)
+                                        <a href="{{ asset('storage/' . $att->photo_out) }}" target="_blank" title="Lihat Foto Pulang">
+                                            <img src="{{ asset('storage/' . $att->photo_out) }}" alt="Out" class="h-7 w-7 rounded-md object-cover border border-slate-200">
+                                        </a>
+                                    @endif
+                                </div>
+                            </td>
                             <td class="py-3">
                                 <span
                                     class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $att->status === 'late' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
