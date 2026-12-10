@@ -330,7 +330,6 @@
         <div id="receipt-modal-backdrop" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-xs print:static print:block print:bg-white print:p-0">
             <div id="receipt-print-area" class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl print:max-h-none print:max-w-[80mm] print:mx-auto print:overflow-visible print:rounded-none print:border-0 print:p-2 print:shadow-none">
                 <div class="text-center">
-                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-xl font-bold">✓</div>
                     @php $receiptLogo = $completedOrder->branch?->setting('receipt_logo_path'); @endphp
                     <img src="{{ $receiptLogo ? asset('storage/' . $receiptLogo) : asset('images/landing/logo.png') }}" alt="Logo" style="max-height: 36px; max-width: 120px; width: auto; margin: 0 auto;" class="mx-auto h-8 w-auto object-contain" />
                     <h3 class="mt-2.5 text-lg font-extrabold text-slate-900">Pembayaran Berhasil</h3>
