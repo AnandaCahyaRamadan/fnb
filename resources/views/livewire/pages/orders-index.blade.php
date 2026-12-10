@@ -129,9 +129,50 @@
                 </div>
 
                 <div class="mt-4 flex gap-2">
-                    <button type="button" onclick="const el = document.getElementById('order-history-receipt'); const w = window.open('', '_blank', 'width=420,height=640'); w.document.write('<!DOCTYPE html><html><head><meta charset=\'utf-8\'><title>Struk Order</title><style>body{font-family:sans-serif;padding:16px;font-size:12px;color:#0f172a;max-width:300px;margin:0 auto}.flex{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.border-b{border-bottom:1px dashed #cbd5e1;padding-bottom:8px;margin-bottom:8px}.border-t{border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:8px}.font-bold,.font-extrabold{font-weight:700}.text-xs{font-size:11px;color:#64748b}button{display:none}</style></head><body>' + el.innerHTML + '</body></html>'); w.document.close(); w.focus(); setTimeout(() => { w.print(); w.close(); }, 250);" class="flex-1 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                    <button type="button" onclick="const el = document.getElementById('order-history-print-receipt'); const w = window.open('', '_blank', 'width=420,height=640'); w.document.write('<!DOCTYPE html><html><head><meta charset=\'utf-8\'><title>Struk Order</title><style>body{font-family:sans-serif;padding:16px;font-size:12px;color:#0f172a;max-width:300px;margin:0 auto}.text-center{text-align:center}.flex{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.border-t{border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:8px}.font-bold,.font-extrabold{font-weight:700}.text-xs{font-size:11px;color:#64748b}img{max-height:36px;max-width:120px;width:auto;margin:0 auto 6px;display:block}</style></head><body>' + el.innerHTML + '</body></html>'); w.document.close(); w.focus(); setTimeout(() => { w.print(); w.close(); }, 250);" class="flex-1 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
                         🖨️ Cetak Struk
                     </button>
+                </div>
+
+                {{-- Hidden Full Thermal Receipt for Printing --}}
+                <div id="order-history-print-receipt" class="hidden">
+                    <div class="text-center">
+                        @php $receiptLogo = $selectedOrder->branch?->setting('receipt_logo_path'); @endphp
+                        <img src="{{ $receiptLogo ? asset('storage/' . $receiptLogo) : asset('images/landing/logo.png') }}" alt="Logo" />
+                        <div class="font-extrabold" style="font-size:14px;">{{ $selectedOrder->tenant?->name }} — {{ $selectedOrder->branch?->name }}</div>
+                        @if($selectedOrder->branch?->address)
+                            <div class="text-xs">{{ $selectedOrder->branch->address }}</div>
+                        @endif
+                        <div class="text-xs" style="margin-top:4px;">{{ $selectedOrder->order_number }} • {{ $selectedOrder->ordered_at?->format('d M Y H:i') }}</div>
+                        <div class="text-xs">Kasir: {{ $selectedOrder->cashier?->name ?? 'System' }} • Pelanggan: {{ $selectedOrder->customer?->name ?? 'Walk-in Guest' }}</div>
+                    </div>
+                    <div class="border-t">
+                        @foreach($selectedOrder->items as $item)
+                            <div class="flex" style="margin-bottom:4px;">
+                                <span class="font-bold">{{ $item->product_name }} × {{ $item->quantity }}</span>
+                                <span class="font-bold">Rp {{ number_format($item->subtotal, 0, ',', '.') }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                    <div class="border-t">
+                        <div class="flex"><span>Subtotal</span><span>Rp {{ number_format($selectedOrder->subtotal, 0, ',', '.') }}</span></div>
+                        @if($selectedOrder->discount > 0)
+                            <div class="flex"><span>Diskon</span><span>-Rp {{ number_format($selectedOrder->discount, 0, ',', '.') }}</span></div>
+                        @endif
+                        <div class="flex"><span>Pajak</span><span>Rp {{ number_format($selectedOrder->tax, 0, ',', '.') }}</span></div>
+                        <div class="flex font-extrabold" style="margin-top:4px;font-size:13px;"><span>Total Dibayar</span><span>Rp {{ number_format($selectedOrder->total, 0, ',', '.') }}</span></div>
+                    </div>
+                    @php
+                        $wifiPass = $selectedOrder->branch?->setting('wifi_password');
+                        $receiptFooter = $selectedOrder->branch?->setting('receipt_footer');
+                    @endphp
+                    @if($wifiPass)
+                        <div class="text-center text-xs" style="margin-top:8px;">WiFi Password: {{ $wifiPass }}</div>
+                    @endif
+                    @if($receiptFooter)
+                        <div class="border-t text-center text-xs">{{ $receiptFooter }}</div>
+                    @endif
+                </div>
                     <button type="button" wire:click="$set('selectedOrderId', null)" class="flex-1 rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">
                         Tutup
                     </button>
