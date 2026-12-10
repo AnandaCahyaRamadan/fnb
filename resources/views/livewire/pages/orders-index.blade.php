@@ -132,6 +132,9 @@
                     <button type="button" onclick="const el = document.getElementById('order-history-print-receipt'); const w = window.open('', '_blank', 'width=420,height=640'); w.document.write('<!DOCTYPE html><html><head><meta charset=\'utf-8\'><title>Struk Order</title><style>body{font-family:sans-serif;padding:16px;font-size:12px;color:#0f172a;max-width:300px;margin:0 auto}.text-center{text-align:center}.flex{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.border-t{border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:8px}.font-bold,.font-extrabold{font-weight:700}.text-xs{font-size:11px;color:#64748b}img{max-height:36px;max-width:120px;width:auto;margin:0 auto 6px;display:block}</style></head><body>' + el.innerHTML + '</body></html>'); w.document.close(); w.focus(); setTimeout(() => { w.print(); w.close(); }, 250);" class="flex-1 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
                         🖨️ Cetak Struk
                     </button>
+                    <button type="button" wire:click="$set('selectedOrderId', null)" class="flex-1 rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">
+                        Tutup
+                    </button>
                 </div>
 
                 {{-- Hidden Full Thermal Receipt for Printing --}}
