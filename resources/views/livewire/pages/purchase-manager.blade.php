@@ -20,9 +20,11 @@
                                     <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $po->status === 'received' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800' }}">
                                         {{ strtoupper($po->status) }}
                                     </span>
-                                    <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $po->payment_status === 'paid' ? 'bg-sky-100 text-sky-700' : 'bg-rose-100 text-rose-700' }}">
-                                        {{ $po->payment_status === 'paid' ? 'LUNAS' : 'BELUM BAYAR' }}
-                                    </span>
+                                    @if($po->status !== 'cancelled')
+                                        <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $po->payment_status === 'paid' ? 'bg-sky-100 text-sky-700' : 'bg-rose-100 text-rose-700' }}">
+                                            {{ $po->payment_status === 'paid' ? 'LUNAS' : 'BELUM BAYAR' }}
+                                        </span>
+                                    @endif
                                 </div>
                             </div>
 
