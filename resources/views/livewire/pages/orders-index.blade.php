@@ -96,6 +96,7 @@
     @if($selectedOrder)
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-xs">
             <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+                <div id="order-history-receipt">
                 <div class="flex items-start justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-lg font-extrabold text-slate-900">{{ $selectedOrder->order_number }}</h3>
@@ -124,6 +125,16 @@
                     <div class="flex justify-between"><span>Diskon</span><span>Rp {{ number_format($selectedOrder->discount, 0, ',', '.') }}</span></div>
                     <div class="flex justify-between"><span>Pajak</span><span>Rp {{ number_format($selectedOrder->tax, 0, ',', '.') }}</span></div>
                     <div class="flex justify-between text-sm font-extrabold text-slate-900 pt-1"><span>Total</span><span>Rp {{ number_format($selectedOrder->total, 0, ',', '.') }}</span></div>
+                </div>
+                </div>
+
+                <div class="mt-4 flex gap-2">
+                    <button type="button" onclick="window.printReceipt('order-history-receipt')" class="flex-1 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                        🖨️ Cetak Struk
+                    </button>
+                    <button type="button" wire:click="$set('selectedOrderId', null)" class="flex-1 rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">
+                        Tutup
+                    </button>
                 </div>
 
                 @if($canManagePos && $selectedOrder->status === 'pending_payment')

@@ -173,6 +173,14 @@
                     <span>Izinkan transaksi POS saat stok bahan negatif (Negative Stock Policy)</span>
                 </label>
                 <div>
+                    <label class="mb-1 block text-xs font-semibold text-slate-600">Alamat Cabang</label>
+                    <input type="text" wire:model="settingBranchAddress" placeholder="Contoh: Jl. Jenderal Ahmad Yani No. 45" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-semibold text-slate-600">Password WiFi</label>
+                    <input type="text" wire:model="wifiPassword" placeholder="Contoh: kopisenja2026" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                </div>
+                <div>
                     <label class="mb-1 block text-xs font-semibold text-slate-600">Footer Struk Kasir</label>
                     <input type="text" wire:model="receiptFooter" placeholder="Contoh: Terima kasih telah berkunjung!" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
                 </div>

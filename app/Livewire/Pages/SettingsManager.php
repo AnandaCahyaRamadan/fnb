@@ -34,7 +34,7 @@ class SettingsManager extends Component
 
     public string $branchCode = '';
 
-    public string $branchAddress = '';
+    public string $settingBranchAddress = '';
 
     public string $branchDomain = '';
 
@@ -69,6 +69,8 @@ class SettingsManager extends Component
 
     public string $receiptFooter = '';
 
+    public string $wifiPassword = '';
+
     public string $printerWidth = '80mm';
 
     public string $tenantQrisMerchantName = '';
@@ -93,6 +95,8 @@ class SettingsManager extends Component
             $this->taxRate = $tenant->setting('tax_rate', '11') ?? '11';
             $this->allowNegativeStock = $tenant->setting('allow_negative_stock', '0') === '1';
             $this->receiptFooter = $tenant->setting('receipt_footer', '') ?? '';
+            $this->settingBranchAddress = $ctx->branch()?->address ?? '';
+            $this->wifiPassword = $ctx->branch()?->setting('wifi_password', '') ?? '';
             $this->tenantQrisMerchantName = $tenant->setting('qris_merchant_name', $tenant->name) ?? $tenant->name;
             $this->tenantQrisNmid = $tenant->setting('qris_nmid', '') ?? '';
         }
@@ -349,6 +353,8 @@ class SettingsManager extends Component
             BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'tax_rate'], ['value' => $this->taxRate]);
             BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'allow_negative_stock'], ['value' => $this->allowNegativeStock ? '1' : '0']);
             BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'receipt_footer'], ['value' => $this->receiptFooter]);
+            BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'wifi_password'], ['value' => $this->wifiPassword]);
+            $branch->update(['address' => $this->settingBranchAddress]);
             BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'receipt_printer_width'], ['value' => $this->printerWidth]);
             BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'qris_merchant_name'], ['value' => $this->branchQrisMerchantName]);
             BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'qris_nmid'], ['value' => $this->branchQrisNmid]);
