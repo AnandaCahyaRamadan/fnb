@@ -282,4 +282,42 @@
             </div>
         </div>
     @endif
+
+    <!-- Pengaturan Shift Pegawai -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <h3 class="text-base font-extrabold text-slate-900">Pengaturan Shift Pegawai ({{ $branch?->name ?? 'Semua Cabang' }})</h3>
+                <p class="text-xs text-slate-500">Atur jadwal shift untuk absensi pegawai. Pegawai yang absen melewati jam mulai shift otomatis tercatat terlambat.</p>
+            </div>
+        </div>
+
+        <form wire:submit="createShift" class="mt-4 grid gap-3 sm:grid-cols-4">
+            <input type="text" wire:model="shiftName" placeholder="Nama Shift (cth: Shift Pagi)" required class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
+            <input type="time" wire:model="shiftStart" required class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
+            <input type="time" wire:model="shiftEnd" required class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
+            <button type="submit" class="rounded-xl bg-blue-700 px-4 py-2 text-xs font-bold text-white hover:bg-blue-800">+ Tambah Shift</button>
+        </form>
+
+        <div class="mt-4 divide-y divide-slate-100">
+            @forelse($shifts as $s)
+                <div class="flex flex-wrap items-center justify-between gap-3 py-2.5">
+                    <div>
+                        <span class="text-sm font-bold text-slate-900">{{ $s->name }}</span>
+                        <span class="ml-2 rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-mono font-semibold text-slate-700">
+                            {{ substr($s->start_time, 0, 5) }} — {{ substr($s->end_time, 0, 5) }}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" wire:click="toggleShift({{ $s->id }})" class="rounded-lg px-2.5 py-1 text-xs font-bold {{ $s->is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500' }}">
+                            {{ $s->is_active ? 'Aktif' : 'Nonaktif' }}
+                        </button>
+                        <button type="button" wire:click="deleteShift({{ $s->id }})" wire:confirm="Hapus shift ini?" class="rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
+                    </div>
+                </div>
+            @empty
+                <p class="py-4 text-center text-xs text-slate-400">Belum ada shift. Tambahkan shift di atas agar pegawai bisa memilih shift saat absen.</p>
+            @endforelse
+        </div>
+    </div>
 </div>

@@ -7,6 +7,7 @@ use App\Models\BranchSetting;
 use App\Models\Domain;
 use App\Models\Permission;
 use App\Models\Role;
+use App\Models\Shift;
 use App\Models\TenantSetting;
 use App\Models\TenantUser;
 use App\Models\User;
@@ -86,6 +87,13 @@ class SettingsManager extends Component
     public $branchQrisFile = null;
 
     public $tenantLogoFile = null;
+
+    // Shift Management
+    public string $shiftName = '';
+
+    public string $shiftStart = '08:00';
+
+    public string $shiftEnd = '17:00';
 
     public ?string $errorMessage = null;
 
@@ -430,6 +438,45 @@ class SettingsManager extends Component
         session()->flash('status', 'QRIS khusus cabang berhasil dihapus (kembali ke default tenant).');
     }
 
+    public function createShift(TenantContextService $ctx): void
+    {
+        $tenantId = $ctx->tenantId();
+        $branchId = $ctx->branchId();
+        if (! $tenantId) {
+            return;
+        }
+
+        $this->validate([
+            'shiftName' => ['required', 'string', 'max:100'],
+            'shiftStart' => ['required', 'date_format:H:i'],
+            'shiftEnd' => ['required', 'date_format:H:i'],
+        ]);
+
+        Shift::query()->create([
+            'tenant_id' => $tenantId,
+            'branch_id' => $branchId,
+            'name' => trim($this->shiftName),
+            'start_time' => $this->shiftStart.':00',
+            'end_time' => $this->shiftEnd.':00',
+            'is_active' => true,
+        ]);
+
+        $this->shiftName = '';
+        $this->dispatch('toast', icon: 'success', message: 'Shift pegawai berhasil ditambahkan.');
+    }
+
+    public function toggleShift(int $shiftId, TenantContextService $ctx): void
+    {
+        $shift = Shift::query()->where('tenant_id', $ctx->tenantId())->findOrFail($shiftId);
+        $shift->update(['is_active' => ! $shift->is_active]);
+    }
+
+    public function deleteShift(int $shiftId, TenantContextService $ctx): void
+    {
+        Shift::query()->where('tenant_id', $ctx->tenantId())->where('id', $shiftId)->delete();
+        $this->dispatch('toast', icon: 'success', message: 'Shift berhasil dihapus.');
+    }
+
     public function render(TenantContextService $ctx, QrisService $qrisService)
     {
         $tenant = $ctx->tenant();
@@ -449,6 +496,7 @@ class SettingsManager extends Component
             'roles' => Role::query()->with('permissions')->where('tenant_id', $tenantId)->orderBy('id')->get(),
             'allPermissions' => Permission::query()->orderBy('id')->get(),
             'staffRoles' => UserRole::query()->with(['user', 'role', 'branch'])->where('tenant_id', $tenantId)->get(),
+            'shifts' => Shift::query()->where('tenant_id', $tenantId)->when($branch?->id, fn ($q) => $q->where(fn ($sub) => $sub->where('branch_id', $branch->id)->orWhereNull('branch_id')))->orderBy('start_time')->get(),
         ]);
     }
 }

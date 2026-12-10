@@ -3,6 +3,7 @@
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Register;
 use App\Livewire\Pages\AccountingManager;
+use App\Livewire\Pages\AttendanceManager;
 use App\Livewire\Pages\BranchStorefront;
 use App\Livewire\Pages\CatalogManager;
 use App\Livewire\Pages\CustomerLoyalty;
@@ -51,6 +52,7 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/accounting', AccountingManager::class)->middleware('permission:accounting.manage')->name('accounting');
         Route::get('/reports', ReportsCenter::class)->middleware('permission:reports.view')->name('reports');
         Route::get('/settings', SettingsManager::class)->middleware('permission:settings.manage,users.manage')->name('settings');
+        Route::get('/attendances', AttendanceManager::class)->name('attendances');
     });
 
     Route::get('/subscription', SubscriptionManager::class)->middleware('permission:subscription.manage')->name('subscription');
