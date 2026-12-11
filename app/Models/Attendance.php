@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'clock_out',
     'photo_out',
     'status',
+    'approval_status',
     'notes',
 ])]
 class Attendance extends Model

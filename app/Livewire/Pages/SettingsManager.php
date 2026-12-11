@@ -8,6 +8,7 @@ use App\Models\Domain;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\Shift;
+use App\Models\ShiftSchedule;
 use App\Models\TenantSetting;
 use App\Models\TenantUser;
 use App\Models\User;
@@ -94,6 +95,15 @@ class SettingsManager extends Component
     public string $shiftStart = '08:00';
 
     public string $shiftEnd = '17:00';
+
+    // Weekly Shift Schedule
+    public string $scheduleShiftId = 'off';
+
+    public ?int $scheduleUserId = null;
+
+    public int $scheduleDay = 1;
+
+    public string $scheduleNote = '';
 
     // Attendance GPS Radius
     public string $attendanceLat = '';
@@ -490,6 +500,41 @@ class SettingsManager extends Component
         $this->dispatch('toast', icon: 'success', message: 'Shift berhasil dihapus.');
     }
 
+    public function assignSchedule(TenantContextService $ctx): void
+    {
+        $tenantId = $ctx->tenantId();
+        $branchId = $ctx->branchId();
+        if (! $tenantId) {
+            return;
+        }
+
+        $this->validate([
+            'scheduleUserId' => ['required', 'integer', 'exists:users,id'],
+            'scheduleDay' => ['required', 'integer', 'min:1', 'max:7'],
+            'scheduleNote' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        $shiftId = ($this->scheduleShiftId === 'off' || $this->scheduleShiftId === '') ? null : (int) $this->scheduleShiftId;
+
+        ShiftSchedule::query()->create([
+            'tenant_id' => $tenantId,
+            'branch_id' => $branchId,
+            'shift_id' => $shiftId,
+            'user_id' => $this->scheduleUserId,
+            'day_of_week' => $this->scheduleDay,
+            'note' => trim($this->scheduleNote) ?: null,
+        ]);
+
+        $this->scheduleNote = '';
+        $this->dispatch('toast', icon: 'success', message: 'Jadwal shift pegawai berhasil ditambahkan.');
+    }
+
+    public function removeSchedule(int $scheduleId, TenantContextService $ctx): void
+    {
+        ShiftSchedule::query()->where('tenant_id', $ctx->tenantId())->where('id', $scheduleId)->delete();
+        $this->dispatch('toast', icon: 'success', message: 'Jadwal dihapus.');
+    }
+
     public function render(TenantContextService $ctx, QrisService $qrisService)
     {
         $tenant = $ctx->tenant();
@@ -510,6 +555,8 @@ class SettingsManager extends Component
             'allPermissions' => Permission::query()->orderBy('id')->get(),
             'staffRoles' => UserRole::query()->with(['user', 'role', 'branch'])->where('tenant_id', $tenantId)->get(),
             'shifts' => Shift::query()->where('tenant_id', $tenantId)->when($branch?->id, fn ($q) => $q->where(fn ($sub) => $sub->where('branch_id', $branch->id)->orWhereNull('branch_id')))->orderBy('start_time')->get(),
+            'employees' => User::query()->whereHas('userRoles', fn ($q) => $q->where('tenant_id', $tenantId))->orderBy('name')->get(),
+            'shiftSchedules' => ShiftSchedule::query()->with('user')->where('tenant_id', $tenantId)->when($branch?->id, fn ($q) => $q->where(fn ($sub) => $sub->where('branch_id', $branch->id)->orWhereNull('branch_id')))->get(),
         ]);
     }
 }

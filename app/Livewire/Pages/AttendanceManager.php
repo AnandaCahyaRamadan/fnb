@@ -4,6 +4,7 @@ namespace App\Livewire\Pages;
 
 use App\Models\Attendance;
 use App\Models\Shift;
+use App\Models\ShiftSchedule;
 use App\Services\TenantContextService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
@@ -20,15 +21,42 @@ class AttendanceManager extends Component
 
     public string $notes = '';
 
+    public string $leaveType = 'sick';
+
+    public string $leaveDate = '';
+
+    public string $leaveEndDate = '';
+
+    public string $leaveNotes = '';
+
     public string $filterDate = '';
 
     public ?float $userLat = null;
 
     public ?float $userLng = null;
 
-    public function mount(): void
+    public function mount(TenantContextService $ctx): void
     {
         $this->filterDate = now()->toDateString();
+        $this->leaveDate = now()->toDateString();
+        $this->leaveEndDate = now()->toDateString();
+
+        $tenantId = $ctx->tenantId();
+        $branchId = $ctx->branchId();
+        $userId = $ctx->user()?->id;
+
+        if ($tenantId && $userId) {
+            $todaySchedule = ShiftSchedule::query()
+                ->where('tenant_id', $tenantId)
+                ->when($branchId, fn ($q) => $q->where(fn ($sub) => $sub->where('branch_id', $branchId)->orWhereNull('branch_id')))
+                ->where('user_id', $userId)
+                ->where('day_of_week', now()->dayOfWeekIso)
+                ->first();
+
+            if ($todaySchedule && $todaySchedule->shift_id) {
+                $this->selectedShiftId = $todaySchedule->shift_id;
+            }
+        }
     }
 
     public function clockIn(TenantContextService $ctx): void
@@ -136,6 +164,85 @@ class AttendanceManager extends Component
         $this->dispatch('toast', icon: 'success', message: 'Absen pulang berhasil dicatat.');
     }
 
+    public function submitLeave(TenantContextService $ctx): void
+    {
+        $tenantId = $ctx->tenantId();
+        $branchId = $ctx->branchId();
+        $user = $ctx->user();
+        if (! $tenantId || ! $user) {
+            return;
+        }
+
+        $this->validate([
+            'leaveType' => ['required', 'in:sick,leave,permit'],
+            'leaveDate' => ['required', 'date'],
+            'leaveEndDate' => ['required', 'date', 'after_or_equal:leaveDate'],
+            'leaveNotes' => ['required', 'string', 'max:255'],
+        ]);
+
+        $start = Carbon::parse($this->leaveDate)->startOfDay();
+        $end = Carbon::parse($this->leaveEndDate)->startOfDay();
+
+        if ($start->diffInDays($end) > 30) {
+            $this->dispatch('toast', icon: 'error', message: 'Maksimal pengajuan rentang tanggal adalah 31 hari.');
+
+            return;
+        }
+
+        $createdCount = 0;
+        for ($d = $start->copy(); $d->lte($end); $d->addDay()) {
+            $dateStr = $d->toDateString();
+            $exists = Attendance::query()
+                ->where('tenant_id', $tenantId)
+                ->where('user_id', $user->id)
+                ->whereDate('attendance_date', $dateStr)
+                ->exists();
+
+            if (! $exists) {
+                Attendance::query()->create([
+                    'tenant_id' => $tenantId,
+                    'branch_id' => $branchId,
+                    'user_id' => $user->id,
+                    'shift_id' => null,
+                    'attendance_date' => $dateStr,
+                    'clock_in' => null,
+                    'clock_out' => null,
+                    'status' => $this->leaveType,
+                    'approval_status' => 'pending',
+                    'notes' => trim($this->leaveNotes),
+                ]);
+                $createdCount++;
+            }
+        }
+
+        if ($createdCount === 0) {
+            $this->dispatch('toast', icon: 'error', message: 'Semua tanggal yang dipilih sudah memiliki catatan absensi/izin.');
+
+            return;
+        }
+
+        $this->leaveNotes = '';
+        $this->dispatch('toast', icon: 'success', message: "Pengajuan {$createdCount} hari berhasil dikirim, menunggu persetujuan.");
+    }
+
+    public function approveLeave(int $attendanceId, TenantContextService $ctx): void
+    {
+        if (! $ctx->hasPermission('settings.manage') && ! $ctx->hasPermission('users.manage')) {
+            return;
+        }
+        Attendance::query()->where('tenant_id', $ctx->tenantId())->where('id', $attendanceId)->update(['approval_status' => 'approved']);
+        $this->dispatch('toast', icon: 'success', message: 'Pengajuan disetujui.');
+    }
+
+    public function rejectLeave(int $attendanceId, TenantContextService $ctx): void
+    {
+        if (! $ctx->hasPermission('settings.manage') && ! $ctx->hasPermission('users.manage')) {
+            return;
+        }
+        Attendance::query()->where('tenant_id', $ctx->tenantId())->where('id', $attendanceId)->update(['approval_status' => 'rejected']);
+        $this->dispatch('toast', icon: 'success', message: 'Pengajuan ditolak.');
+    }
+
     private function haversineMeters(float $lat1, float $lon1, float $lat2, float $lon2): float
     {
         $earthRadius = 6371000;
@@ -199,11 +306,23 @@ class AttendanceManager extends Component
             ->limit(100)
             ->get();
 
+        $todaySchedule = ($tenantId && $user)
+            ? ShiftSchedule::query()
+                ->with('shift')
+                ->where('tenant_id', $tenantId)
+                ->when($branchId, fn ($q) => $q->where(fn ($sub) => $sub->where('branch_id', $branchId)->orWhereNull('branch_id')))
+                ->where('user_id', $user->id)
+                ->where('day_of_week', now()->dayOfWeekIso)
+                ->first()
+            : null;
+
         return view('livewire.pages.attendance-manager', [
             'shifts' => $shifts,
             'todayAttendance' => $todayAttendance,
+            'todaySchedule' => $todaySchedule,
             'attendances' => $attendances,
             'branch' => $ctx->branch(),
+            'canApprove' => $ctx->hasPermission('settings.manage') || $ctx->hasPermission('users.manage'),
         ]);
     }
 }

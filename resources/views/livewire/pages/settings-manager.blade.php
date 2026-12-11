@@ -335,5 +335,99 @@
                 <p class="py-4 text-center text-xs text-slate-400">Belum ada shift. Tambahkan shift di atas agar pegawai bisa memilih shift saat absen.</p>
             @endforelse
         </div>
+
+        <!-- Jadwal Shift Mingguan (Senin - Minggu) -->
+        <div class="mt-6 border-t border-slate-200 pt-5">
+            <h4 class="text-sm font-extrabold text-slate-900">Jadwal Shift Mingguan (Senin – Minggu)</h4>
+            <p class="text-xs text-slate-500">Atur pembagian pegawai per hari untuk setiap shift atau jadwal Off (libur).</p>
+
+            <form wire:submit="assignSchedule" class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-5">
+                <select wire:model="scheduleShiftId" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold">
+                    <option value="off">Off (Libur)</option>
+                    @foreach($shifts as $s)
+                        <option value="{{ $s->id }}">{{ $s->name }} ({{ substr($s->start_time, 0, 5) }}-{{ substr($s->end_time, 0, 5) }})</option>
+                    @endforeach
+                </select>
+                <select wire:model="scheduleDay" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold">
+                    @foreach([1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu', 7 => 'Minggu'] as $dNum => $dName)
+                        <option value="{{ $dNum }}">{{ $dName }}</option>
+                    @endforeach
+                </select>
+                <select wire:model="scheduleUserId" required class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold">
+                    <option value="">-- Pilih Pegawai --</option>
+                    @foreach($employees as $emp)
+                        <option value="{{ $emp->id }}">{{ $emp->name }}</option>
+                    @endforeach
+                </select>
+                <input type="text" wire:model="scheduleNote" placeholder="Catatan (cth: Split 12.00)" class="rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                <button type="submit" class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white hover:bg-slate-800">+ Tambah ke Jadwal</button>
+            </form>
+
+            @php
+                $days = [1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu', 7 => 'Minggu'];
+            @endphp
+            <div class="mt-4 overflow-x-auto">
+                <table class="w-full min-w-[720px] border-collapse border border-slate-200 text-xs">
+                    <thead>
+                        <tr class="bg-slate-50">
+                            @foreach($days as $dName)
+                                <th class="border border-slate-200 px-2.5 py-2 text-center font-bold text-slate-700">{{ $dName }}</th>
+                            @endforeach
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($shifts as $s)
+                            <tr class="bg-blue-50/60">
+                                <td colspan="7" class="border border-slate-200 px-3 py-1.5 text-center font-extrabold text-blue-900">
+                                    {{ $s->name }} ({{ substr($s->start_time, 0, 5) }} – {{ substr($s->end_time, 0, 5) }})
+                                </td>
+                            </tr>
+                            <tr>
+                                @foreach($days as $dNum => $dName)
+                                    @php $cellItems = $shiftSchedules->where('shift_id', $s->id)->where('day_of_week', $dNum); @endphp
+                                    <td class="border border-slate-200 p-2 align-top min-w-[100px]">
+                                        <div class="space-y-1">
+                                            @forelse($cellItems as $item)
+                                                <div class="flex items-start justify-between gap-1 rounded-lg bg-slate-50 px-2 py-1">
+                                                    <div>
+                                                        <div class="font-bold text-slate-800">{{ $item->user?->name }}</div>
+                                                        @if($item->note)
+                                                            <div class="text-[10px] text-slate-500">({{ $item->note }})</div>
+                                                        @endif
+                                                    </div>
+                                                    <button type="button" wire:click="removeSchedule({{ $item->id }})" class="text-[10px] font-bold text-rose-500 hover:text-rose-700">×</button>
+                                                </div>
+                                            @empty
+                                                <span class="text-slate-300">-</span>
+                                            @endforelse
+                                        </div>
+                                    </td>
+                                @endforeach
+                            </tr>
+                        @endforeach
+                        <tr class="bg-amber-50/70">
+                            <td colspan="7" class="border border-slate-200 px-3 py-1.5 text-center font-extrabold text-amber-900">Off (Libur)</td>
+                        </tr>
+                        <tr>
+                            @foreach($days as $dNum => $dName)
+                                @php $offItems = $shiftSchedules->whereNull('shift_id')->where('day_of_week', $dNum); @endphp
+                                <td class="border border-slate-200 p-2 align-top">
+                                    <div class="space-y-1">
+                                        @forelse($offItems as $item)
+                                            <div class="flex items-start justify-between gap-1 rounded-lg bg-amber-50/50 px-2 py-1">
+                                                <div class="font-bold text-slate-800">{{ $item->user?->name }}</div>
+                                                <button type="button" wire:click="removeSchedule({{ $item->id }})" class="text-[10px] font-bold text-rose-500 hover:text-rose-700">×</button>
+                                            </div>
+                                        @empty
+                                            <span class="text-slate-300">-</span>
+                                        @endforelse
+                                    </div>
+                                </td>
+                            @endforeach
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </div>

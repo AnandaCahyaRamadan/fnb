@@ -8,20 +8,38 @@
                 <p class="text-xs text-slate-500">Cabang: {{ $branch?->name ?? 'Semua Cabang' }}</p>
             </div>
             @if ($todayAttendance)
-                <div class="flex items-center gap-2">
-                    <span
-                        class="rounded-full px-3 py-1 text-xs font-bold {{ $todayAttendance->status === 'late' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
-                        Masuk: {{ $todayAttendance->clock_in?->format('H:i') }}
-                        ({{ $todayAttendance->status === 'late' ? 'Terlambat' : 'Hadir' }})
+                @if (in_array($todayAttendance->status, ['sick', 'permit', 'leave'], true))
+                    @php $tLabel = ['sick' => 'Sakit', 'permit' => 'Izin', 'leave' => 'Cuti'][$todayAttendance->status] ?? $todayAttendance->status; @endphp
+                    <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-800">
+                        {{ $tLabel }} ({{ $todayAttendance->approval_status === 'approved' ? 'Disetujui' : ($todayAttendance->approval_status === 'rejected' ? 'Ditolak' : 'Menunggu Persetujuan') }})
                     </span>
-                    @if ($todayAttendance->clock_out)
-                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
-                            Pulang: {{ $todayAttendance->clock_out->format('H:i') }}
+                @else
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="rounded-full px-3 py-1 text-xs font-bold {{ $todayAttendance->status === 'late' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
+                            Masuk: {{ $todayAttendance->clock_in?->format('H:i') }}
+                            ({{ $todayAttendance->status === 'late' ? 'Terlambat' : 'Hadir' }})
                         </span>
-                    @endif
-                </div>
+                        @if ($todayAttendance->clock_out)
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
+                                Pulang: {{ $todayAttendance->clock_out->format('H:i') }}
+                            </span>
+                        @endif
+                    </div>
+                @endif
             @endif
         </div>
+
+        @if (!$todayAttendance && isset($todaySchedule) && $todaySchedule)
+            <div class="mt-3 rounded-xl px-4 py-2 text-xs font-semibold {{ $todaySchedule->shift_id ? 'bg-blue-50 text-blue-800' : 'bg-amber-50 text-amber-800' }}">
+                @if($todaySchedule->shift_id)
+                    Jadwal Anda hari ini: <span class="font-bold">{{ $todaySchedule->shift?->name }}</span>
+                    @if($todaySchedule->note) ({{ $todaySchedule->note }}) @endif
+                @else
+                    Jadwal Anda hari ini: <span class="font-bold">Off (Libur)</span>
+                @endif
+            </div>
+        @endif
 
         @if (!$todayAttendance)
             @php
@@ -29,37 +47,36 @@
                 $bLng = $branch?->setting('attendance_longitude');
                 $bRad = (int) ($branch?->setting('attendance_radius_meters', '0') ?? 0);
             @endphp
-            @if($bLat && $bLng && $bRad > 0)
+            @if ($bLat && $bLng && $bRad > 0)
                 <div x-data="{
-                        lat: @entangle('userLat'),
-                        lng: @entangle('userLng'),
-                        gpsStatus: 'Mengambil lokasi GPS...',
-                        fetchGps() {
-                            if (!navigator.geolocation) {
-                                this.gpsStatus = 'Browser tidak mendukung GPS.';
-                                return;
-                            }
-                            this.gpsStatus = 'Mengambil lokasi GPS...';
-                            navigator.geolocation.getCurrentPosition(
-                                (pos) => {
-                                    this.lat = pos.coords.latitude;
-                                    this.lng = pos.coords.longitude;
-                                    this.gpsStatus = 'Lokasi GPS aktif (' + pos.coords.latitude.toFixed(5) + ', ' + pos.coords.longitude.toFixed(5) + ')';
-                                },
-                                () => {
-                                    this.gpsStatus = 'Gagal mengambil lokasi. Pastikan izin lokasi diaktifkan.';
-                                },
-                                { enableHighAccuracy: true, timeout: 10000 }
-                            );
+                    lat: @entangle('userLat'),
+                    lng: @entangle('userLng'),
+                    gpsStatus: 'Mengambil lokasi GPS...',
+                    fetchGps() {
+                        if (!navigator.geolocation) {
+                            this.gpsStatus = 'Browser tidak mendukung GPS.';
+                            return;
                         }
-                    }"
-                    x-init="fetchGps()"
+                        this.gpsStatus = 'Mengambil lokasi GPS...';
+                        navigator.geolocation.getCurrentPosition(
+                            (pos) => {
+                                this.lat = pos.coords.latitude;
+                                this.lng = pos.coords.longitude;
+                                this.gpsStatus = 'Lokasi GPS aktif (' + pos.coords.latitude.toFixed(5) + ', ' + pos.coords.longitude.toFixed(5) + ')';
+                            },
+                            () => {
+                                this.gpsStatus = 'Gagal mengambil lokasi. Pastikan izin lokasi diaktifkan.';
+                            }, { enableHighAccuracy: true, timeout: 10000 }
+                        );
+                    }
+                }" x-init="fetchGps()"
                     class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5">
                     <div class="text-xs font-semibold text-slate-700">
                         <span x-text="gpsStatus"></span>
                         <span class="text-slate-400 ml-1">(Maks. {{ $bRad }}m dari cabang)</span>
                     </div>
-                    <button type="button" @click="fetchGps()" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100">
+                    <button type="button" @click="fetchGps()"
+                        class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100">
                         Refresh GPS
                     </button>
                 </div>
@@ -98,6 +115,10 @@
                     </button>
                 </div>
             </div>
+        @elseif(in_array($todayAttendance->status, ['sick', 'permit', 'leave'], true))
+            <div class="mt-4 rounded-xl bg-blue-50 p-3 text-xs font-semibold text-blue-800">
+                Pengajuan {{ ['sick' => 'Sakit', 'permit' => 'Izin', 'leave' => 'Cuti'][$todayAttendance->status] ?? $todayAttendance->status }} hari ini tercatat ({{ $todayAttendance->approval_status === 'approved' ? 'Disetujui' : ($todayAttendance->approval_status === 'rejected' ? 'Ditolak' : 'Menunggu Persetujuan') }}).
+            </div>
         @elseif(!$todayAttendance->clock_out)
             <div class="mt-4 flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-4">
                 <div class="text-xs text-slate-600">
@@ -115,6 +136,45 @@
                 {{ $todayAttendance->clock_out?->format('H:i') }}).
             </div>
         @endif
+    </div>
+
+    <!-- Pengajuan Cuti / Sakit / Izin -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h3 class="text-base font-extrabold text-slate-900">Ajukan Cuti / Sakit / Izin</h3>
+        <form wire:submit="submitLeave" class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-4" style="align-items: end;">
+            <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-600">Jenis Pengajuan</label>
+                <select wire:model="leaveType"
+                    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">
+                    <option value="sick">Sakit</option>
+                    <option value="permit">Izin</option>
+                    <option value="leave">Cuti</option>
+                </select>
+            </div>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                    <label class="mb-1 block text-xs font-semibold text-slate-600">Dari Tanggal</label>
+                    <input type="date" wire:model="leaveDate" required
+                        class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-semibold text-slate-600">Sampai Tanggal</label>
+                    <input type="date" wire:model="leaveEndDate" required
+                        class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+                </div>
+            </div>
+            <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-600">Alasan / Keterangan</label>
+                <input type="text" wire:model="leaveNotes" required placeholder="Contoh: Demam / Urusan keluarga"
+                    class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+            </div>
+            <div class="flex justify-end">
+                <button type="submit" style="background-color:#d97706; color:#ffffff;"
+                    class="w-full sm:w-auto rounded-xl px-6 py-2.5 text-xs font-bold hover:opacity-90 transition">
+                    Kirim Pengajuan
+                </button>
+            </div>
+        </form>
     </div>
 
     <!-- Rekap Absensi Pegawai -->
@@ -150,13 +210,43 @@
                                 {{ $att->attendance_date?->format('d M Y') }}</td>
                             <td class="py-3 font-bold text-slate-900">{{ $att->user?->name ?? '-' }}</td>
                             <td class="py-3 text-xs text-slate-600">{{ $att->shift?->name ?? 'Fleksibel' }}</td>
-                            <td class="py-3 font-mono text-xs text-slate-800">{{ $att->clock_in?->format('H:i') ?? '-' }}</td>
-                            <td class="py-3 font-mono text-xs text-slate-800">{{ $att->clock_out?->format('H:i') ?? '-' }}</td>
+                            <td class="py-3 font-mono text-xs text-slate-800">
+                                {{ $att->clock_in?->format('H:i') ?? '-' }}</td>
+                            <td class="py-3 font-mono text-xs text-slate-800">
+                                {{ $att->clock_out?->format('H:i') ?? '-' }}</td>
                             <td class="py-3">
-                                <span
-                                    class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $att->status === 'late' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
-                                    {{ $att->status === 'late' ? 'Terlambat' : 'Hadir' }}
+                                @php
+                                    $statusLabels = [
+                                        'present' => 'Hadir',
+                                        'late' => 'Terlambat',
+                                        'sick' => 'Sakit',
+                                        'permit' => 'Izin',
+                                        'leave' => 'Cuti',
+                                    ];
+                                    $statusLabel = $statusLabels[$att->status] ?? $att->status;
+                                    $badgeClass = match ($att->status) {
+                                        'present' => 'bg-emerald-100 text-emerald-800',
+                                        'late' => 'bg-amber-100 text-amber-800',
+                                        default => 'bg-blue-100 text-blue-800',
+                                    };
+                                @endphp
+                                <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $badgeClass }}">
+                                    {{ $statusLabel }}
                                 </span>
+                                @if (in_array($att->status, ['sick', 'permit', 'leave'], true))
+                                    <span
+                                        class="ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold {{ $att->approval_status === 'approved' ? 'bg-emerald-50 text-emerald-700' : ($att->approval_status === 'rejected' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-600') }}">
+                                        {{ $att->approval_status === 'approved' ? 'Disetujui' : ($att->approval_status === 'rejected' ? 'Ditolak' : 'Menunggu') }}
+                                    </span>
+                                    @if ($canApprove && $att->approval_status === 'pending')
+                                        <div class="mt-1 inline-flex gap-1">
+                                            <button type="button" wire:click="approveLeave({{ $att->id }})"
+                                                class="rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-emerald-700">Setujui</button>
+                                            <button type="button" wire:click="rejectLeave({{ $att->id }})"
+                                                class="rounded bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-rose-700">Tolak</button>
+                                        </div>
+                                    @endif
+                                @endif
                             </td>
                             <td class="py-3 text-xs text-slate-500">{{ $att->notes ?? '-' }}</td>
                         </tr>
