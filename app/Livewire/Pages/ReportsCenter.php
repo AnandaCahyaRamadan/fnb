@@ -69,13 +69,13 @@ class ReportsCenter extends Component
             $c = (float) ($sumsByAccount->get($acc->id)?->c ?? 0);
             $bal = $acc->normal_balance === 'debit' ? ($d - $c) : ($c - $d);
 
-            if ($acc->type === 'revenue') {
+            if ($acc->account_type === 'revenue') {
                 $totalRev += $bal;
                 $rows[] = ['Pendapatan', $acc->code, $acc->name, $bal];
-            } elseif ($acc->type === 'expense') {
+            } elseif ($acc->account_type === 'expense') {
                 $totalExp += $bal;
                 $rows[] = ['HPP & Beban', $acc->code, $acc->name, $bal];
-            } elseif ($acc->type === 'asset' && in_array($acc->code, ['1001', '1002'], true)) {
+            } elseif ($acc->account_type === 'asset' && in_array($acc->code, ['1001', '1002'], true)) {
                 $rows[] = ['Kas & Bank', $acc->code, $acc->name, $bal];
             }
         }
