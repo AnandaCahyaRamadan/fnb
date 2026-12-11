@@ -115,7 +115,7 @@
                                             <span class="font-semibold text-slate-600">{{ $pg->branch?->name ?? 'Semua Cabang' }}</span>
                                             <span>•</span>
                                             @if($pg->starts_at || $pg->ends_at)
-                                                {{ $pg->starts_at?->format('d M Y') ?? '...' }} – {{ $pg->ends_at?->format('d M Y') ?? '...' }}
+                                                {{ $pg->starts_at?->translatedFormat('d F Y') ?? '...' }} – {{ $pg->ends_at?->translatedFormat('d F Y') ?? '...' }}
                                             @else
                                                 Tanpa batas waktu
                                             @endif
@@ -179,7 +179,7 @@
                         </div>
                         <button type="submit" class="rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-800">Simpan Periode</button>
                         @if($program?->starts_at || $program?->ends_at)
-                            <span class="text-[11px] text-slate-500">Aktif: {{ $program->starts_at?->format('d M Y') ?? 'Kapan saja' }} – {{ $program->ends_at?->format('d M Y') ?? 'Tanpa batas' }}</span>
+                            <span class="text-[11px] text-slate-500">Aktif: {{ $program->starts_at?->translatedFormat('d F Y') ?? 'Kapan saja' }} – {{ $program->ends_at?->translatedFormat('d F Y') ?? 'Tanpa batas' }}</span>
                         @endif
                     </form>
 

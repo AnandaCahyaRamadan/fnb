@@ -1057,13 +1057,9 @@
         };
         document.addEventListener('DOMContentLoaded', window.initIndonesianDatePickers);
         document.addEventListener('livewire:navigated', window.initIndonesianDatePickers);
-        document.addEventListener('livewire:init', function () {
-            if (window.Livewire && Livewire.hook) {
-                Livewire.hook('morph.updated', function () {
-                    setTimeout(window.initIndonesianDatePickers, 50);
-                });
-            }
-        });
+        new MutationObserver(function () {
+            window.initIndonesianDatePickers();
+        }).observe(document.body, { childList: true, subtree: true });
     </script>
 </body>
 
