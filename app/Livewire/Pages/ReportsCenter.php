@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Pages;
 
+use App\Exports\BusinessReportExport;
 use App\Models\Account;
 use App\Models\FinancialTransactionItem;
 use App\Models\Order;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 
 #[Layout('layouts::app')]
 #[Title('Laporan Bisnis & Keuangan — Raya POS')]
@@ -27,6 +29,65 @@ class ReportsCenter extends Component
     public function mount(): void
     {
         $this->selectedMonth = now()->format('Y-m');
+    }
+
+    public function exportExcel(TenantContextService $ctx)
+    {
+        $tenantId = $ctx->tenantId();
+        $branchId = $ctx->branchId();
+        $accounts = Account::query()->where('tenant_id', $tenantId)->orderBy('code')->get();
+
+        $monthStart = ($this->selectedMonth && $this->selectedMonth !== 'all')
+            ? \Carbon\Carbon::createFromFormat('Y-m', $this->selectedMonth)->startOfMonth()
+            : null;
+        $monthEnd = $monthStart?->copy()->endOfMonth();
+
+        $sumsByAccount = FinancialTransactionItem::query()
+            ->select('account_id', DB::raw('COALESCE(SUM(debit),0) as d'), DB::raw('COALESCE(SUM(credit),0) as c'))
+            ->whereIn('account_id', $accounts->pluck('id'))
+            ->whereHas('financialTransaction', function ($q) use ($branchId, $monthStart, $monthEnd): void {
+                $q->where('status', 'posted');
+                if ($branchId) {
+                    $q->where(function ($b) use ($branchId): void {
+                        $b->where('branch_id', $branchId)->orWhereNull('branch_id');
+                    });
+                }
+                if ($monthStart && $monthEnd) {
+                    $q->whereBetween('transaction_date', [$monthStart, $monthEnd]);
+                }
+            })
+            ->groupBy('account_id')
+            ->get()
+            ->keyBy('account_id');
+
+        $rows = [];
+        $totalRev = 0;
+        $totalExp = 0;
+
+        foreach ($accounts as $acc) {
+            $d = (float) ($sumsByAccount->get($acc->id)?->d ?? 0);
+            $c = (float) ($sumsByAccount->get($acc->id)?->c ?? 0);
+            $bal = $acc->normal_balance === 'debit' ? ($d - $c) : ($c - $d);
+
+            if ($acc->type === 'revenue') {
+                $totalRev += $bal;
+                $rows[] = ['Pendapatan', $acc->code, $acc->name, $bal];
+            } elseif ($acc->type === 'expense') {
+                $totalExp += $bal;
+                $rows[] = ['HPP & Beban', $acc->code, $acc->name, $bal];
+            } elseif ($acc->type === 'asset' && in_array($acc->code, ['1001', '1002'], true)) {
+                $rows[] = ['Kas & Bank', $acc->code, $acc->name, $bal];
+            }
+        }
+
+        $rows[] = ['Ringkasan', '-', 'Laba / (Rugi) Bersih', $totalRev - $totalExp];
+
+        $period = $this->selectedMonth ?: 'semua';
+
+        return Excel::download(
+            new BusinessReportExport($rows, "Laporan {$period}"),
+            "Laporan-Bisnis-{$period}.xlsx"
+        );
     }
 
     public function render(TenantContextService $ctx, SubscriptionGuardService $subscriptionGuard)

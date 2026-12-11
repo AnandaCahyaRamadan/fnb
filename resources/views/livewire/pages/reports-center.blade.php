@@ -41,8 +41,9 @@
                 </svg>
                 <span>Cetak / PDF</span>
             </button>
-            <button type="button" onclick="window.exportReportExcel()" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 transition">
-                <span>Export Excel</span>
+            <button type="button" wire:click="exportExcel" wire:loading.attr="disabled" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50 transition">
+                <span wire:loading.remove wire:target="exportExcel">Export Excel</span>
+                <span wire:loading wire:target="exportExcel">Mengunduh...</span>
             </button>
         </div>
     </div>
@@ -212,22 +213,4 @@
             </div>
         </div>
     @endif
-    <script>
-        window.exportReportExcel = function () {
-            const area = document.getElementById('report-print-area');
-            if (!area) return;
-            const clone = area.cloneNode(true);
-            clone.querySelectorAll('.print\\:hidden').forEach(el => el.remove());
-            const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>' + clone.innerHTML + '</body></html>';
-            const blob = new Blob(['\ufeff', html], { type: 'application/vnd.ms-excel' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Laporan-Bisnis-{{ $selectedMonth ?: "semua" }}.xls';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-        };
-    </script>
 </div>
