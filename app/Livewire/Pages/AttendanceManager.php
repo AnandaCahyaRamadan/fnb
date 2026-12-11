@@ -22,8 +22,6 @@ class AttendanceManager extends Component
 
     public string $filterDate = '';
 
-    public ?string $capturedPhoto = null;
-
     public ?float $userLat = null;
 
     public ?float $userLng = null;
@@ -51,12 +49,6 @@ class AttendanceManager extends Component
 
         if ($existing) {
             $this->dispatch('toast', icon: 'error', message: 'Anda sudah melakukan absen masuk hari ini.');
-
-            return;
-        }
-
-        if (! $this->capturedPhoto || ! str_starts_with($this->capturedPhoto, 'data:image/')) {
-            $this->dispatch('toast', icon: 'error', message: 'Wajib ambil foto selfie terlebih dahulu sebelum absen masuk.');
 
             return;
         }
@@ -102,13 +94,11 @@ class AttendanceManager extends Component
             'shift_id' => $shift?->id,
             'attendance_date' => $today,
             'clock_in' => $now,
-            'photo_in' => $this->storeCapturedPhoto($tenantId, $user->id, 'in'),
             'status' => $status,
             'notes' => trim($this->notes) ?: null,
         ]);
 
         $this->notes = '';
-        $this->capturedPhoto = null;
         $label = $status === 'late' ? 'Absen masuk berhasil dicatat (Terlambat).' : 'Absen masuk berhasil dicatat.';
         $this->dispatch('toast', icon: 'success', message: $label);
     }
@@ -140,17 +130,9 @@ class AttendanceManager extends Component
             return;
         }
 
-        if (! $this->capturedPhoto || ! str_starts_with($this->capturedPhoto, 'data:image/')) {
-            $this->dispatch('toast', icon: 'error', message: 'Wajib ambil foto selfie terlebih dahulu sebelum absen pulang.');
-
-            return;
-        }
-
         $attendance->update([
             'clock_out' => now(),
-            'photo_out' => $this->storeCapturedPhoto($tenantId, $user->id, 'out'),
         ]);
-        $this->capturedPhoto = null;
         $this->dispatch('toast', icon: 'success', message: 'Absen pulang berhasil dicatat.');
     }
 
