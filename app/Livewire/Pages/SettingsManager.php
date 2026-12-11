@@ -95,6 +95,13 @@ class SettingsManager extends Component
 
     public string $shiftEnd = '17:00';
 
+    // Attendance GPS Radius
+    public string $attendanceLat = '';
+
+    public string $attendanceLng = '';
+
+    public string $attendanceRadius = '100';
+
     public ?string $errorMessage = null;
 
     public function mount(TenantContextService $ctx): void
@@ -112,6 +119,9 @@ class SettingsManager extends Component
         }
         if ($branch) {
             $this->printerWidth = $branch->setting('receipt_printer_width', '80mm') ?? '80mm';
+            $this->attendanceLat = $branch->setting('attendance_latitude', '') ?? '';
+            $this->attendanceLng = $branch->setting('attendance_longitude', '') ?? '';
+            $this->attendanceRadius = $branch->setting('attendance_radius_meters', '100') ?? '100';
             $this->branchQrisMerchantName = $branch->setting('qris_merchant_name', '') ?? '';
             $this->branchQrisNmid = $branch->setting('qris_nmid', '') ?? '';
         }
@@ -369,6 +379,9 @@ class SettingsManager extends Component
             BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'receipt_printer_width'], ['value' => $this->printerWidth]);
             BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'qris_merchant_name'], ['value' => $this->branchQrisMerchantName]);
             BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'qris_nmid'], ['value' => $this->branchQrisNmid]);
+            BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'attendance_latitude'], ['value' => trim($this->attendanceLat)]);
+            BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'attendance_longitude'], ['value' => trim($this->attendanceLng)]);
+            BranchSetting::query()->updateOrCreate(['branch_id' => $branch->id, 'key' => 'attendance_radius_meters'], ['value' => (string) max(0, (int) $this->attendanceRadius)]);
 
             if ($this->tenantLogoFile) {
                 $oldLogoPath = $branch->setting('receipt_logo_path');

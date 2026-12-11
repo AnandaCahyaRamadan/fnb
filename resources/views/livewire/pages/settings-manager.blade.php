@@ -203,6 +203,22 @@
                     <input type="file" wire:model="tenantLogoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-blue-700 hover:file:bg-blue-100">
                     <p class="text-[11px] text-slate-500">Format PNG/JPG/WebP/SVG, maks 2MB. Otomatis tampil di semua struk cabang tenant ini.</p>
                 </div>
+                <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="text-xs font-semibold text-slate-700">Lokasi &amp; Radius Absensi GPS ({{ $branch?->name }})</label>
+                        <button type="button"
+                                onclick="if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{ @this.set('attendanceLat', p.coords.latitude.toFixed(6)); @this.set('attendanceLng', p.coords.longitude.toFixed(6)); }, ()=>alert('Gagal mengambil lokasi GPS.'))}"
+                                class="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-slate-800">
+                            Ambil Lokasi Saya
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                        <input type="text" wire:model="attendanceLat" placeholder="Latitude (cth: -8.219233)" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                        <input type="text" wire:model="attendanceLng" placeholder="Longitude (cth: 114.369227)" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                        <input type="number" min="0" wire:model="attendanceRadius" placeholder="Radius (meter)" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+                    </div>
+                    <p class="text-[11px] text-slate-500">Isi 0 pada radius atau kosongkan koordinat jika tidak ingin membatasi radius absensi.</p>
+                </div>
                 <button type="submit" class="rounded-xl bg-blue-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Simpan Semua Pengaturan</button>
             </div>
 

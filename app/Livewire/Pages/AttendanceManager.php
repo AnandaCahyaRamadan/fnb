@@ -24,6 +24,10 @@ class AttendanceManager extends Component
 
     public ?string $capturedPhoto = null;
 
+    public ?float $userLat = null;
+
+    public ?float $userLng = null;
+
     public function mount(): void
     {
         $this->filterDate = now()->toDateString();
@@ -55,6 +59,27 @@ class AttendanceManager extends Component
             $this->dispatch('toast', icon: 'error', message: 'Wajib ambil foto selfie terlebih dahulu sebelum absen masuk.');
 
             return;
+        }
+
+        $branch = $ctx->branch();
+        $branchLat = $branch?->setting('attendance_latitude');
+        $branchLng = $branch?->setting('attendance_longitude');
+        $maxRadius = (int) ($branch?->setting('attendance_radius_meters', '0') ?? 0);
+
+        if ($branchLat !== null && $branchLat !== '' && $branchLng !== null && $branchLng !== '' && $maxRadius > 0) {
+            if ($this->userLat === null || $this->userLng === null) {
+                $this->dispatch('toast', icon: 'error', message: 'Lokasi GPS wajib diaktifkan untuk absen masuk.');
+
+                return;
+            }
+
+            $distance = $this->haversineMeters((float) $branchLat, (float) $branchLng, $this->userLat, $this->userLng);
+            if ($distance > $maxRadius) {
+                $distRounded = (int) round($distance);
+                $this->dispatch('toast', icon: 'error', message: "Anda berada di luar radius absensi ({$distRounded}m dari cabang, maks {$maxRadius}m).");
+
+                return;
+            }
         }
 
         $shift = $this->selectedShiftId
@@ -127,6 +152,18 @@ class AttendanceManager extends Component
         ]);
         $this->capturedPhoto = null;
         $this->dispatch('toast', icon: 'success', message: 'Absen pulang berhasil dicatat.');
+    }
+
+    private function haversineMeters(float $lat1, float $lon1, float $lat2, float $lon2): float
+    {
+        $earthRadius = 6371000;
+        $dLat = deg2rad($lat2 - $lat1);
+        $dLon = deg2rad($lon2 - $lon1);
+        $a = sin($dLat / 2) * sin($dLat / 2)
+            + cos(deg2rad($lat1)) * cos(deg2rad($lat2))
+            * sin($dLon / 2) * sin($dLon / 2);
+
+        return $earthRadius * 2 * atan2(sqrt($a), sqrt(1 - $a));
     }
 
     private function storeCapturedPhoto(int $tenantId, int $userId, string $type): ?string

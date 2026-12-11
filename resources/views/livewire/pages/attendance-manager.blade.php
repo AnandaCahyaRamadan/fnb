@@ -23,6 +23,49 @@
             @endif
         </div>
 
+        @if (!$todayAttendance)
+            @php
+                $bLat = $branch?->setting('attendance_latitude');
+                $bLng = $branch?->setting('attendance_longitude');
+                $bRad = (int) ($branch?->setting('attendance_radius_meters', '0') ?? 0);
+            @endphp
+            @if($bLat && $bLng && $bRad > 0)
+                <div x-data="{
+                        lat: @entangle('userLat'),
+                        lng: @entangle('userLng'),
+                        gpsStatus: 'Mengambil lokasi GPS...',
+                        fetchGps() {
+                            if (!navigator.geolocation) {
+                                this.gpsStatus = 'Browser tidak mendukung GPS.';
+                                return;
+                            }
+                            this.gpsStatus = 'Mengambil lokasi GPS...';
+                            navigator.geolocation.getCurrentPosition(
+                                (pos) => {
+                                    this.lat = pos.coords.latitude;
+                                    this.lng = pos.coords.longitude;
+                                    this.gpsStatus = 'Lokasi GPS aktif (' + pos.coords.latitude.toFixed(5) + ', ' + pos.coords.longitude.toFixed(5) + ')';
+                                },
+                                () => {
+                                    this.gpsStatus = 'Gagal mengambil lokasi. Pastikan izin lokasi diaktifkan.';
+                                },
+                                { enableHighAccuracy: true, timeout: 10000 }
+                            );
+                        }
+                    }"
+                    x-init="fetchGps()"
+                    class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5">
+                    <div class="text-xs font-semibold text-slate-700">
+                        <span x-text="gpsStatus"></span>
+                        <span class="text-slate-400 ml-1">(Maks. {{ $bRad }}m dari cabang)</span>
+                    </div>
+                    <button type="button" @click="fetchGps()" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100">
+                        Refresh GPS
+                    </button>
+                </div>
+            @endif
+        @endif
+
         @if (!$todayAttendance || !$todayAttendance->clock_out)
             <div x-data="{
                     stream: null,
