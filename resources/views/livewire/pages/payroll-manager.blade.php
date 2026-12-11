@@ -6,7 +6,12 @@
                 <h3 class="text-base font-extrabold text-slate-900">Daftar Gaji, Bonus &amp; Kasbon Pegawai</h3>
                 <p class="text-xs text-slate-500">Total Gaji Bersih Periode Ini: <span class="font-bold text-blue-700">Rp {{ number_format($totalNet, 0, ',', '.') }}</span></p>
             </div>
-            <input type="month" wire:model.live="periodMonth" class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700">
+            <select wire:model.live="periodMonth" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none">
+                @for($i = 0; $i < 12; $i++)
+                    @php $m = now()->subMonths($i); @endphp
+                    <option value="{{ $m->format('Y-m') }}">{{ $m->translatedFormat('F Y') }}</option>
+                @endfor
+            </select>
         </div>
 
         <div class="overflow-x-auto">
