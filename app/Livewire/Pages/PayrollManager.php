@@ -13,7 +13,9 @@ use Livewire\Component;
 #[Title('Gaji & Kasbon Pegawai — Raya POS')]
 class PayrollManager extends Component
 {
-    public string $periodMonth = '';
+    public string $filterMonth = '';
+
+    public string $filterYear = '';
 
     public ?int $userId = null;
 
@@ -29,7 +31,8 @@ class PayrollManager extends Component
 
     public function mount(): void
     {
-        $this->periodMonth = now()->format('Y-m');
+        $this->filterMonth = now()->format('m');
+        $this->filterYear = now()->format('Y');
     }
 
     public function createPayroll(TenantContextService $ctx): void
@@ -42,12 +45,14 @@ class PayrollManager extends Component
 
         $this->validate([
             'userId' => ['required', 'integer', 'exists:users,id'],
-            'periodMonth' => ['required', 'string', 'size:7'],
             'baseSalary' => ['required', 'numeric', 'min:0'],
             'bonus' => ['nullable', 'numeric', 'min:0'],
             'kasbonDeduction' => ['nullable', 'numeric', 'min:0'],
             'otherDeduction' => ['nullable', 'numeric', 'min:0'],
         ]);
+
+        $periodMonth = ($this->filterYear !== '' ? $this->filterYear : now()->format('Y'))
+            .'-'.($this->filterMonth !== '' ? $this->filterMonth : now()->format('m'));
 
         $base = (float) $this->baseSalary;
         $bonus = (float) ($this->bonus ?: 0);
@@ -59,7 +64,7 @@ class PayrollManager extends Component
             'tenant_id' => $tenantId,
             'branch_id' => $branchId,
             'user_id' => $this->userId,
-            'period_month' => $this->periodMonth,
+            'period_month' => $periodMonth,
             'base_salary' => $base,
             'bonus' => $bonus,
             'kasbon_deduction' => $kasbon,
@@ -107,7 +112,9 @@ class PayrollManager extends Component
             ->with(['user', 'branch'])
             ->where('tenant_id', $tenantId)
             ->when($branchId, fn ($q) => $q->where(fn ($sub) => $sub->where('branch_id', $branchId)->orWhereNull('branch_id')))
-            ->when($this->periodMonth !== '', fn ($q) => $q->where('period_month', $this->periodMonth))
+            ->when($this->filterYear !== '' && $this->filterMonth !== '', fn ($q) => $q->where('period_month', "{$this->filterYear}-{$this->filterMonth}"))
+            ->when($this->filterYear !== '' && $this->filterMonth === '', fn ($q) => $q->where('period_month', 'like', "{$this->filterYear}-%"))
+            ->when($this->filterYear === '' && $this->filterMonth !== '', fn ($q) => $q->where('period_month', 'like', "%-{$this->filterMonth}"))
             ->latest()
             ->get();
 

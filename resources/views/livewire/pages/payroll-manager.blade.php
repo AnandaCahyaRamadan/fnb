@@ -6,12 +6,15 @@
                 <h3 class="text-base font-extrabold text-slate-900">Daftar Gaji, Bonus &amp; Kasbon Pegawai</h3>
                 <p class="text-xs text-slate-500">Total Gaji Bersih Periode Ini: <span class="font-bold text-blue-700">Rp {{ number_format($totalNet, 0, ',', '.') }}</span></p>
             </div>
-            <select wire:model.live="periodMonth" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none">
-                @for($i = 0; $i < 12; $i++)
-                    @php $m = now()->subMonths($i); @endphp
-                    <option value="{{ $m->format('Y-m') }}">{{ $m->translatedFormat('F Y') }}</option>
-                @endfor
-            </select>
+            <div class="flex items-center gap-2">
+                <select wire:model.live="filterMonth" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none">
+                    <option value="">Semua Bulan</option>
+                    @foreach(['01' => 'Januari', '02' => 'Februari', '03' => 'Maret', '04' => 'April', '05' => 'Mei', '06' => 'Juni', '07' => 'Juli', '08' => 'Agustus', '09' => 'September', '10' => 'Oktober', '11' => 'November', '12' => 'Desember'] as $mNum => $mName)
+                        <option value="{{ $mNum }}">{{ $mName }}</option>
+                    @endforeach
+                </select>
+                <input type="number" min="2000" max="2099" wire:model.live.debounce.300ms="filterYear" placeholder="Semua Tahun" class="w-28 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none">
+            </div>
         </div>
 
         <div class="overflow-x-auto">
