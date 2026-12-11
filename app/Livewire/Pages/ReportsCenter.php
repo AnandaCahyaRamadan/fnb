@@ -67,7 +67,7 @@ class ReportsCenter extends Component
         foreach ($accounts as $acc) {
             $d = (float) ($sumsByAccount->get($acc->id)?->d ?? 0);
             $c = (float) ($sumsByAccount->get($acc->id)?->c ?? 0);
-            $bal = $acc->normal_balance === 'debit' ? ($d - $c) : ($c - $d);
+            $bal = in_array($acc->account_type, ['asset', 'expense'], true) ? ($d - $c) : ($c - $d);
 
             if ($acc->account_type === 'revenue') {
                 $totalRev += $bal;
