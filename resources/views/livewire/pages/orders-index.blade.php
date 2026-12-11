@@ -61,7 +61,7 @@
                                     {{ $order->source }}
                                 </span>
                             </td>
-                            <td class="px-4 py-3 text-xs text-slate-500">{{ $order->ordered_at?->format('d M Y H:i') }}</td>
+                            <td class="px-4 py-3 text-xs text-slate-500">{{ $order->ordered_at?->translatedFormat('d F Y H:i') }}</td>
                             <td class="px-4 py-3 text-slate-700">
                                 <div>{{ $order->customer?->name ?? 'Walk-in Guest' }}</div>
                                 <div class="text-[11px] uppercase text-slate-400">{{ $order->payments->pluck('payment_method')->implode(' + ') ?: '-' }}</div>
@@ -100,7 +100,7 @@
                 <div class="flex items-start justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-lg font-extrabold text-slate-900">{{ $selectedOrder->order_number }}</h3>
-                        <p class="text-xs text-slate-500">{{ $selectedOrder->branch->name }} • {{ $selectedOrder->ordered_at?->format('d M Y H:i') }} • Status: <strong class="uppercase">{{ str_replace('_', ' ', $selectedOrder->status) }}</strong></p>
+                        <p class="text-xs text-slate-500">{{ $selectedOrder->branch->name }} • {{ $selectedOrder->ordered_at?->translatedFormat('d F Y H:i') }} • Status: <strong class="uppercase">{{ str_replace('_', ' ', $selectedOrder->status) }}</strong></p>
                     </div>
                     <button type="button" wire:click="$set('selectedOrderId', null)" class="text-slate-400 hover:text-slate-700">✕</button>
                 </div>
@@ -146,7 +146,7 @@
                         @if($selectedOrder->branch?->address)
                             <div class="text-xs">{{ $selectedOrder->branch->address }}</div>
                         @endif
-                        <div class="text-xs" style="margin-top:4px;">{{ $selectedOrder->order_number }} • {{ $selectedOrder->ordered_at?->format('d M Y H:i') }}</div>
+                        <div class="text-xs" style="margin-top:4px;">{{ $selectedOrder->order_number }} • {{ $selectedOrder->ordered_at?->translatedFormat('d F Y H:i') }}</div>
                         <div class="text-xs">Kasir: {{ $selectedOrder->cashier?->name ?? 'System' }} • Pelanggan: {{ $selectedOrder->customer?->name ?? 'Walk-in Guest' }}</div>
                     </div>
                     <div class="border-t">

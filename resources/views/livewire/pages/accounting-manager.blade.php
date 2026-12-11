@@ -25,7 +25,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
                             <div>
                                 <div class="text-sm font-extrabold text-slate-900">{{ $tx->transaction_number }} <span class="ml-1 rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 uppercase">{{ $tx->transaction_type }}</span></div>
-                                <div class="text-xs text-slate-500">{{ $tx->transaction_date?->format('d M Y') }} • {{ $tx->branch?->name ?? 'Pusat/HO' }} — {{ $tx->description }}</div>
+                                <div class="text-xs text-slate-500">{{ $tx->transaction_date?->translatedFormat('d F Y') }} • {{ $tx->branch?->name ?? 'Pusat/HO' }} — {{ $tx->description }}</div>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">{{ strtoupper($tx->status) }}</span>

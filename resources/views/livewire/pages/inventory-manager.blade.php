@@ -264,7 +264,7 @@
                             @foreach($costs as $c)
                                 <tr>
                                     <td class="py-2.5 font-bold text-slate-800">{{ $c->ingredient->name }}</td>
-                                    <td class="py-2.5 text-slate-400">{{ $c->effective_date?->format('d M Y') }} • {{ number_format($c->quantity, 0) }} {{ $c->ingredient->unit }}</td>
+                                    <td class="py-2.5 text-slate-400">{{ $c->effective_date?->translatedFormat('d F Y') }} • {{ number_format($c->quantity, 0) }} {{ $c->ingredient->unit }}</td>
                                     <td class="py-2.5 text-right">
                                         <div class="font-bold text-slate-900">Rp {{ number_format($c->unit_cost, 2, ',', '.') }} / {{ $c->ingredient->unit }}</div>
                                         <div class="text-slate-500">Total Rp {{ number_format($c->total_cost, 0, ',', '.') }}</div>

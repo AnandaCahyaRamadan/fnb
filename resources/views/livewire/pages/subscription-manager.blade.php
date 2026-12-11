@@ -6,7 +6,7 @@
                     <h2 class="text-xl font-extrabold text-slate-900">Paket {{ $subscription->plan->name }}</h2>
                     <p class="mt-1 text-sm text-slate-600">
                         Status: <strong class="uppercase text-emerald-700">{{ $subscription->status }}</strong>
-                        • Berlaku s/d {{ $subscription->end_date?->format('d M Y') ?? '-' }}
+                        • Berlaku s/d {{ $subscription->end_date?->translatedFormat('d F Y') ?? '-' }}
                     </p>
                 </div>
                 <div class="text-right">
@@ -54,7 +54,7 @@
                     <div class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2.5">
                         <div>
                             <div class="font-bold text-slate-900">{{ $pay->invoice_number }}</div>
-                            <div class="text-slate-500">{{ $pay->paid_at?->format('d M Y H:i') }} • {{ strtoupper($pay->payment_method) }}</div>
+                            <div class="text-slate-500">{{ $pay->paid_at?->translatedFormat('d F Y H:i') }} • {{ strtoupper($pay->payment_method) }}</div>
                         </div>
                         <div class="text-right">
                             <div class="font-bold text-slate-900">Rp {{ number_format($pay->amount, 0, ',', '.') }}</div>
@@ -76,7 +76,7 @@
                             <div class="font-bold text-slate-900 uppercase">{{ str_replace('_', ' ', $hist->action) }}</div>
                             <div class="text-slate-500">{{ $hist->oldPlan?->name ?? 'Awal' }} → {{ $hist->newPlan?->name ?? '-' }}</div>
                         </div>
-                        <div class="text-slate-400">{{ $hist->created_at?->format('d M Y H:i') }}</div>
+                        <div class="text-slate-400">{{ $hist->created_at?->translatedFormat('d F Y H:i') }}</div>
                     </div>
                 @empty
                     <div class="text-slate-400">Belum ada histori perubahan paket.</div>

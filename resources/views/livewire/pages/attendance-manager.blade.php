@@ -207,7 +207,7 @@
                     @forelse($attendances as $att)
                         <tr>
                             <td class="py-3 text-xs font-semibold text-slate-600">
-                                {{ $att->attendance_date?->format('d M Y') }}</td>
+                                {{ $att->attendance_date?->translatedFormat('d F Y') }}</td>
                             <td class="py-3 font-bold text-slate-900">{{ $att->user?->name ?? '-' }}</td>
                             <td class="py-3 text-xs text-slate-600">{{ $att->shift?->name ?? 'Fleksibel' }}</td>
                             <td class="py-3 font-mono text-xs text-slate-800">

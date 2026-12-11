@@ -14,7 +14,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <div class="text-sm font-extrabold text-slate-900">{{ $po->order_number }} • {{ $po->supplier->name }}</div>
-                                    <div class="text-xs text-slate-500">Tanggal: {{ $po->ordered_at?->format('d M Y H:i') }}</div>
+                                    <div class="text-xs text-slate-500">Tanggal: {{ $po->ordered_at?->translatedFormat('d F Y H:i') }}</div>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $po->status === 'received' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800' }}">

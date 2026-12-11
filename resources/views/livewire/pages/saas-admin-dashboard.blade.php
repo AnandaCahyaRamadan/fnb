@@ -112,7 +112,7 @@
                                     <div class="text-amber-700">Paket {{ $tr->plan->name }}</div>
                                 </div>
                                 <div class="text-right font-bold text-amber-800">
-                                    {{ $tr->trial_ends_at?->format('d M Y') }}
+                                    {{ $tr->trial_ends_at?->translatedFormat('d F Y') }}
                                 </div>
                             </div>
                         @empty
@@ -170,7 +170,7 @@
                                         <div class="text-xs text-slate-500">
                                             <span class="uppercase font-semibold {{ $sub?->status === 'active' ? 'text-emerald-600' : ($sub?->status === 'trial' ? 'text-amber-600' : 'text-rose-600') }}">{{ $sub?->status ?? '-' }}</span>
                                             @if($sub?->end_date)
-                                                • s/d {{ $sub->end_date->format('d M Y') }}
+                                                • s/d {{ $sub->end_date->translatedFormat('d F Y') }}
                                             @endif
                                         </div>
                                     </td>
@@ -454,7 +454,7 @@
                                                 <button type="button" wire:click="markInvoicePaid({{ $pay->id }})" class="rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-emerald-700">Lunas</button>
                                                 <button type="button" wire:click="markInvoiceFailed({{ $pay->id }})" class="rounded-lg border border-rose-200 px-2 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Batal</button>
                                             @else
-                                                <span class="text-xs text-slate-400">{{ $pay->paid_at?->format('d M Y') ?? '-' }}</span>
+                                                <span class="text-xs text-slate-400">{{ $pay->paid_at?->translatedFormat('d F Y') ?? '-' }}</span>
                                             @endif
                                         </td>
                                     </tr>
@@ -486,7 +486,7 @@
                                         <td class="py-2.5 font-bold text-slate-900">{{ $hist->subscription?->tenant?->name }}</td>
                                         <td class="py-2.5 font-semibold uppercase text-blue-700">{{ str_replace('_', ' ', $hist->action) }}</td>
                                         <td class="py-2.5 text-slate-500">{{ $hist->oldPlan?->name ?? '-' }} → {{ $hist->newPlan?->name ?? '-' }}</td>
-                                        <td class="py-2.5 text-right text-slate-400">{{ $hist->created_at?->format('d M Y H:i') }}</td>
+                                        <td class="py-2.5 text-right text-slate-400">{{ $hist->created_at?->translatedFormat('d F Y H:i') }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>

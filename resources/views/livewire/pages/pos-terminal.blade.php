@@ -353,7 +353,7 @@
                         <div class="text-[11px] text-slate-500">{{ $completedOrder->branch->address }}</div>
                     @endif
                     <div class="mt-1.5 text-[11px] text-slate-500">
-                        {{ $completedOrder->order_number }} • {{ $completedOrder->created_at?->format('d M Y H:i') }}
+                        {{ $completedOrder->order_number }} • {{ $completedOrder->created_at?->translatedFormat('d F Y H:i') }}
                     </div>
                     <div class="text-[11px] text-slate-500">
                         Kasir: {{ $completedOrder->cashier?->name ?? '-' }} • Pelanggan: {{ $completedOrder->customer?->name ?? 'Walk-in Guest' }}

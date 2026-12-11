@@ -11,7 +11,7 @@
                 <p class="text-xs text-slate-600">
                     Periode: {{ $selectedMonth === 'all' ? 'Semua Periode' : \Carbon\Carbon::createFromFormat('Y-m', $selectedMonth)->translatedFormat('F Y') }}
                 </p>
-                <p class="text-[11px] text-slate-500">Dicetak: {{ now()->format('d M Y H:i') }}</p>
+                <p class="text-[11px] text-slate-500">Dicetak: {{ now()->translatedFormat('d F Y H:i') }}</p>
             </div>
         </div>
     </div>
