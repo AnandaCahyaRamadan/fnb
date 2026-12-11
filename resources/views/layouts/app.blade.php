@@ -334,6 +334,7 @@
             margin-top: 1.25rem !important;
         }
     </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 </head>
 
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased" x-data="{ sidebarOpen: false }">
@@ -1032,6 +1033,37 @@
                 });
             }
         })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
+    <script>
+        window.initIndonesianDatePickers = function () {
+            if (typeof flatpickr === 'undefined') return;
+            document.querySelectorAll('input[type="date"]:not(.flatpickr-input)').forEach(function (el) {
+                el.setAttribute('type', 'text');
+                flatpickr(el, {
+                    locale: 'id',
+                    dateFormat: 'Y-m-d',
+                    altInput: true,
+                    altFormat: 'd F Y',
+                    allowInput: true,
+                    onChange: function (selectedDates, dateStr, instance) {
+                        el.value = dateStr;
+                        el.dispatchEvent(new Event('input', { bubbles: true }));
+                        el.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                });
+            });
+        };
+        document.addEventListener('DOMContentLoaded', window.initIndonesianDatePickers);
+        document.addEventListener('livewire:navigated', window.initIndonesianDatePickers);
+        document.addEventListener('livewire:init', function () {
+            if (window.Livewire && Livewire.hook) {
+                Livewire.hook('morph.updated', function () {
+                    setTimeout(window.initIndonesianDatePickers, 50);
+                });
+            }
+        });
     </script>
 </body>
 

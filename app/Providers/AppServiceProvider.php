@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Services\DomainContextService;
 use App\Services\SubscriptionGuardService;
 use App\Services\TenantContextService;
+use Carbon\Carbon;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -24,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        app()->setLocale('id');
+        Carbon::setLocale('id');
     }
 }
