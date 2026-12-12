@@ -4,6 +4,8 @@ namespace App\Livewire\Pages;
 
 use App\Models\Branch;
 use App\Models\Domain;
+use App\Models\FinancialTransaction;
+use App\Models\FinancialTransactionItem;
 use App\Models\Order;
 use App\Models\Permission;
 use App\Models\Plan;
@@ -177,7 +179,16 @@ class SaasAdminDashboard extends Component
     {
         $tenant = Tenant::query()->findOrFail($tenantId);
         $name = $tenant->name;
-        $tenant->delete();
+
+        DB::transaction(function () use ($tenant, $tenantId): void {
+            $txIds = FinancialTransaction::query()->where('tenant_id', $tenantId)->pluck('id');
+            if ($txIds->isNotEmpty()) {
+                FinancialTransactionItem::query()->whereIn('financial_transaction_id', $txIds)->delete();
+                FinancialTransaction::query()->whereIn('id', $txIds)->delete();
+            }
+            $tenant->delete();
+        });
+
         $this->dispatch('toast', icon: 'success', message: "Tenant {$name} berhasil dihapus.");
     }
 
