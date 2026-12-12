@@ -4,6 +4,7 @@ namespace App\Livewire\Pages;
 
 use App\Models\Branch;
 use App\Models\BranchSetting;
+use App\Models\DiningTable;
 use App\Models\Domain;
 use App\Models\Permission;
 use App\Models\Role;
@@ -104,6 +105,9 @@ class SettingsManager extends Component
     public int $scheduleDay = 1;
 
     public string $scheduleNote = '';
+
+    // Master Meja
+    public string $tableName = '';
 
     // Attendance GPS Radius
     public string $attendanceLat = '';
@@ -535,6 +539,41 @@ class SettingsManager extends Component
         $this->dispatch('toast', icon: 'success', message: 'Jadwal dihapus.');
     }
 
+    public function createTable(TenantContextService $ctx): void
+    {
+        $tenantId = $ctx->tenantId();
+        $branchId = $ctx->branchId();
+        if (! $tenantId || ! $branchId) {
+            return;
+        }
+
+        $this->validate([
+            'tableName' => ['required', 'string', 'max:80'],
+        ]);
+
+        DiningTable::query()->create([
+            'tenant_id' => $tenantId,
+            'branch_id' => $branchId,
+            'name' => trim($this->tableName),
+            'is_active' => true,
+        ]);
+
+        $this->tableName = '';
+        $this->dispatch('toast', icon: 'success', message: 'Meja berhasil ditambahkan.');
+    }
+
+    public function toggleTable(int $tableId, TenantContextService $ctx): void
+    {
+        $table = DiningTable::query()->where('tenant_id', $ctx->tenantId())->findOrFail($tableId);
+        $table->update(['is_active' => ! $table->is_active]);
+    }
+
+    public function deleteTable(int $tableId, TenantContextService $ctx): void
+    {
+        DiningTable::query()->where('tenant_id', $ctx->tenantId())->where('id', $tableId)->delete();
+        $this->dispatch('toast', icon: 'success', message: 'Meja berhasil dihapus.');
+    }
+
     public function render(TenantContextService $ctx, QrisService $qrisService)
     {
         $tenant = $ctx->tenant();
@@ -557,6 +596,7 @@ class SettingsManager extends Component
             'shifts' => Shift::query()->where('tenant_id', $tenantId)->when($branch?->id, fn ($q) => $q->where(fn ($sub) => $sub->where('branch_id', $branch->id)->orWhereNull('branch_id')))->orderBy('start_time')->get(),
             'employees' => User::query()->whereHas('userRoles', fn ($q) => $q->where('tenant_id', $tenantId))->orderBy('name')->get(),
             'shiftSchedules' => ShiftSchedule::query()->with('user')->where('tenant_id', $tenantId)->when($branch?->id, fn ($q) => $q->where(fn ($sub) => $sub->where('branch_id', $branch->id)->orWhereNull('branch_id')))->get(),
+            'diningTables' => DiningTable::query()->where('tenant_id', $tenantId)->when($branch?->id, fn ($q) => $q->where('branch_id', $branch->id))->orderBy('name')->get(),
         ]);
     }
 }

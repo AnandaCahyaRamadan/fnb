@@ -430,4 +430,29 @@
             </div>
         </div>
     </div>
+
+    <!-- Master Meja -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <div>
+            <h3 class="text-base font-extrabold text-slate-900">Master Meja ({{ $branch?->name ?? 'Cabang' }})</h3>
+            <p class="text-xs text-slate-500">Daftar meja yang tersedia untuk order Dine In dan penggabungan Open Bill.</p>
+        </div>
+        <form wire:submit="createTable" class="mt-4 flex flex-wrap gap-2">
+            <input type="text" wire:model="tableName" placeholder="Nama Meja (cth: Meja 1, VIP 2)" required class="flex-1 min-w-[200px] rounded-xl border border-slate-200 px-3 py-2 text-sm">
+            <button type="submit" class="rounded-xl bg-blue-700 px-4 py-2 text-xs font-bold text-white hover:bg-blue-800">+ Tambah Meja</button>
+        </form>
+        <div class="mt-4 flex flex-wrap gap-2">
+            @forelse($diningTables as $tbl)
+                <div class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs">
+                    <span class="font-bold text-slate-900">{{ $tbl->name }}</span>
+                    <button type="button" wire:click="toggleTable({{ $tbl->id }})" class="rounded px-1.5 py-0.5 text-[10px] font-bold {{ $tbl->is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600' }}">
+                        {{ $tbl->is_active ? 'Aktif' : 'Nonaktif' }}
+                    </button>
+                    <button type="button" wire:click="deleteTable({{ $tbl->id }})" wire:confirm="Hapus meja ini?" class="text-rose-600 font-bold hover:text-rose-800">×</button>
+                </div>
+            @empty
+                <p class="text-xs text-slate-400">Belum ada meja. Tambahkan meja di atas.</p>
+            @endforelse
+        </div>
+    </div>
 </div>

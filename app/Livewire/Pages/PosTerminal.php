@@ -4,7 +4,10 @@ namespace App\Livewire\Pages;
 
 use App\Models\Category;
 use App\Models\Customer;
+use App\Models\DiningTable;
 use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\Payment;
 use App\Models\Product;
 use App\Services\PosOrderService;
 use App\Services\QrisService;
@@ -27,6 +30,8 @@ class PosTerminal extends Component
     public array $cart = [];
 
     public ?int $customerId = null;
+
+    public ?int $diningTableId = null;
 
     public string $openBillName = '';
 
@@ -274,16 +279,11 @@ class PosTerminal extends Component
         }
 
         try {
-            $customerId = $this->customerId;
-            if (! $customerId && trim($this->openBillName) !== '') {
-                $customerId = $this->resolveOrCreateGuestCustomer($tenantId, trim($this->openBillName));
-            }
-
             $order = $posService->checkout(
                 tenantId: $tenantId,
                 branchId: $branchId,
                 cashierId: $userId,
-                customerId: $customerId,
+                customerId: $this->customerId,
                 orderType: $this->orderType,
                 cartItems: array_values($this->cart),
                 payments: $payments,
@@ -291,12 +291,23 @@ class PosTerminal extends Component
                 taxRate: $taxRate,
             );
 
+            $checkoutUpdates = [];
+            if ($this->diningTableId) {
+                $checkoutUpdates['dining_table_id'] = $this->diningTableId;
+            }
+            if (! $this->customerId && trim($this->openBillName) !== '') {
+                $checkoutUpdates['guest_name'] = trim($this->openBillName);
+            }
             if (trim($this->orderNotes) !== '') {
-                $order->update(['notes' => trim($this->orderNotes)]);
+                $checkoutUpdates['notes'] = trim($this->orderNotes);
+            }
+            if ($checkoutUpdates !== []) {
+                $order->update($checkoutUpdates);
             }
 
             $this->orderNotes = '';
             $this->openBillName = '';
+            $this->diningTableId = null;
             $this->completedOrderId = $order->id;
             $this->dispatch('toast', icon: 'success', message: "Order {$order->order_number} berhasil dibayar.");
             $this->clearCart();
@@ -333,14 +344,71 @@ class PosTerminal extends Component
             return;
         }
 
-        if (! $customerId && $billName !== '') {
-            $customerId = $this->resolveOrCreateGuestCustomer($tenantId, $billName);
-        }
-
         $discountValue = max(0.0, (float) ($this->discount ?: 0));
         $taxRate = (float) ($ctx->tenantSetting('tax_rate', '11')) / 100;
 
         try {
+            $existingOpenBill = Order::query()
+                ->where('tenant_id', $tenantId)
+                ->where('branch_id', $branchId)
+                ->where('status', 'pending_payment')
+                ->where('dining_table_id', $this->diningTableId)
+                ->when($customerId, fn ($q) => $q->where('customer_id', $customerId))
+                ->when(! $customerId, fn ($q) => $q->whereNull('customer_id')->whereRaw('LOWER(guest_name) = ?', [mb_strtolower($billName)]))
+                ->latest('id')
+                ->first();
+
+            if ($existingOpenBill) {
+                $addedSubtotal = 0.0;
+                foreach ($this->cart as $item) {
+                    $qty = (int) $item['quantity'];
+                    $unitPrice = (float) $item['unit_price'];
+                    $lineTotal = round($unitPrice * $qty, 2);
+                    $addedSubtotal += $lineTotal;
+
+                    OrderItem::query()->create([
+                        'order_id' => $existingOpenBill->id,
+                        'product_id' => $item['product_id'],
+                        'product_variant_id' => $item['variant_id'] ?? null,
+                        'product_name' => $item['name'],
+                        'quantity' => $qty,
+                        'unit_price' => $unitPrice,
+                        'subtotal' => $lineTotal,
+                    ]);
+                }
+
+                $newSubtotal = round((float) $existingOpenBill->subtotal + $addedSubtotal, 2);
+                $newDiscount = round((float) $existingOpenBill->discount + $discountValue, 2);
+                $net = max(0.0, $newSubtotal - $newDiscount);
+                $newTax = round($net * $taxRate, 2);
+                $newTotal = round($net + $newTax, 2);
+
+                $updates = [
+                    'subtotal' => $newSubtotal,
+                    'discount' => $newDiscount,
+                    'tax' => $newTax,
+                    'total' => $newTotal,
+                ];
+                if (trim($this->orderNotes) !== '') {
+                    $updates['notes'] = trim(($existingOpenBill->notes ? $existingOpenBill->notes.' | ' : '').trim($this->orderNotes));
+                }
+                $existingOpenBill->update($updates);
+
+                Payment::query()
+                    ->where('order_id', $existingOpenBill->id)
+                    ->where('status', 'pending')
+                    ->update(['amount' => $newTotal]);
+
+                $customerLabel = $existingOpenBill->customer?->name ?? $existingOpenBill->guest_name ?? ($billName ?: 'Pelanggan');
+                $this->openBillName = '';
+                $this->orderNotes = '';
+                $this->diningTableId = null;
+                $this->clearCart();
+                $this->dispatch('toast', icon: 'success', message: "Item digabungkan ke Open Bill {$existingOpenBill->order_number} ({$customerLabel}).");
+
+                return;
+            }
+
             $order = $posService->saveOpenBill(
                 tenantId: $tenantId,
                 branchId: $branchId,
@@ -352,39 +420,29 @@ class PosTerminal extends Component
                 taxRate: $taxRate,
             );
 
+            $orderUpdates = [];
+            if ($this->diningTableId) {
+                $orderUpdates['dining_table_id'] = $this->diningTableId;
+            }
+            if (! $customerId && $billName !== '') {
+                $orderUpdates['guest_name'] = $billName;
+            }
             if (trim($this->orderNotes) !== '') {
-                $order->update(['notes' => trim($this->orderNotes)]);
+                $orderUpdates['notes'] = trim($this->orderNotes);
+            }
+            if ($orderUpdates !== []) {
+                $order->update($orderUpdates);
             }
 
-            $customerLabel = $order->customer?->name ?? $billName ?: 'Pelanggan';
+            $customerLabel = $order->customer?->name ?? $order->guest_name ?? ($billName ?: 'Pelanggan');
             $this->openBillName = '';
             $this->orderNotes = '';
+            $this->diningTableId = null;
             $this->clearCart();
             $this->dispatch('toast', icon: 'success', message: "Open Bill {$order->order_number} atas nama {$customerLabel} berhasil disimpan.");
         } catch (Throwable $e) {
             $this->errorMessage = $e->getMessage();
         }
-    }
-
-    private function resolveOrCreateGuestCustomer(int $tenantId, string $name): int
-    {
-        $customer = Customer::query()
-            ->where('tenant_id', $tenantId)
-            ->where('name', $name)
-            ->first();
-
-        if (! $customer) {
-            $count = Customer::query()->where('tenant_id', $tenantId)->count() + 1;
-            $customer = Customer::query()->create([
-                'tenant_id' => $tenantId,
-                'customer_number' => sprintf('C-%05d', $count),
-                'name' => $name,
-                'is_member' => false,
-                'membership_status' => 'non_member',
-            ]);
-        }
-
-        return $customer->id;
     }
 
     public function closeReceipt(): void
@@ -441,6 +499,7 @@ class PosTerminal extends Component
             'categories' => $categories,
             'products' => $products,
             'customers' => $customers,
+            'diningTables' => DiningTable::query()->where('tenant_id', $tenantId)->where('branch_id', $branchId)->where('is_active', true)->orderBy('name')->get(),
             'selectedCustomer' => $selectedCustomer,
             'branchId' => $branchId,
             'modalProduct' => $modalProduct,

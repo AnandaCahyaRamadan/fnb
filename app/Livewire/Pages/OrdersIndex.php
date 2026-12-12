@@ -121,7 +121,9 @@ class OrdersIndex extends Component
                 ->findOrFail($orderId);
 
             $updated = $posService->cancelOrder($order);
-            session()->flash('status', "Order {$updated->order_number} dibatalkan.");
+            $msg = "Order {$updated->order_number} berhasil dibatalkan.";
+            session()->flash('status', $msg);
+            $this->dispatch('toast', icon: 'success', message: $msg);
 
             if ($this->selectedOrderId === $orderId) {
                 $this->selectedOrderId = null;

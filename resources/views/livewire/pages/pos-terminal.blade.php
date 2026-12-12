@@ -106,6 +106,14 @@
                     <input type="text" wire:model="openBillName" placeholder="Nama Tamu / Walk-in (opsional, cth: Angga)"
                            class="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none">
                 @endif
+                @if(isset($diningTables) && $diningTables->isNotEmpty())
+                    <select wire:model="diningTableId" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
+                        <option value="">-- Tanpa Meja / Pilih Meja --</option>
+                        @foreach($diningTables as $tbl)
+                            <option value="{{ $tbl->id }}">{{ $tbl->name }}</option>
+                        @endforeach
+                    </select>
+                @endif
                 @if($selectedCustomer && $selectedCustomer->is_member && $loyaltyEnabled)
                     <div class="mt-1.5 flex items-center justify-between rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800">
                         <span>Member Aktif</span>
@@ -196,6 +204,14 @@
                 @if(!$customerId)
                     <input type="text" wire:model="openBillName" placeholder="Nama Tamu / Walk-in (opsional, cth: Angga)"
                            class="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none">
+                @endif
+                @if(isset($diningTables) && $diningTables->isNotEmpty())
+                    <select wire:model="diningTableId" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
+                        <option value="">-- Tanpa Meja / Pilih Meja --</option>
+                        @foreach($diningTables as $tbl)
+                            <option value="{{ $tbl->id }}">{{ $tbl->name }}</option>
+                        @endforeach
+                    </select>
                 @endif
                         </div>
                         <div>
@@ -356,7 +372,7 @@
                         {{ $completedOrder->order_number }} • {{ $completedOrder->created_at?->translatedFormat('d F Y H:i') }}
                     </div>
                     <div class="text-[11px] text-slate-500">
-                        Kasir: {{ $completedOrder->cashier?->name ?? '-' }} • Pelanggan: {{ $completedOrder->customer?->name ?? 'Walk-in Guest' }}
+                        Kasir: {{ $completedOrder->cashier?->name ?? '-' }} • Pelanggan: {{ $completedOrder->customer?->name ?? $completedOrder->guest_name ?? 'Walk-in Guest' }}
                     </div>
                 </div>
 
