@@ -89,7 +89,7 @@
                                         <div class="mt-0.5 text-[11px] text-slate-400">{{ $ur->branch?->name ?? 'Semua Cabang Tenant' }}</div>
                                     </div>
                                     @if(!($ur->user_id === auth()->id() && $ur->role->name === 'Owner'))
-                                        <button type="button" wire:click="removeStaffRole({{ $ur->id }})" wire:confirm="Cabut penugasan role {{ $ur->role->name }} dari {{ $ur->user->name }}?" class="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Cabut</button>
+                                        <button type="button" wire:click="removeStaffRole({{ $ur->id }})" data-swal-confirm="Cabut penugasan role {{ $ur->role->name }} dari {{ $ur->user->name }}?" class="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Cabut</button>
                                     @endif
                                 </div>
                             </div>
@@ -113,7 +113,7 @@
                                     @if($role->name === 'Owner')
                                         <span class="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">Akses Penuh</span>
                                     @else
-                                        <button type="button" wire:click="deleteRole({{ $role->id }})" wire:confirm="Hapus role {{ $role->name }} secara permanen?" class="rounded-lg border border-rose-200 bg-white px-2.5 py-1 text-[11px] font-bold text-rose-600 hover:bg-rose-50">
+                                        <button type="button" wire:click="deleteRole({{ $role->id }})" data-swal-confirm="Hapus role {{ $role->name }} secara permanen?" class="rounded-lg border border-rose-200 bg-white px-2.5 py-1 text-[11px] font-bold text-rose-600 hover:bg-rose-50">
                                             Hapus Role
                                         </button>
                                     @endif
@@ -328,7 +328,7 @@
                         <button type="button" wire:click="toggleShift({{ $s->id }})" class="rounded-lg px-2.5 py-1 text-xs font-bold {{ $s->is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500' }}">
                             {{ $s->is_active ? 'Aktif' : 'Nonaktif' }}
                         </button>
-                        <button type="button" wire:click="deleteShift({{ $s->id }})" wire:confirm="Hapus shift ini?" class="rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
+                        <button type="button" wire:click="deleteShift({{ $s->id }})" data-swal-confirm="Hapus shift ini?" class="rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
                     </div>
                 </div>
             @empty
@@ -448,7 +448,7 @@
                     <button type="button" wire:click="toggleTable({{ $tbl->id }})" class="rounded px-1.5 py-0.5 text-[10px] font-bold {{ $tbl->is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600' }}">
                         {{ $tbl->is_active ? 'Aktif' : 'Nonaktif' }}
                     </button>
-                    <button type="button" wire:click="deleteTable({{ $tbl->id }})" wire:confirm="Hapus meja ini?" class="text-rose-600 font-bold hover:text-rose-800">×</button>
+                    <button type="button" wire:click="deleteTable({{ $tbl->id }})" data-swal-confirm="Hapus meja ini?" class="text-rose-600 font-bold hover:text-rose-800">×</button>
                 </div>
             @empty
                 <p class="text-xs text-slate-400">Belum ada meja. Tambahkan meja di atas.</p>

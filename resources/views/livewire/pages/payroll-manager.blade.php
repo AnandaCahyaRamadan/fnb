@@ -54,7 +54,7 @@
                                 @if($p->status === 'draft')
                                     <div class="inline-flex gap-1.5">
                                         <button type="button" wire:click="markPaid({{ $p->id }})" class="rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-emerald-700">Bayar</button>
-                                        <button type="button" wire:click="deletePayroll({{ $p->id }})" wire:confirm="Hapus draft gaji ini?" class="rounded-lg bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
+                                        <button type="button" wire:click="deletePayroll({{ $p->id }})" data-swal-confirm="Hapus draft gaji ini?" class="rounded-lg bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
                                     </div>
                                 @else
                                     <span class="text-[11px] text-slate-400">{{ $p->paid_at?->format('d M') }}</span>

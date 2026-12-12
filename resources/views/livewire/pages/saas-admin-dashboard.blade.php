@@ -303,7 +303,7 @@
                                         <button type="button" wire:click="toggleDomain({{ $dom->id }})" class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold hover:bg-slate-50">
                                             {{ $dom->is_active ? 'Off' : 'On' }}
                                         </button>
-                                        <button type="button" wire:click="deleteDomain({{ $dom->id }})" wire:confirm="Hapus domain {{ $dom->domain }}?" class="rounded-lg border border-rose-200 px-2.5 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50">
+                                        <button type="button" wire:click="deleteDomain({{ $dom->id }})" data-swal-confirm="Hapus domain {{ $dom->domain }}?" class="rounded-lg border border-rose-200 px-2.5 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50">
                                             Hapus
                                         </button>
                                     </td>
