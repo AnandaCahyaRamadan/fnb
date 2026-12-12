@@ -18,6 +18,7 @@ use App\Models\User;
 use App\Services\SubscriptionGuardService;
 use App\Services\TenantOnboardingService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
@@ -181,12 +182,17 @@ class SaasAdminDashboard extends Component
         $name = $tenant->name;
 
         DB::transaction(function () use ($tenant, $tenantId): void {
-            $txIds = FinancialTransaction::query()->where('tenant_id', $tenantId)->pluck('id');
-            if ($txIds->isNotEmpty()) {
-                FinancialTransactionItem::query()->whereIn('financial_transaction_id', $txIds)->delete();
-                FinancialTransaction::query()->whereIn('id', $txIds)->delete();
+            Schema::disableForeignKeyConstraints();
+            try {
+                $txIds = FinancialTransaction::query()->where('tenant_id', $tenantId)->pluck('id');
+                if ($txIds->isNotEmpty()) {
+                    FinancialTransactionItem::query()->whereIn('financial_transaction_id', $txIds)->delete();
+                    FinancialTransaction::query()->whereIn('id', $txIds)->delete();
+                }
+                $tenant->delete();
+            } finally {
+                Schema::enableForeignKeyConstraints();
             }
-            $tenant->delete();
         });
 
         $this->dispatch('toast', icon: 'success', message: "Tenant {$name} berhasil dihapus.");
