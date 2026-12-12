@@ -173,6 +173,14 @@ class SaasAdminDashboard extends Component
         session()->flash('status', "Status tenant {$tenant->name} diubah menjadi {$newStatus}.");
     }
 
+    public function deleteTenant(int $tenantId): void
+    {
+        $tenant = Tenant::query()->findOrFail($tenantId);
+        $name = $tenant->name;
+        $tenant->delete();
+        $this->dispatch('toast', icon: 'success', message: "Tenant {$name} berhasil dihapus.");
+    }
+
     public function openAssignModal(int $tenantId): void
     {
         $tenant = Tenant::query()->with('activeSubscription')->findOrFail($tenantId);

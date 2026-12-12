@@ -189,6 +189,9 @@
                                             <button type="button" wire:click="toggleTenantStatus({{ $t->id }})" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold {{ $t->status === 'active' ? 'text-rose-600 hover:bg-rose-50' : 'text-emerald-700 hover:bg-emerald-50' }}">
                                                 {{ $t->status === 'active' ? 'Suspend' : 'Aktifkan' }}
                                             </button>
+                                            <button type="button" wire:click="deleteTenant({{ $t->id }})" data-swal-confirm="Hapus permanen tenant {{ $t->name }} beserta seluruh datanya?" class="rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100">
+                                                Hapus
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>

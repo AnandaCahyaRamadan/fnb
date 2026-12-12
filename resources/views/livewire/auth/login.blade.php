@@ -115,8 +115,8 @@
                 </button>
             </form>
 
-            <div class="mt-6 border-t border-slate-200 pt-5">
-                @if ($isDomainLocked && $domainTenant)
+            @if ($isDomainLocked && $domainTenant)
+                <div class="mt-6 border-t border-slate-200 pt-5">
                     <div class="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">Akun Staf
                         {{ $domainTenant->name }}</div>
                     <div class="grid grid-cols-2 gap-2">
@@ -128,39 +128,8 @@
                             </button>
                         @endforeach
                     </div>
-                @else
-                    <div class="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">Login Cepat Akun Demo
-                        (Kopi Senja)</div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" wire:click="loginDemo('owner@kopisenja.test')"
-                            class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs hover:border-blue-300 hover:bg-blue-50 transition">
-                            <div class="font-bold text-slate-900">Owner</div>
-                            <div class="text-slate-500 truncate">owner@kopisenja.test</div>
-                        </button>
-                        <button type="button" wire:click="loginDemo('kasir@kopisenja.test')"
-                            class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs hover:border-blue-300 hover:bg-blue-50 transition">
-                            <div class="font-bold text-slate-900">Kasir (BW01)</div>
-                            <div class="text-slate-500 truncate">kasir@kopisenja.test</div>
-                        </button>
-                        <button type="button" wire:click="loginDemo('gudang@kopisenja.test')"
-                            class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs hover:border-blue-300 hover:bg-blue-50 transition">
-                            <div class="font-bold text-slate-900">Gudang</div>
-                            <div class="text-slate-500 truncate">gudang@kopisenja.test</div>
-                        </button>
-                        <button type="button" wire:click="loginDemo('finance@kopisenja.test')"
-                            class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs hover:border-blue-300 hover:bg-blue-50 transition">
-                            <div class="font-bold text-slate-900">Finance</div>
-                            <div class="text-slate-500 truncate">finance@kopisenja.test</div>
-                        </button>
-                        <button type="button" wire:click="loginDemo('superadmin@sajipos.test')"
-                            class="col-span-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-left text-xs hover:border-indigo-400 hover:bg-indigo-100/70 transition">
-                            <div class="font-bold text-indigo-900">Internal SaaS Super Admin</div>
-                            <div class="text-indigo-600 truncate">superadmin@sajipos.test (Manajemen Tenant, Paket
-                                &amp; Tagihan SaaS)</div>
-                        </button>
-                    </div>
-                @endif
-            </div>
+                </div>
+            @endif
         </div>
     </div>
 </div>
