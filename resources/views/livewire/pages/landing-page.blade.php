@@ -410,77 +410,200 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 space-y-4">
-                    @forelse($tenants as $tenant)
-                        <div
-                            class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
-                            {{-- Browser Top Bar --}}
-                            <div
-                                class="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2.5">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
-                                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
-                                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-                                </div>
-                                <span
-                                    class="rounded-md bg-white px-3 py-0.5 text-[11px] font-mono text-slate-500 border border-slate-200">
-                                    Raya POS.id/store/{{ $tenant->slug }}
-                                </span>
-                                <span
-                                    class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">Live</span>
-                            </div>
 
-                            {{-- Storefront Banner Preview --}}
-                            <div class="relative h-32 w-full overflow-hidden bg-slate-900">
-                                <img src="{{ asset('images/landing/cafe-pos.jpg') }}" alt="{{ $tenant->name }}"
-                                    class="h-full w-full object-cover opacity-55" />
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent">
-                                </div>
-                                <div
-                                    class="absolute bottom-4 left-5 right-5 flex items-end justify-between text-white">
-                                    <div>
+
+                <div class="lg:col-span-7" x-data="{ activeTenant: 0 }">
+
+                    {{-- Storefront Slider --}}
+                    <div class="flex items-center gap-3 sm:gap-4">
+
+                        {{-- Previous Button --}}
+                        @if ($tenants->count() > 1)
+                            <button type="button"
+                                @click="activeTenant = activeTenant === 0
+                    ? {{ $tenants->count() - 1 }}
+                    : activeTenant - 1"
+                                aria-label="Storefront sebelumnya"
+                                class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0
+                       items-center justify-center rounded-xl
+                       bg-blue-700 text-white
+                       shadow-lg shadow-blue-700/25
+                       transition-all hover:bg-blue-800
+                       hover:scale-105 active:scale-95 p-3">
+
+                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+                        @endif
+
+                        {{-- Tenant Cards --}}
+                        <div class="min-w-0 flex-1">
+
+                            @forelse($tenants as $tenant)
+
+                                <div x-show="activeTenant === {{ $loop->index }}" x-cloak
+                                    x-transition:enter="transition ease-out duration-300"
+                                    x-transition:enter-start="opacity-0 translate-x-4"
+                                    x-transition:enter-end="opacity-100 translate-x-0"
+                                    class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
+
+                                    {{-- Browser Top Bar --}}
+                                    <div
+                                        class="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-3 sm:px-4 py-2.5">
+
+                                        {{-- Browser Dots --}}
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
+                                            <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                                            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                                        </div>
+
+                                        {{-- Storefront URL --}}
                                         <span
-                                            class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Storefront
-                                            Resmi</span>
-                                        <h3 class="text-xl font-extrabold">{{ $tenant->name }}</h3>
-                                    </div>
-                                    <span
-                                        class="rounded-full bg-white/15 backdrop-blur-md px-3 py-1 text-xs font-bold text-white border border-white/20">
-                                        {{ $tenant->branches->count() }} Cabang Aktif
-                                    </span>
-                                </div>
-                            </div>
+                                            class="mx-2 truncate rounded-md border border-slate-200 bg-white px-2 sm:px-3 py-1 text-[10px] sm:text-[11px] font-mono text-slate-500">
+                                            Raya POS.id/store/{{ $tenant->slug }}
+                                        </span>
 
-                            {{-- Branch Links --}}
-                            <div class="p-5">
-                                <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">Pilih Cabang
-                                    untuk Pesan Online</p>
-                                <div class="grid gap-3 sm:grid-cols-2">
-                                    @foreach ($tenant->branches as $branch)
-                                        <a href="{{ route('storefront.branch', ['tenantSlug' => $tenant->slug, 'branchCode' => $branch->code]) }}"
-                                            class="group flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-slate-800 hover:border-blue-500 hover:bg-blue-50/60 hover:text-blue-700 transition-all">
-                                            <div>
-                                                <span class="block font-bold">{{ $branch->name }}</span>
-                                                <span class="block text-[11px] text-slate-500">Kode:
-                                                    {{ $branch->code }}</span>
+                                        {{-- Live Status --}}
+                                        <span
+                                            class="shrink-0 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                                            Live
+                                        </span>
+
+                                    </div>
+
+                                    {{-- Storefront Banner --}}
+                                    <div class="relative h-32 w-full overflow-hidden bg-slate-900">
+
+                                        <img src="{{ asset('images/landing/cafe-pos.jpg') }}"
+                                            alt="{{ $tenant->name }}"
+                                            class="h-full w-full object-cover opacity-55" />
+
+                                        <div
+                                            class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent">
+                                        </div>
+
+                                        <div
+                                            class="absolute bottom-4 left-5 right-5 flex items-end justify-between text-white">
+
+                                            <div class="min-w-0">
+                                                <span
+                                                    class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                                                    Storefront Resmi
+                                                </span>
+
+                                                <h3 class="truncate text-xl font-extrabold">
+                                                    {{ $tenant->name }}
+                                                </h3>
                                             </div>
+
                                             <span
-                                                class="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-blue-700 shadow-xs group-hover:bg-blue-700 group-hover:text-white transition-colors">
-                                                Buka ↗
+                                                class="shrink-0 rounded-full border border-white/20 bg-white/15 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+                                                {{ $tenant->branches->count() }} Cabang Aktif
                                             </span>
-                                        </a>
-                                    @endforeach
+
+                                        </div>
+                                    </div>
+
+                                    {{-- Branch Links --}}
+                                    <div class="p-4 sm:p-5">
+
+                                        <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">
+                                            Pilih Cabang untuk Pesan Online
+                                        </p>
+
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                                            @foreach ($tenant->branches as $branch)
+                                                <a href="{{ route('storefront.branch', [
+                                                    'tenantSlug' => $tenant->slug,
+                                                    'branchCode' => $branch->code,
+                                                ]) }}"
+                                                    class="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-slate-800 transition-all hover:border-blue-500 hover:bg-blue-50/60 hover:text-blue-700">
+
+                                                    <div class="min-w-0">
+                                                        <span class="block truncate font-bold">
+                                                            {{ $branch->name }}
+                                                        </span>
+
+                                                        <span class="block text-[11px] text-slate-500">
+                                                            Kode: {{ $branch->code }}
+                                                        </span>
+                                                    </div>
+
+                                                    <span
+                                                        class="shrink-0 rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-blue-700 shadow-sm transition-colors group-hover:bg-blue-700 group-hover:text-white">
+                                                        Buka ↗
+                                                    </span>
+
+                                                </a>
+                                            @endforeach
+
+                                        </div>
+                                    </div>
+
                                 </div>
-                            </div>
+
+                            @empty
+
+                                <div
+                                    class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                                    Belum ada outlet terdaftar. Daftar sekarang untuk membuat storefront pertama Anda.
+                                </div>
+
+                            @endforelse
+
                         </div>
-                    @empty
-                        <div
-                            class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
-                            Belum ada outlet terdaftar. Daftar sekarang untuk membuat storefront pertama Anda.
+
+                        {{-- Next Button --}}
+                        @if ($tenants->count() > 1)
+                            <button type="button"
+                                @click="activeTenant = activeTenant === {{ $tenants->count() - 1 }}
+                    ? 0
+                    : activeTenant + 1"
+                                aria-label="Storefront berikutnya"
+                                class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0
+                       items-center justify-center rounded-xl
+                       bg-blue-700 text-white
+                       shadow-lg shadow-blue-700/25
+                       transition-all hover:bg-blue-800
+                       hover:scale-105 active:scale-95 p-3">
+
+                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        @endif
+
+                    </div>
+
+                    {{-- Slider Indicators --}}
+                    @if ($tenants->count() > 1)
+
+                        <div class="mt-5 flex justify-center gap-2">
+
+                            @foreach ($tenants as $tenant)
+                                <button type="button" @click="activeTenant = {{ $loop->index }}"
+                                    aria-label="Pilih storefront {{ $tenant->name }}"
+                                    :class="activeTenant === {{ $loop->index }} ?
+                                        'w-6 bg-blue-700' :
+                                        'w-2 bg-slate-300 hover:bg-slate-400'"
+                                    class="h-2 rounded-full transition-all duration-300">
+                                </button>
+                            @endforeach
+
                         </div>
-                    @endforelse
+
+                    @endif
+
                 </div>
+
+
             </div>
         </div>
     </section>
