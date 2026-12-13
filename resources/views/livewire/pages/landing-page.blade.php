@@ -421,15 +421,15 @@
                         @if ($tenants->count() > 1)
                             <button type="button"
                                 @click="activeTenant = activeTenant === 0
-                    ? {{ $tenants->count() - 1 }}
-                    : activeTenant - 1"
+                                ? {{ $tenants->count() - 1 }}
+                                : activeTenant - 1"
                                 aria-label="Storefront sebelumnya"
-                                class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0
-                       items-center justify-center rounded-xl
-                       bg-blue-700 text-white
-                       shadow-lg shadow-blue-700/25
-                       transition-all hover:bg-blue-800
-                       hover:scale-105 active:scale-95 p-3">
+                                class="hidden sm:flex h-10 w-10 sm:h-11 sm:w-11 shrink-0
+                                items-center justify-center rounded-xl
+                                bg-blue-700 text-white
+                                shadow-lg shadow-blue-700/25
+                                transition-all hover:bg-blue-800
+                                hover:scale-105 active:scale-95 p-3">
 
                                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                                     stroke-width="2">
@@ -562,15 +562,15 @@
                         @if ($tenants->count() > 1)
                             <button type="button"
                                 @click="activeTenant = activeTenant === {{ $tenants->count() - 1 }}
-                    ? 0
-                    : activeTenant + 1"
+                            ? 0
+                            : activeTenant + 1"
                                 aria-label="Storefront berikutnya"
-                                class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0
-                       items-center justify-center rounded-xl
-                       bg-blue-700 text-white
-                       shadow-lg shadow-blue-700/25
-                       transition-all hover:bg-blue-800
-                       hover:scale-105 active:scale-95 p-3">
+                                class="hidden sm:flex h-10 w-10 sm:h-11 sm:w-11 shrink-0
+                                items-center justify-center rounded-xl
+                                bg-blue-700 text-white
+                                shadow-lg shadow-blue-700/25
+                                transition-all hover:bg-blue-800
+                                hover:scale-105 active:scale-95 p-3">
 
                                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                                     stroke-width="2">
@@ -584,21 +584,18 @@
 
                     {{-- Slider Indicators --}}
                     @if ($tenants->count() > 1)
-
-                        <div class="mt-5 flex justify-center gap-2">
+                        <div class="mt-5 flex justify-center items-center gap-2">
 
                             @foreach ($tenants as $tenant)
                                 <button type="button" @click="activeTenant = {{ $loop->index }}"
                                     aria-label="Pilih storefront {{ $tenant->name }}"
-                                    :class="activeTenant === {{ $loop->index }} ?
-                                        'w-6 bg-blue-700' :
-                                        'w-2 bg-slate-300 hover:bg-slate-400'"
-                                    class="h-2 rounded-full transition-all duration-300">
-                                </button>
+                                    class="h-2 rounded-full transition-all duration-300"
+                                    :style="activeTenant === {{ $loop->index }} ?
+                                        'width: 24px; background-color: #1d4ed8;' :
+                                        'width: 8px; background-color: #64748b;'"></button>
                             @endforeach
 
                         </div>
-
                     @endif
 
                 </div>
