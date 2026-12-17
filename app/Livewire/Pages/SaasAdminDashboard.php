@@ -221,7 +221,9 @@ class SaasAdminDashboard extends Component
                 }
 
                 if ($ingredientIds->isNotEmpty()) {
-                    DB::table('ingredient_cost_histories')->whereIn('ingredient_id', $ingredientIds)->delete();
+                    if (Schema::hasTable('ingredient_costs')) {
+                        DB::table('ingredient_costs')->whereIn('ingredient_id', $ingredientIds)->delete();
+                    }
                     DB::table('product_recipes')->whereIn('ingredient_id', $ingredientIds)->delete();
                     DB::table('ingredients')->whereIn('id', $ingredientIds)->delete();
                 }
