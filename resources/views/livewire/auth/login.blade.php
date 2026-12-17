@@ -91,7 +91,8 @@
                         Sandi</label>
                     <div class="relative">
                         <input :type="show ? 'text' : 'password'" wire:model="password" required
-                            class="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-3.5 pr-10 text-sm text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+                            style="padding-right: 2.5rem;"
+                            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none"
                             placeholder="Masukkan kata sandi">
                         <button type="button" @click="show = !show" aria-label="Lihat Kata Sandi"
                             class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 hover:text-slate-700">
