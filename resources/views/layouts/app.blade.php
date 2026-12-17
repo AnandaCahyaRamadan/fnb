@@ -411,8 +411,8 @@
         <div class="flex min-w-0 flex-1 flex-col">
             <!-- Top Header -->
             <header
-                class="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 sm:px-6 backdrop-blur-md">
-                <div class="flex min-w-0 flex-1 items-center gap-3">
+                class="sticky top-0 z-20 flex h-16 items-center justify-between gap-2 border-b border-slate-200 bg-white/90 px-3 sm:px-6 backdrop-blur-md">
+                <div class="flex shrink-0 items-center gap-2 lg:min-w-0 lg:flex-1">
                     <button @click="sidebarOpen = true"
                         class="shrink-0 rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
                         aria-label="Buka Menu">
@@ -420,10 +420,10 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
-                    <h1 class="truncate text-base sm:text-lg font-bold text-slate-900">{{ $title ?? 'Dashboard' }}</h1>
+                    <h1 class="hidden sm:block truncate text-base sm:text-lg font-bold text-slate-900">{{ $title ?? 'Dashboard' }}</h1>
                 </div>
 
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex min-w-0 items-center justify-end gap-1.5 sm:gap-2">
                     <livewire:components.tenant-branch-switcher />
                     <form id="logout-form-header" method="POST" action="{{ route('logout') }}" class="shrink-0">
                     @csrf

@@ -43,9 +43,9 @@
                     <p class="mt-0.5 text-xs text-slate-500">Pilih menu favorit Anda. Harga dan ketersediaan disesuaikan dengan stok {{ $branch->name }}.</p>
                 </div>
 
-                <div class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-                    <input type="text" wire:model.live.debounce.250ms="search" placeholder="Cari kopi, matcha, pastry..." class="w-full max-w-xs rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-blue-500 focus:bg-white focus:outline-none">
-                    <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+                <div class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+                    <input type="text" wire:model.live.debounce.250ms="search" placeholder="Cari kopi, matcha, pastry..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-blue-500 focus:bg-white focus:outline-none">
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
                         <button type="button" wire:click="$set('selectedCategoryId', null)" class="shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition {{ $selectedCategoryId === null ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">Semua</button>
                         @foreach($categories as $cat)
                             <button type="button" wire:click="$set('selectedCategoryId', {{ $cat->id }})" class="shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold transition {{ $selectedCategoryId === $cat->id ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">{{ $cat->name }}</button>
