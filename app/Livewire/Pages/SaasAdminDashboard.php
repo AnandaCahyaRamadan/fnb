@@ -252,6 +252,23 @@ class SaasAdminDashboard extends Component
                     DB::table('loyalty_transactions')->whereIn('customer_id', $customerIds)->delete();
                 }
 
+                if ($branchIds->isNotEmpty()) {
+                    $adjIds = DB::table('stock_adjustments')->whereIn('branch_id', $branchIds)->pluck('id');
+                    if ($adjIds->isNotEmpty()) {
+                        DB::table('stock_adjustment_items')->whereIn('adjustment_id', $adjIds)->delete();
+                        DB::table('stock_adjustments')->whereIn('id', $adjIds)->delete();
+                    }
+
+                    $transferIds = DB::table('stock_transfers')
+                        ->whereIn('from_branch_id', $branchIds)
+                        ->orWhereIn('to_branch_id', $branchIds)
+                        ->pluck('id');
+                    if ($transferIds->isNotEmpty()) {
+                        DB::table('stock_transfer_items')->whereIn('stock_transfer_id', $transferIds)->delete();
+                        DB::table('stock_transfers')->whereIn('id', $transferIds)->delete();
+                    }
+                }
+
                 $tenantTables = [
                     'categories', 'domains', 'suppliers', 'customers',
                     'loyalty_programs', 'loyalty_rewards', 'accounts',
