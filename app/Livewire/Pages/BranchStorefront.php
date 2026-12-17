@@ -226,8 +226,8 @@ class BranchStorefront extends Component
         $grandTotal = round($subtotal + $tax, 2);
 
         try {
-            if ($this->memberMode !== 'existing_member') {
-                $wantsMember = $this->memberMode === 'new_member' && $subscriptionGuard->hasFeature($tenant, 'loyalty_module', false);
+            if ($this->memberMode === 'new_member') {
+                $wantsMember = $subscriptionGuard->hasFeature($tenant, 'loyalty_module', false);
                 $phone = trim($this->customerPhone);
                 $customer = $phone !== ''
                     ? Customer::query()
@@ -260,7 +260,7 @@ class BranchStorefront extends Component
             $order = $posService->placeStorefrontOrder(
                 tenantId: $this->tenantId,
                 branchId: $this->branchId,
-                customerId: $customer->id,
+                customerId: $this->memberMode === 'non_member' ? null : $customer?->id,
                 orderType: $this->orderType,
                 cartItems: array_values($this->cart),
                 paymentMethod: $this->paymentMethod,
@@ -268,8 +268,15 @@ class BranchStorefront extends Component
                 reference: $this->paymentMethod === 'cash' ? 'BAYAR-DI-KASIR' : 'ONLINE-'.strtoupper(substr(md5((string) microtime(true)), 0, 6)),
             );
 
+            $orderUpdates = [];
+            if ($this->memberMode === 'non_member' && trim($this->customerName) !== '') {
+                $orderUpdates['guest_name'] = trim($this->customerName);
+            }
             if (trim($this->orderNotes) !== '') {
-                $order->update(['notes' => trim($this->orderNotes)]);
+                $orderUpdates['notes'] = trim($this->orderNotes);
+            }
+            if ($orderUpdates !== []) {
+                $order->update($orderUpdates);
             }
 
             $this->orderNotes = '';

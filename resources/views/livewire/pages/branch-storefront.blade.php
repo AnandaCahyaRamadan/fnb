@@ -153,7 +153,7 @@
                         <div>
                             <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">Status Keanggotaan</label>
                             <div class="grid {{ $loyaltyEnabled ? 'grid-cols-3' : 'grid-cols-2' }} gap-1.5 rounded-xl bg-slate-100 p-1">
-                                <button type="button" wire:click="$set('memberMode', 'non_member')" class="rounded-lg py-1.5 text-[11px] font-bold transition {{ $memberMode === 'non_member' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600' }}">Belum Member</button>
+                                <button type="button" wire:click="$set('memberMode', 'non_member')" class="rounded-lg py-1.5 text-[11px] font-bold transition {{ $memberMode === 'non_member' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600' }}">Guest</button>
                                 <button type="button" wire:click="$set('memberMode', 'existing_member')" class="rounded-lg py-1.5 text-[11px] font-bold transition {{ $memberMode === 'existing_member' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600' }}">Sudah Member</button>
                                 @if($loyaltyEnabled)
                                     <button type="button" wire:click="$set('memberMode', 'new_member')" class="rounded-lg py-1.5 text-[11px] font-bold transition {{ $memberMode === 'new_member' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600' }}">Daftar Member</button>
@@ -181,12 +181,14 @@
                             </div>
                         @else
                             <input type="text" wire:model="customerName" required placeholder="Nama Lengkap Anda *" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none">
-                            <input type="text" wire:model="customerPhone" placeholder="No. WhatsApp / HP (opsional)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none">
-                            <input type="email" wire:model="customerEmail" placeholder="Email (opsional)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none">
-                            @if($memberMode === 'new_member' && $loyaltyEnabled)
-                                <div class="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-800">
-                                    Anda akan langsung terdaftar sebagai <strong>Member Loyalty</strong> &amp; memperoleh poin saat pesanan selesai.
-                                </div>
+                            @if($memberMode === 'new_member')
+                                <input type="text" wire:model="customerPhone" placeholder="No. WhatsApp / HP (opsional)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none">
+                                <input type="email" wire:model="customerEmail" placeholder="Email (opsional)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none">
+                                @if($loyaltyEnabled)
+                                    <div class="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-800">
+                                        Anda akan langsung terdaftar sebagai <strong>Member Loyalty</strong> &amp; memperoleh poin saat pesanan selesai.
+                                    </div>
+                                @endif
                             @endif
                         @endif
 
