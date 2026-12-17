@@ -193,7 +193,7 @@ class SaasAdminDashboard extends Component
         DB::transaction(function () use ($tenant, $tenantId): void {
             Schema::disableForeignKeyConstraints();
             try {
-                $userIds = TenantUser::query()->where('tenant_id', $tenantId)->pluck('user_id');
+                $userIds = \App\Models\TenantUser::query()->where('tenant_id', $tenantId)->pluck('user_id');
 
                 $orderIds = \App\Models\Order::query()->where('tenant_id', $tenantId)->pluck('id');
                 if ($orderIds->isNotEmpty()) {
@@ -219,7 +219,7 @@ class SaasAdminDashboard extends Component
                 $tenant->delete();
 
                 if ($userIds->isNotEmpty()) {
-                    $otherTenantUserIds = TenantUser::query()->whereIn('user_id', $userIds)->pluck('user_id');
+                    $otherTenantUserIds = \App\Models\TenantUser::query()->whereIn('user_id', $userIds)->pluck('user_id');
                     User::query()
                         ->whereIn('id', $userIds)
                         ->whereNotIn('id', $otherTenantUserIds)
