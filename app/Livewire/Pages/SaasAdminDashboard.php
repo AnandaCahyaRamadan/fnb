@@ -2,18 +2,27 @@
 
 namespace App\Livewire\Pages;
 
+use App\Models\Account;
+use App\Models\Attendance;
 use App\Models\Branch;
+use App\Models\Customer;
 use App\Models\Domain;
 use App\Models\FinancialTransaction;
 use App\Models\FinancialTransactionItem;
 use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\Payment;
+use App\Models\Payroll;
 use App\Models\Permission;
 use App\Models\Plan;
 use App\Models\PlanFeature;
+use App\Models\Product;
+use App\Models\Shift;
 use App\Models\Subscription;
 use App\Models\SubscriptionHistory;
 use App\Models\SubscriptionPayment;
 use App\Models\Tenant;
+use App\Models\TenantUser;
 use App\Models\User;
 use App\Services\SubscriptionGuardService;
 use App\Services\TenantOnboardingService;
@@ -193,13 +202,13 @@ class SaasAdminDashboard extends Component
         DB::transaction(function () use ($tenant, $tenantId): void {
             Schema::disableForeignKeyConstraints();
             try {
-                $userIds = \App\Models\TenantUser::query()->where('tenant_id', $tenantId)->pluck('user_id');
+                $userIds = TenantUser::query()->where('tenant_id', $tenantId)->pluck('user_id');
 
-                $orderIds = \App\Models\Order::query()->where('tenant_id', $tenantId)->pluck('id');
+                $orderIds = Order::query()->where('tenant_id', $tenantId)->pluck('id');
                 if ($orderIds->isNotEmpty()) {
-                    \App\Models\OrderItem::query()->whereIn('order_id', $orderIds)->delete();
-                    \App\Models\Payment::query()->whereIn('order_id', $orderIds)->delete();
-                    \App\Models\Order::query()->whereIn('id', $orderIds)->delete();
+                    OrderItem::query()->whereIn('order_id', $orderIds)->delete();
+                    Payment::query()->whereIn('order_id', $orderIds)->delete();
+                    Order::query()->whereIn('id', $orderIds)->delete();
                 }
 
                 $txIds = FinancialTransaction::query()->where('tenant_id', $tenantId)->pluck('id');
@@ -208,18 +217,18 @@ class SaasAdminDashboard extends Component
                     FinancialTransaction::query()->whereIn('id', $txIds)->delete();
                 }
 
-                \App\Models\Branch::query()->where('tenant_id', $tenantId)->delete();
-                \App\Models\Product::query()->where('tenant_id', $tenantId)->delete();
-                \App\Models\Customer::query()->where('tenant_id', $tenantId)->delete();
-                \App\Models\Account::query()->where('tenant_id', $tenantId)->delete();
-                \App\Models\Shift::query()->where('tenant_id', $tenantId)->delete();
-                \App\Models\Attendance::query()->where('tenant_id', $tenantId)->delete();
-                \App\Models\Payroll::query()->where('tenant_id', $tenantId)->delete();
+                Branch::query()->where('tenant_id', $tenantId)->delete();
+                Product::query()->where('tenant_id', $tenantId)->delete();
+                Customer::query()->where('tenant_id', $tenantId)->delete();
+                Account::query()->where('tenant_id', $tenantId)->delete();
+                Shift::query()->where('tenant_id', $tenantId)->delete();
+                Attendance::query()->where('tenant_id', $tenantId)->delete();
+                Payroll::query()->where('tenant_id', $tenantId)->delete();
 
                 $tenant->delete();
 
                 if ($userIds->isNotEmpty()) {
-                    $otherTenantUserIds = \App\Models\TenantUser::query()->whereIn('user_id', $userIds)->pluck('user_id');
+                    $otherTenantUserIds = TenantUser::query()->whereIn('user_id', $userIds)->pluck('user_id');
                     User::query()
                         ->whereIn('id', $userIds)
                         ->whereNotIn('id', $otherTenantUserIds)
