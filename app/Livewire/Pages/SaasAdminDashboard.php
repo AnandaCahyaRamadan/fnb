@@ -2,27 +2,16 @@
 
 namespace App\Livewire\Pages;
 
-use App\Models\Account;
-use App\Models\Attendance;
 use App\Models\Branch;
-use App\Models\Customer;
 use App\Models\Domain;
-use App\Models\FinancialTransaction;
-use App\Models\FinancialTransactionItem;
 use App\Models\Order;
-use App\Models\OrderItem;
-use App\Models\Payment;
-use App\Models\Payroll;
 use App\Models\Permission;
 use App\Models\Plan;
 use App\Models\PlanFeature;
-use App\Models\Product;
-use App\Models\Shift;
 use App\Models\Subscription;
 use App\Models\SubscriptionHistory;
 use App\Models\SubscriptionPayment;
 use App\Models\Tenant;
-use App\Models\TenantUser;
 use App\Models\User;
 use App\Services\SubscriptionGuardService;
 use App\Services\TenantOnboardingService;
@@ -202,33 +191,82 @@ class SaasAdminDashboard extends Component
         DB::transaction(function () use ($tenant, $tenantId): void {
             Schema::disableForeignKeyConstraints();
             try {
-                $userIds = TenantUser::query()->where('tenant_id', $tenantId)->pluck('user_id');
+                $userIds = DB::table('tenant_users')->where('tenant_id', $tenantId)->pluck('user_id');
+                $branchIds = DB::table('branches')->where('tenant_id', $tenantId)->pluck('id');
+                $productIds = DB::table('products')->where('tenant_id', $tenantId)->pluck('id');
+                $ingredientIds = DB::table('ingredients')->where('tenant_id', $tenantId)->pluck('id');
+                $orderIds = DB::table('orders')->where('tenant_id', $tenantId)->pluck('id');
+                $poIds = DB::table('purchase_orders')->where('tenant_id', $tenantId)->pluck('id');
+                $txIds = DB::table('financial_transactions')->where('tenant_id', $tenantId)->pluck('id');
+                $roleIds = DB::table('roles')->where('tenant_id', $tenantId)->pluck('id');
 
-                $orderIds = Order::query()->where('tenant_id', $tenantId)->pluck('id');
                 if ($orderIds->isNotEmpty()) {
-                    OrderItem::query()->whereIn('order_id', $orderIds)->delete();
-                    Payment::query()->whereIn('order_id', $orderIds)->delete();
-                    Order::query()->whereIn('id', $orderIds)->delete();
+                    $orderItemIds = DB::table('order_items')->whereIn('order_id', $orderIds)->pluck('id');
+                    if ($orderItemIds->isNotEmpty()) {
+                        DB::table('order_item_addons')->whereIn('order_item_id', $orderItemIds)->delete();
+                    }
+                    DB::table('order_items')->whereIn('order_id', $orderIds)->delete();
+                    DB::table('payments')->whereIn('order_id', $orderIds)->delete();
+                    DB::table('orders')->whereIn('id', $orderIds)->delete();
                 }
 
-                $txIds = FinancialTransaction::query()->where('tenant_id', $tenantId)->pluck('id');
+                if ($poIds->isNotEmpty()) {
+                    DB::table('purchase_order_items')->whereIn('purchase_order_id', $poIds)->delete();
+                    DB::table('purchase_orders')->whereIn('id', $poIds)->delete();
+                }
+
                 if ($txIds->isNotEmpty()) {
-                    FinancialTransactionItem::query()->whereIn('financial_transaction_id', $txIds)->delete();
-                    FinancialTransaction::query()->whereIn('id', $txIds)->delete();
+                    DB::table('financial_transaction_items')->whereIn('financial_transaction_id', $txIds)->delete();
+                    DB::table('financial_transactions')->whereIn('id', $txIds)->delete();
                 }
 
-                Branch::query()->where('tenant_id', $tenantId)->delete();
-                Product::query()->where('tenant_id', $tenantId)->delete();
-                Customer::query()->where('tenant_id', $tenantId)->delete();
-                Account::query()->where('tenant_id', $tenantId)->delete();
-                Shift::query()->where('tenant_id', $tenantId)->delete();
-                Attendance::query()->where('tenant_id', $tenantId)->delete();
-                Payroll::query()->where('tenant_id', $tenantId)->delete();
+                if ($ingredientIds->isNotEmpty()) {
+                    DB::table('ingredient_cost_histories')->whereIn('ingredient_id', $ingredientIds)->delete();
+                    DB::table('product_recipes')->whereIn('ingredient_id', $ingredientIds)->delete();
+                    DB::table('ingredients')->whereIn('id', $ingredientIds)->delete();
+                }
+
+                if ($productIds->isNotEmpty()) {
+                    DB::table('product_variants')->whereIn('product_id', $productIds)->delete();
+                    DB::table('product_addons')->whereIn('product_id', $productIds)->delete();
+                    DB::table('product_recipes')->whereIn('product_id', $productIds)->delete();
+                    DB::table('products')->whereIn('id', $productIds)->delete();
+                }
+
+                if ($branchIds->isNotEmpty()) {
+                    DB::table('branch_settings')->whereIn('branch_id', $branchIds)->delete();
+                    DB::table('stocks')->whereIn('branch_id', $branchIds)->delete();
+                    DB::table('stock_movements')->whereIn('branch_id', $branchIds)->delete();
+                    DB::table('branches')->whereIn('id', $branchIds)->delete();
+                }
+
+                if ($roleIds->isNotEmpty()) {
+                    DB::table('role_permissions')->whereIn('role_id', $roleIds)->delete();
+                    DB::table('roles')->whereIn('id', $roleIds)->delete();
+                }
+
+                DB::table('categories')->where('tenant_id', $tenantId)->delete();
+                DB::table('domains')->where('tenant_id', $tenantId)->delete();
+                DB::table('suppliers')->where('tenant_id', $tenantId)->delete();
+                DB::table('customers')->where('tenant_id', $tenantId)->delete();
+                DB::table('loyalty_transactions')->where('tenant_id', $tenantId)->delete();
+                DB::table('loyalty_programs')->where('tenant_id', $tenantId)->delete();
+                DB::table('loyalty_rewards')->where('tenant_id', $tenantId)->delete();
+                DB::table('accounts')->where('tenant_id', $tenantId)->delete();
+                DB::table('dining_tables')->where('tenant_id', $tenantId)->delete();
+                DB::table('shift_schedules')->where('tenant_id', $tenantId)->delete();
+                DB::table('shifts')->where('tenant_id', $tenantId)->delete();
+                DB::table('attendances')->where('tenant_id', $tenantId)->delete();
+                DB::table('payrolls')->where('tenant_id', $tenantId)->delete();
+                DB::table('subscriptions')->where('tenant_id', $tenantId)->delete();
+                DB::table('subscription_invoices')->where('tenant_id', $tenantId)->delete();
+                DB::table('user_roles')->where('tenant_id', $tenantId)->delete();
+                DB::table('tenant_users')->where('tenant_id', $tenantId)->delete();
 
                 $tenant->delete();
 
                 if ($userIds->isNotEmpty()) {
-                    $otherTenantUserIds = TenantUser::query()->whereIn('user_id', $userIds)->pluck('user_id');
+                    $otherTenantUserIds = DB::table('tenant_users')->whereIn('user_id', $userIds)->pluck('user_id');
                     User::query()
                         ->whereIn('id', $userIds)
                         ->whereNotIn('id', $otherTenantUserIds)
