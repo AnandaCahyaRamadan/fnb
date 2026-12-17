@@ -247,23 +247,23 @@ class SaasAdminDashboard extends Component
                     DB::table('roles')->whereIn('id', $roleIds)->delete();
                 }
 
-                DB::table('categories')->where('tenant_id', $tenantId)->delete();
-                DB::table('domains')->where('tenant_id', $tenantId)->delete();
-                DB::table('suppliers')->where('tenant_id', $tenantId)->delete();
-                DB::table('customers')->where('tenant_id', $tenantId)->delete();
-                DB::table('loyalty_transactions')->where('tenant_id', $tenantId)->delete();
-                DB::table('loyalty_programs')->where('tenant_id', $tenantId)->delete();
-                DB::table('loyalty_rewards')->where('tenant_id', $tenantId)->delete();
-                DB::table('accounts')->where('tenant_id', $tenantId)->delete();
-                DB::table('dining_tables')->where('tenant_id', $tenantId)->delete();
-                DB::table('shift_schedules')->where('tenant_id', $tenantId)->delete();
-                DB::table('shifts')->where('tenant_id', $tenantId)->delete();
-                DB::table('attendances')->where('tenant_id', $tenantId)->delete();
-                DB::table('payrolls')->where('tenant_id', $tenantId)->delete();
-                DB::table('subscriptions')->where('tenant_id', $tenantId)->delete();
-                DB::table('subscription_invoices')->where('tenant_id', $tenantId)->delete();
-                DB::table('user_roles')->where('tenant_id', $tenantId)->delete();
-                DB::table('tenant_users')->where('tenant_id', $tenantId)->delete();
+                $customerIds = DB::table('customers')->where('tenant_id', $tenantId)->pluck('id');
+                if ($customerIds->isNotEmpty() && Schema::hasTable('loyalty_transactions')) {
+                    DB::table('loyalty_transactions')->whereIn('customer_id', $customerIds)->delete();
+                }
+
+                $tenantTables = [
+                    'categories', 'domains', 'suppliers', 'customers',
+                    'loyalty_programs', 'loyalty_rewards', 'accounts',
+                    'dining_tables', 'shift_schedules', 'shifts',
+                    'attendances', 'payrolls', 'subscriptions',
+                    'subscription_invoices', 'user_roles', 'tenant_users',
+                ];
+                foreach ($tenantTables as $tbl) {
+                    if (Schema::hasTable($tbl) && Schema::hasColumn($tbl, 'tenant_id')) {
+                        DB::table($tbl)->where('tenant_id', $tenantId)->delete();
+                    }
+                }
 
                 $tenant->delete();
 
