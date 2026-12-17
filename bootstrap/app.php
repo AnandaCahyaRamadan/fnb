@@ -22,6 +22,14 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->render(function (\Illuminate\Database\UniqueConstraintViolationException $e, Request $request) {
+            if ($request->hasHeader('X-Livewire')) {
+                return response()->json([
+                    'message' => 'Data sudah ada (duplikat). Silakan gunakan kode atau data lain.',
+                ], 422);
+            }
+        });
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

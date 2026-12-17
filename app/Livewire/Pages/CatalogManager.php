@@ -10,6 +10,7 @@ use App\Models\ProductBranch;
 use App\Models\ProductRecipe;
 use App\Models\ProductVariant;
 use App\Services\TenantContextService;
+use Illuminate\Database\QueryException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -20,6 +21,7 @@ use Livewire\WithFileUploads;
 class CatalogManager extends Component
 {
     use WithFileUploads;
+
     public string $tab = 'products';
 
     // Category form
@@ -108,24 +110,37 @@ class CatalogManager extends Component
             'prodImage' => ['nullable', 'image', 'max:2048'],
         ]);
 
+        $sku = strtoupper(trim($this->prodSku));
+        if (Product::query()->where('tenant_id', $tenantId)->where('sku', $sku)->exists()) {
+            $this->dispatch('toast', icon: 'error', message: "Kode SKU {$sku} sudah digunakan. Gunakan SKU lain.");
+
+            return;
+        }
+
         $imagePath = null;
         if ($this->prodImage) {
             $disk = config('filesystems.default') === 's3' ? 's3' : 'public';
             $imagePath = $this->prodImage->store('products', $disk);
         }
 
-        $product = Product::query()->create([
-            'tenant_id' => $tenantId,
-            'category_id' => $this->prodCategoryId,
-            'name' => $this->prodName,
-            'sku' => strtoupper($this->prodSku),
-            'image_path' => $imagePath,
-            'description' => $this->prodDesc ?: null,
-            'base_price' => $this->prodPrice,
-            'earns_loyalty_point' => $this->prodEarnsPoint,
-            'track_stock' => $this->prodTrackStock,
-            'is_active' => true,
-        ]);
+        try {
+            $product = Product::query()->create([
+                'tenant_id' => $tenantId,
+                'category_id' => $this->prodCategoryId,
+                'name' => $this->prodName,
+                'sku' => $sku,
+                'image_path' => $imagePath,
+                'description' => $this->prodDesc ?: null,
+                'base_price' => $this->prodPrice,
+                'earns_loyalty_point' => $this->prodEarnsPoint,
+                'track_stock' => $this->prodTrackStock,
+                'is_active' => true,
+            ]);
+        } catch (QueryException $e) {
+            $this->dispatch('toast', icon: 'error', message: 'Data duplikat atau tidak valid: '.$e->getMessage());
+
+            return;
+        }
 
         $this->selectedProductId = $product->id;
         $this->prodName = '';
@@ -307,7 +322,7 @@ class CatalogManager extends Component
             return;
         }
 
-        \App\Models\ProductVariant::query()
+        ProductVariant::query()
             ->whereHas('product', fn ($q) => $q->where('tenant_id', $ctx->tenantId()))
             ->findOrFail($variantId)
             ->delete();
@@ -321,7 +336,7 @@ class CatalogManager extends Component
             return;
         }
 
-        \App\Models\ProductAddon::query()
+        ProductAddon::query()
             ->whereHas('product', fn ($q) => $q->where('tenant_id', $ctx->tenantId()))
             ->findOrFail($addonId)
             ->delete();

@@ -1060,6 +1060,33 @@
         new MutationObserver(function () {
             window.initIndonesianDatePickers();
         }).observe(document.body, { childList: true, subtree: true });
+        (function () {
+            function registerLivewireDuplicateHandler() {
+                if (!window.Livewire || !Livewire.hook || window.__lwDupHookRegistered) return;
+                window.__lwDupHookRegistered = true;
+                Livewire.hook('request', function ({ fail }) {
+                    fail(function ({ status, content, preventDefault }) {
+                        if (status === 422) {
+                            try {
+                                const data = JSON.parse(content);
+                                if (data && data.message) {
+                                    preventDefault();
+                                    if (window.Toast) {
+                                        window.Toast.fire({ icon: 'error', title: data.message });
+                                    } else {
+                                        window.dispatchEvent(new CustomEvent('toast', {
+                                            detail: { icon: 'error', message: data.message }
+                                        }));
+                                    }
+                                }
+                            } catch (e) {}
+                        }
+                    });
+                });
+            }
+            registerLivewireDuplicateHandler();
+            document.addEventListener('livewire:init', registerLivewireDuplicateHandler);
+        })();
     </script>
 </body>
 

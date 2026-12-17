@@ -111,6 +111,15 @@ class SaasAdminDashboard extends Component
 
     public string $adminEmail = '';
 
+    // Edit User Modal
+    public ?int $editingUserId = null;
+
+    public string $editUserName = '';
+
+    public string $editUserEmail = '';
+
+    public string $editUserPassword = '';
+
     public string $adminPassword = 'password';
 
     public ?string $errorMessage = null;
@@ -184,12 +193,39 @@ class SaasAdminDashboard extends Component
         DB::transaction(function () use ($tenant, $tenantId): void {
             Schema::disableForeignKeyConstraints();
             try {
+                $userIds = TenantUser::query()->where('tenant_id', $tenantId)->pluck('user_id');
+
+                $orderIds = \App\Models\Order::query()->where('tenant_id', $tenantId)->pluck('id');
+                if ($orderIds->isNotEmpty()) {
+                    \App\Models\OrderItem::query()->whereIn('order_id', $orderIds)->delete();
+                    \App\Models\Payment::query()->whereIn('order_id', $orderIds)->delete();
+                    \App\Models\Order::query()->whereIn('id', $orderIds)->delete();
+                }
+
                 $txIds = FinancialTransaction::query()->where('tenant_id', $tenantId)->pluck('id');
                 if ($txIds->isNotEmpty()) {
                     FinancialTransactionItem::query()->whereIn('financial_transaction_id', $txIds)->delete();
                     FinancialTransaction::query()->whereIn('id', $txIds)->delete();
                 }
+
+                \App\Models\Branch::query()->where('tenant_id', $tenantId)->delete();
+                \App\Models\Product::query()->where('tenant_id', $tenantId)->delete();
+                \App\Models\Customer::query()->where('tenant_id', $tenantId)->delete();
+                \App\Models\Account::query()->where('tenant_id', $tenantId)->delete();
+                \App\Models\Shift::query()->where('tenant_id', $tenantId)->delete();
+                \App\Models\Attendance::query()->where('tenant_id', $tenantId)->delete();
+                \App\Models\Payroll::query()->where('tenant_id', $tenantId)->delete();
+
                 $tenant->delete();
+
+                if ($userIds->isNotEmpty()) {
+                    $otherTenantUserIds = TenantUser::query()->whereIn('user_id', $userIds)->pluck('user_id');
+                    User::query()
+                        ->whereIn('id', $userIds)
+                        ->whereNotIn('id', $otherTenantUserIds)
+                        ->where('is_platform_admin', false)
+                        ->delete();
+                }
             } finally {
                 Schema::enableForeignKeyConstraints();
             }
@@ -535,6 +571,67 @@ class SaasAdminDashboard extends Component
         }
         $user = User::query()->findOrFail($userId);
         $user->update(['is_platform_admin' => ! $user->is_platform_admin]);
+    }
+
+    public function startEditUser(int $userId): void
+    {
+        $user = User::query()->findOrFail($userId);
+        $this->editingUserId = $user->id;
+        $this->editUserName = $user->name;
+        $this->editUserEmail = $user->email;
+        $this->editUserPassword = '';
+    }
+
+    public function cancelEditUser(): void
+    {
+        $this->reset(['editingUserId', 'editUserName', 'editUserEmail', 'editUserPassword']);
+    }
+
+    public function saveEditUser(): void
+    {
+        if (! $this->editingUserId) {
+            return;
+        }
+
+        $this->validate([
+            'editUserName' => ['required', 'string', 'max:140'],
+            'editUserEmail' => ['required', 'email', 'max:140', 'unique:users,email,'.$this->editingUserId],
+            'editUserPassword' => ['nullable', 'string', 'min:6'],
+        ]);
+
+        $user = User::query()->findOrFail($this->editingUserId);
+        $updates = [
+            'name' => trim($this->editUserName),
+            'email' => trim($this->editUserEmail),
+        ];
+        if (trim($this->editUserPassword) !== '') {
+            $updates['password'] = $this->editUserPassword;
+        }
+        $user->update($updates);
+
+        $this->cancelEditUser();
+        $this->dispatch('toast', icon: 'success', message: "Data pengguna {$user->name} berhasil diperbarui.");
+    }
+
+    public function deleteUser(int $userId): void
+    {
+        if ($userId === auth()->id()) {
+            $this->dispatch('toast', icon: 'error', message: 'Anda tidak dapat menghapus akun sendiri.');
+
+            return;
+        }
+
+        $user = User::query()->findOrFail($userId);
+        $name = $user->name;
+        DB::transaction(function () use ($user): void {
+            Schema::disableForeignKeyConstraints();
+            try {
+                $user->delete();
+            } finally {
+                Schema::enableForeignKeyConstraints();
+            }
+        });
+        $this->dispatch('toast', icon: 'success', message: "Pengguna {$name} berhasil dihapus.");
     }
 
     public function render()
