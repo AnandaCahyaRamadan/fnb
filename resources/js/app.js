@@ -2,6 +2,7 @@ import Swal from 'sweetalert2';
 import { Notyf } from 'notyf';
 import 'notyf/notyf.min.css';
 import flatpickr from 'flatpickr';
+import { Indonesian } from 'flatpickr/dist/l10n/id.js';
 import 'flatpickr/dist/flatpickr.min.css';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -15,7 +16,10 @@ const initFlatpickr = () => {
     document.querySelectorAll('input[type="date"]').forEach((el) => {
         if (el._flatpickr) return;
         flatpickr(el, {
+            locale: Indonesian,
             dateFormat: 'Y-m-d',
+            altInput: true,
+            altFormat: 'd F Y',
             allowInput: true,
             onChange: () => {
                 el.dispatchEvent(new Event('input', { bubbles: true }));
@@ -28,14 +32,17 @@ const initFlatpickr = () => {
 document.addEventListener('DOMContentLoaded', () => {
     AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 });
     initFlatpickr();
-
-    new MutationObserver(() => initFlatpickr()).observe(document.body, {
-        childList: true,
-        subtree: true,
-    });
 });
 
 document.addEventListener('livewire:navigated', () => {
     AOS.refreshHard();
     initFlatpickr();
+});
+
+document.addEventListener('livewire:init', () => {
+    if (window.Livewire && Livewire.hook) {
+        Livewire.hook('commit', ({ succeed }) => {
+            succeed(() => setTimeout(initFlatpickr, 80));
+        });
+    }
 });

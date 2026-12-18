@@ -353,7 +353,6 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" media="print" onload="this.media='all'">
     <script>
         window.__openSidebar = function () {
             var sb = document.getElementById('app-sidebar');
@@ -1056,43 +1055,12 @@
             }
         })();
     </script>
-    <script defer src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
     <script>
         document.addEventListener('livewire:navigated', window.__closeSidebar);
-        window.initIndonesianDatePickers = function () {
-            if (typeof flatpickr === 'undefined') return;
-            const inputs = document.querySelectorAll('input[type="date"]:not(.flatpickr-input)');
-            if (!inputs.length) return;
-            inputs.forEach(function (el) {
-                if (el.dataset.fpInit === '1') return;
-                el.dataset.fpInit = '1';
-                flatpickr(el, {
-                    locale: 'id',
-                    dateFormat: 'Y-m-d',
-                    altInput: true,
-                    altFormat: 'd F Y',
-                    allowInput: true,
-                    onChange: function (selectedDates, dateStr) {
-                        el.value = dateStr;
-                        el.dispatchEvent(new Event('input', { bubbles: true }));
-                        el.dispatchEvent(new Event('change', { bubbles: true }));
-                    }
-                });
-            });
-        };
-        document.addEventListener('DOMContentLoaded', window.initIndonesianDatePickers);
-        window.addEventListener('load', window.initIndonesianDatePickers);
-        document.addEventListener('livewire:navigated', function () {
-            setTimeout(window.initIndonesianDatePickers, 50);
-        });
         (function () {
             function registerHooks() {
                 if (!window.Livewire || !Livewire.hook || window.__lwHooksRegistered) return;
                 window.__lwHooksRegistered = true;
-                Livewire.hook('commit', ({ succeed }) => {
-                    succeed(() => setTimeout(window.initIndonesianDatePickers, 80));
-                });
                 Livewire.hook('request', function ({ fail }) {
                     fail(function ({ status, content, preventDefault }) {
                         if (status === 422) {
