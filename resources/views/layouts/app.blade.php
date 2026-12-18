@@ -333,6 +333,21 @@
             gap: 0.1rem !important;
             margin-top: 1.25rem !important;
         }
+
+        @media (max-width: 1023px) {
+            #app-sidebar {
+                transform: translateX(-100%);
+            }
+            #app-sidebar.sidebar-open {
+                transform: translateX(0);
+            }
+            #app-sidebar-backdrop {
+                display: none;
+            }
+            #app-sidebar-backdrop.sidebar-open {
+                display: block;
+            }
+        }
     </style>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 </head>
@@ -340,11 +355,11 @@
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
     <div class="flex min-h-screen" x-data="{ sidebarOpen: false }" x-on:livewire:navigated.window="sidebarOpen = false">
         <!-- Mobile backdrop -->
-        <div x-show="sidebarOpen" x-transition.opacity @click="sidebarOpen = false" onclick="window.__closeSidebar && window.__closeSidebar()"
-            class="fixed inset-0 z-30 bg-slate-900/25 backdrop-blur-xs lg:hidden" style="display: none;"></div>
+        <div id="app-sidebar-backdrop" onclick="window.__closeSidebar()"
+            class="fixed inset-0 z-30 bg-slate-900/25 backdrop-blur-xs lg:hidden"></div>
 
         <!-- Light Sidebar -->
-        <aside id="app-sidebar" :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+        <aside id="app-sidebar"
             class="fixed inset-y-0 left-0 z-40 flex w-72 sm:w-64 shrink-0 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
             <div class="flex h-16 items-center justify-between gap-3 border-b border-slate-100 px-5">
                 <div class="flex items-center gap-3 min-w-0">
@@ -354,7 +369,7 @@
                         <div class="truncate text-[11px] font-medium text-slate-500">F&amp;B Multi-Branch SaaS</div>
                     </div>
                 </div>
-                <button type="button" @click="sidebarOpen = false" onclick="window.__closeSidebar && window.__closeSidebar()"
+                <button type="button" onclick="window.__closeSidebar()"
                     class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 lg:hidden"
                     aria-label="Tutup Menu">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -375,7 +390,7 @@
                                     $isActive = $item['active'] ?? request()->routeIs($item['route'] ?? '');
                                     $href = $item['url'] ?? route($item['route']);
                                 @endphp
-                                <a href="{{ $href }}" wire:navigate @click="sidebarOpen = false"
+                                <a href="{{ $href }}" wire:navigate onclick="window.__closeSidebar()"
                                     style="{{ $isActive ? 'color:#1d4ed8;' : 'color:#475569;' }}"
                                     class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ $isActive ? 'bg-blue-100/80 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
                                     <svg class="h-4.5 w-4.5 shrink-0 {{ $isActive ? 'text-blue-700' : 'text-slate-400' }}"
@@ -414,7 +429,7 @@
             <header
                 class="sticky top-0 z-20 flex h-16 items-center justify-between gap-2 border-b border-slate-200 bg-white/90 px-3 sm:px-6 backdrop-blur-md">
                 <div class="flex shrink-0 items-center gap-2 lg:min-w-0 lg:flex-1">
-                    <button type="button" @click="sidebarOpen = true"
+                    <button type="button" onclick="window.__openSidebar()"
                         style="color:#334155;"
                         class="shrink-0 rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
                         aria-label="Buka Menu">
@@ -1039,14 +1054,15 @@
     <script defer src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
     <script>
-        window.__closeSidebar = function () {
-            const root = document.querySelector('[x-data*="sidebarOpen"]');
-            if (root && root.__x && root.__x.$data) {
-                root.__x.$data.sidebarOpen = false;
-            } else if (window.Alpine && root) {
-                try { Alpine.$data(root).sidebarOpen = false; } catch (e) {}
-            }
+        window.__openSidebar = function () {
+            document.getElementById('app-sidebar')?.classList.add('sidebar-open');
+            document.getElementById('app-sidebar-backdrop')?.classList.add('sidebar-open');
         };
+        window.__closeSidebar = function () {
+            document.getElementById('app-sidebar')?.classList.remove('sidebar-open');
+            document.getElementById('app-sidebar-backdrop')?.classList.remove('sidebar-open');
+        };
+        document.addEventListener('livewire:navigated', window.__closeSidebar);
         window.initIndonesianDatePickers = function () {
             if (typeof flatpickr === 'undefined') return;
             const inputs = document.querySelectorAll('input[type="date"]:not(.flatpickr-input)');
