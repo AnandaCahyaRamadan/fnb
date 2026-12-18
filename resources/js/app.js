@@ -21,6 +21,7 @@ const initFlatpickr = () => {
             altInput: true,
             altFormat: 'd F Y',
             allowInput: true,
+            disableMobile: true,
             onChange: () => {
                 el.dispatchEvent(new Event('input', { bubbles: true }));
                 el.dispatchEvent(new Event('change', { bubbles: true }));
