@@ -357,7 +357,7 @@
         <!-- Mobile backdrop -->
         <div id="app-sidebar-backdrop" onclick="window.__closeSidebar()"
             style="display: none; z-index: 35;"
-            class="fixed inset-0 bg-slate-900/25 backdrop-blur-xs lg:hidden"></div>
+            class="fixed inset-0 bg-slate-900/25 lg:hidden"></div>
 
         <!-- Light Sidebar -->
         <aside id="app-sidebar"
@@ -1024,19 +1024,12 @@
                     initDataTables();
                     initEmptyListStates();
                     initDatePickers();
-                }, 60);
+                }, 150);
             }
 
             document.addEventListener('DOMContentLoaded', () => {
                 initDataTables();
                 initEmptyListStates();
-                const mainEl = document.querySelector('main');
-                if (mainEl) {
-                    new MutationObserver(scheduleDataTableInit).observe(mainEl, {
-                        childList: true,
-                        subtree: true
-                    });
-                }
             });
             document.addEventListener('livewire:navigated', () => {
                 initDataTables();
