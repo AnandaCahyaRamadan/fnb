@@ -354,6 +354,26 @@
         }
     </style>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" media="print" onload="this.media='all'">
+    <script>
+        window.__openSidebar = function () {
+            var sb = document.getElementById('app-sidebar');
+            var bd = document.getElementById('app-sidebar-backdrop');
+            if (sb) sb.classList.add('sidebar-open');
+            if (bd) {
+                bd.classList.add('sidebar-open');
+                bd.style.display = 'block';
+            }
+        };
+        window.__closeSidebar = function () {
+            var sb = document.getElementById('app-sidebar');
+            var bd = document.getElementById('app-sidebar-backdrop');
+            if (sb) sb.classList.remove('sidebar-open');
+            if (bd) {
+                bd.classList.remove('sidebar-open');
+                bd.style.display = 'none';
+            }
+        };
+    </script>
 </head>
 
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
@@ -1054,22 +1074,6 @@
     <script defer src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
     <script>
-        window.__openSidebar = function () {
-            document.getElementById('app-sidebar')?.classList.add('sidebar-open');
-            const bd = document.getElementById('app-sidebar-backdrop');
-            if (bd) {
-                bd.classList.add('sidebar-open');
-                bd.style.display = 'block';
-            }
-        };
-        window.__closeSidebar = function () {
-            document.getElementById('app-sidebar')?.classList.remove('sidebar-open');
-            const bd = document.getElementById('app-sidebar-backdrop');
-            if (bd) {
-                bd.classList.remove('sidebar-open');
-                bd.style.display = 'none';
-            }
-        };
         document.addEventListener('livewire:navigated', window.__closeSidebar);
         window.initIndonesianDatePickers = function () {
             if (typeof flatpickr === 'undefined') return;
@@ -1092,6 +1096,7 @@
             });
         };
         document.addEventListener('DOMContentLoaded', window.initIndonesianDatePickers);
+        window.addEventListener('load', window.initIndonesianDatePickers);
         document.addEventListener('livewire:navigated', function () {
             setTimeout(window.initIndonesianDatePickers, 50);
         });
