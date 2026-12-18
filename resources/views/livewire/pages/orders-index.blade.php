@@ -132,6 +132,7 @@
                 <div class="mt-4 flex flex-wrap gap-2">
                     <button type="button"
                             onclick="window.btPrinter.printReceipt({
+                                logoUrl: @js(($selectedOrder->branch?->setting('receipt_logo_path')) ? asset('storage/' . $selectedOrder->branch->setting('receipt_logo_path')) : asset('images/landing/logo.png')),
                                 printerWidth: @js($selectedOrder->branch?->setting('receipt_printer_width', '58mm') ?? '58mm'),
                                 title: @js(($selectedOrder->tenant?->name ?? '') . ' - ' . ($selectedOrder->branch?->name ?? '')),
                                 address: @js($selectedOrder->branch?->address ?? ''),

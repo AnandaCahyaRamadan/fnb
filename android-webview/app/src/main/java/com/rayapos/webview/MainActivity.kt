@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.util.Base64
 import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
@@ -92,7 +93,17 @@ class MainActivity : AppCompatActivity() {
 
     inner class AndroidPrinterBridge {
         @JavascriptInterface
+        fun printEscPosBase64(base64Bytes: String) {
+            val bytes = Base64.decode(base64Bytes, Base64.DEFAULT)
+            dispatchBytes(bytes)
+        }
+
+        @JavascriptInterface
         fun printEscPos(escPosText: String) {
+            dispatchBytes(escPosText.toByteArray(Charsets.UTF_8))
+        }
+
+        private fun dispatchBytes(bytes: ByteArray) {
             val btManager = getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
             val adapter: BluetoothAdapter? = btManager.adapter
             if (adapter == null || !adapter.isEnabled) {
@@ -122,15 +133,15 @@ class MainActivity : AppCompatActivity() {
 
             val targetDevice = bonded.firstOrNull { it.address == savedMac }
             if (targetDevice != null) {
-                sendToPrinter(targetDevice, escPosText)
+                sendToPrinter(targetDevice, bytes)
             } else {
-                runOnUiThread { showPrinterPicker(bonded, escPosText) }
+                runOnUiThread { showPrinterPicker(bonded, bytes) }
             }
         }
     }
 
     @SuppressLint("MissingPermission")
-    private fun showPrinterPicker(devices: List<BluetoothDevice>, escPosText: String) {
+    private fun showPrinterPicker(devices: List<BluetoothDevice>, bytes: ByteArray) {
         val names = devices.map { "${it.name ?: "Printer"} (${it.address})" }.toTypedArray()
         AlertDialog.Builder(this)
             .setTitle("Pilih Printer Bluetooth")
@@ -140,20 +151,20 @@ class MainActivity : AppCompatActivity() {
                     .edit()
                     .putString(prefMacKey, chosen.address)
                     .apply()
-                sendToPrinter(chosen, escPosText)
+                sendToPrinter(chosen, bytes)
             }
             .setNegativeButton("Batal", null)
             .show()
     }
 
     @SuppressLint("MissingPermission")
-    private fun sendToPrinter(device: BluetoothDevice, escPosText: String) {
+    private fun sendToPrinter(device: BluetoothDevice, bytes: ByteArray) {
         Thread {
             try {
                 val socket = device.createRfcommSocketToServiceRecord(sppUuid)
                 socket.connect()
                 socket.outputStream.use { out ->
-                    out.write(escPosText.toByteArray(Charsets.UTF_8))
+                    out.write(bytes)
                     out.flush()
                 }
                 socket.close()

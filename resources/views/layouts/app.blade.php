@@ -340,10 +340,12 @@
                 -webkit-backdrop-filter: none !important;
             }
             #app-sidebar {
-                display: none;
+                transform: translateX(-100%);
+                transition: transform 200ms ease-out;
+                will-change: transform;
             }
             #app-sidebar.sidebar-open {
-                display: flex;
+                transform: translateX(0);
             }
             #app-sidebar-backdrop {
                 display: none;

@@ -160,10 +160,67 @@ window.btPrinter = window.btPrinter || {
             await new Promise(r => setTimeout(r, 15));
         }
     },
+    async logoToEscPos(logoUrl, maxW = 224) {
+        if (!logoUrl) return new Uint8Array(0);
+        try {
+            const img = await new Promise((resolve, reject) => {
+                const i = new Image();
+                i.crossOrigin = 'anonymous';
+                i.onload = () => resolve(i);
+                i.onerror = reject;
+                i.src = logoUrl;
+            });
+            const scale = Math.min(1, maxW / img.width, 96 / img.height);
+            const w = Math.max(8, Math.floor((img.width * scale) / 8) * 8);
+            const h = Math.max(8, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const px = ctx.getImageData(0, 0, w, h).data;
+            const bytesPerRow = w / 8;
+            const header = [0x1B, 0x61, 0x01, 0x1D, 0x76, 0x30, 0x00, bytesPerRow & 0xFF, (bytesPerRow >> 8) & 0xFF, h & 0xFF, (h >> 8) & 0xFF];
+            const data = new Uint8Array(header.length + bytesPerRow * h);
+            data.set(header, 0);
+            for (let y = 0; y < h; y++) {
+                for (let xb = 0; xb < bytesPerRow; xb++) {
+                    let b = 0;
+                    for (let bit = 0; bit < 8; bit++) {
+                        const idx = (y * w + xb * 8 + bit) * 4;
+                        const lum = 0.299 * px[idx] + 0.587 * px[idx + 1] + 0.114 * px[idx + 2];
+                        if (lum < 145) b |= (0x80 >> bit);
+                    }
+                    data[header.length + y * bytesPerRow + xb] = b;
+                }
+            }
+            return data;
+        } catch (e) {
+            return new Uint8Array(0);
+        }
+    },
     async printReceipt(data) {
         const escPosText = this.buildEscPos(data);
+        const textBytes = new TextEncoder().encode(escPosText);
+        const logoBytes = await this.logoToEscPos(data.logoUrl, data.printerWidth === '80mm' ? 320 : 224);
+        const fullBytes = new Uint8Array(logoBytes.length + textBytes.length);
+        fullBytes.set(logoBytes, 0);
+        fullBytes.set(textBytes, logoBytes.length);
 
         // 1. Android WebView Native Bridge (Bluetooth Classic SPP / Semua Printer Thermal)
+        if (window.AndroidPrinter && typeof window.AndroidPrinter.printEscPosBase64 === 'function') {
+            try {
+                let bin = '';
+                for (let i = 0; i < fullBytes.length; i++) bin += String.fromCharCode(fullBytes[i]);
+                window.AndroidPrinter.printEscPosBase64(btoa(bin));
+                this.notify('success', 'Struk dikirim ke printer Bluetooth.');
+            } catch (err) {
+                this.notify('error', 'Gagal mencetak lewat Android Printer: ' + err.message);
+            }
+            return;
+        }
         if (window.AndroidPrinter && typeof window.AndroidPrinter.printEscPos === 'function') {
             try {
                 window.AndroidPrinter.printEscPos(escPosText);
@@ -181,8 +238,7 @@ window.btPrinter = window.btPrinter || {
         }
 
         try {
-            const encoder = new TextEncoder();
-            await this.writeBytes(encoder.encode(escPosText));
+            await this.writeBytes(fullBytes);
             this.notify('success', 'Struk berhasil dikirim ke printer Bluetooth.');
         } catch (err) {
             this.characteristic = null;
