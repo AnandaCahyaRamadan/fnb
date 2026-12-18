@@ -356,11 +356,13 @@
     <div class="flex min-h-screen" x-data="{ sidebarOpen: false }" x-on:livewire:navigated.window="sidebarOpen = false">
         <!-- Mobile backdrop -->
         <div id="app-sidebar-backdrop" onclick="window.__closeSidebar()"
-            class="fixed inset-0 z-30 bg-slate-900/25 backdrop-blur-xs lg:hidden"></div>
+            style="display: none; z-index: 35;"
+            class="fixed inset-0 bg-slate-900/25 backdrop-blur-xs lg:hidden"></div>
 
         <!-- Light Sidebar -->
         <aside id="app-sidebar"
-            class="fixed inset-y-0 left-0 z-40 flex w-72 sm:w-64 shrink-0 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+            style="z-index: 40;"
+            class="fixed inset-y-0 left-0 flex w-72 sm:w-64 shrink-0 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
             <div class="flex h-16 items-center justify-between gap-3 border-b border-slate-100 px-5">
                 <div class="flex items-center gap-3 min-w-0">
                     <img src="{{ asset('images/landing/icon.png') }}" alt="Raya POS" class="h-9 w-9 shrink-0 rounded-xl object-contain" />
@@ -427,7 +429,8 @@
         <div class="flex min-w-0 flex-1 flex-col">
             <!-- Top Header -->
             <header
-                class="sticky top-0 z-20 flex h-16 items-center justify-between gap-2 border-b border-slate-200 bg-white/90 px-3 sm:px-6 backdrop-blur-md">
+                style="z-index: 30;"
+                class="sticky top-0 flex h-16 items-center justify-between gap-2 border-b border-slate-200 bg-white/90 px-3 sm:px-6 backdrop-blur-md">
                 <div class="flex shrink-0 items-center gap-2 lg:min-w-0 lg:flex-1">
                     <button type="button" onclick="window.__openSidebar()"
                         style="color:#334155;"
@@ -1056,11 +1059,19 @@
     <script>
         window.__openSidebar = function () {
             document.getElementById('app-sidebar')?.classList.add('sidebar-open');
-            document.getElementById('app-sidebar-backdrop')?.classList.add('sidebar-open');
+            const bd = document.getElementById('app-sidebar-backdrop');
+            if (bd) {
+                bd.classList.add('sidebar-open');
+                bd.style.display = 'block';
+            }
         };
         window.__closeSidebar = function () {
             document.getElementById('app-sidebar')?.classList.remove('sidebar-open');
-            document.getElementById('app-sidebar-backdrop')?.classList.remove('sidebar-open');
+            const bd = document.getElementById('app-sidebar-backdrop');
+            if (bd) {
+                bd.classList.remove('sidebar-open');
+                bd.style.display = 'none';
+            }
         };
         document.addEventListener('livewire:navigated', window.__closeSidebar);
         window.initIndonesianDatePickers = function () {
