@@ -430,7 +430,7 @@
             <!-- Top Header -->
             <header
                 style="z-index: 30;"
-                class="sticky top-0 flex h-16 items-center justify-between gap-2 border-b border-slate-200 bg-white/90 px-3 sm:px-6 backdrop-blur-md">
+                class="sticky top-0 flex h-16 items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 sm:px-6">
                 <div class="flex shrink-0 items-center gap-2 lg:min-w-0 lg:flex-1">
                     <button type="button" onclick="window.__openSidebar()"
                         style="color:#334155;"
