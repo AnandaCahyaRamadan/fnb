@@ -64,7 +64,16 @@ window.btPrinter = window.btPrinter || {
 
         out += ESC + 'a\x00';
         (data.items || []).forEach(it => {
-            out += this.padLine(`${it.name} x${it.qty}`, this.fmtRp(it.total), width) + '\n';
+            const leftShort = this.ascii(`${it.name} x${it.qty}`);
+            const rightTotal = this.fmtRp(it.total);
+            if (leftShort.length + rightTotal.length + 1 <= width) {
+                out += this.padLine(leftShort, rightTotal, width) + '\n';
+            } else {
+                const qty = Math.max(1, Number(it.qty || 1));
+                const unitPrice = Math.round(Number(it.total || 0) / qty);
+                out += this.ascii(it.name) + '\n';
+                out += this.padLine(`  ${qty} x ${this.fmtRp(unitPrice)}`, rightTotal, width) + '\n';
+            }
         });
         out += sep + '\n';
         out += this.padLine('Subtotal', this.fmtRp(data.subtotal), width) + '\n';
