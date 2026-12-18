@@ -90,8 +90,12 @@ window.btPrinter = window.btPrinter || {
         return out;
     },
     async connect() {
+        if (!window.isSecureContext) {
+            this.notify('error', 'Bluetooth diblokir karena akses masih HTTP. Gunakan HTTPS atau APK WebView Raya POS.');
+            return false;
+        }
         if (!navigator.bluetooth) {
-            this.notify('error', 'Browser ini tidak mendukung Web Bluetooth. Gunakan APK WebView Raya POS atau Google Chrome.');
+            this.notify('error', 'Browser ini tidak mendukung Web Bluetooth. Gunakan Google Chrome / Edge atau APK WebView Raya POS.');
             return false;
         }
         try {
