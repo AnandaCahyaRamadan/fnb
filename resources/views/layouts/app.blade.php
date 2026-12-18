@@ -335,11 +335,15 @@
         }
 
         @media (max-width: 1023px) {
+            *, *::before, *::after {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
             #app-sidebar {
-                transform: translateX(-100%);
+                display: none;
             }
             #app-sidebar.sidebar-open {
-                transform: translateX(0);
+                display: flex;
             }
             #app-sidebar-backdrop {
                 display: none;
@@ -362,7 +366,7 @@
         <!-- Light Sidebar -->
         <aside id="app-sidebar"
             style="z-index: 40;"
-            class="fixed inset-y-0 left-0 flex w-72 sm:w-64 shrink-0 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+            class="fixed inset-y-0 left-0 flex w-72 sm:w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:sticky lg:top-0 lg:h-screen">
             <div class="flex h-16 items-center justify-between gap-3 border-b border-slate-100 px-5">
                 <div class="flex items-center gap-3 min-w-0">
                     <img src="{{ asset('images/landing/icon.png') }}" alt="Raya POS" class="h-9 w-9 shrink-0 rounded-xl object-contain" />
@@ -1095,8 +1099,8 @@
             function registerHooks() {
                 if (!window.Livewire || !Livewire.hook || window.__lwHooksRegistered) return;
                 window.__lwHooksRegistered = true;
-                Livewire.hook('morph.updated', function () {
-                    setTimeout(window.initIndonesianDatePickers, 60);
+                Livewire.hook('commit', ({ succeed }) => {
+                    succeed(() => setTimeout(window.initIndonesianDatePickers, 80));
                 });
                 Livewire.hook('request', function ({ fail }) {
                     fail(function ({ status, content, preventDefault }) {
