@@ -1026,20 +1026,6 @@
                 });
             }
 
-            function initDatePickers() {
-                if (!window.flatpickr) return;
-                document.querySelectorAll('main input[type="date"]').forEach((el) => {
-                    if (el.dataset.fpInit === '1') return;
-                    el.dataset.fpInit = '1';
-                    window.flatpickr(el, {
-                        dateFormat: 'Y-m-d',
-                        altInput: true,
-                        altFormat: 'd M Y',
-                        allowInput: true,
-                    });
-                });
-            }
-
             let dtTimer = null;
 
             function scheduleDataTableInit() {
@@ -1047,7 +1033,6 @@
                 dtTimer = setTimeout(() => {
                     initDataTables();
                     initEmptyListStates();
-                    initDatePickers();
                 }, 150);
             }
 
@@ -1080,7 +1065,8 @@
             const inputs = document.querySelectorAll('input[type="date"]:not(.flatpickr-input)');
             if (!inputs.length) return;
             inputs.forEach(function (el) {
-                el.setAttribute('type', 'text');
+                if (el.dataset.fpInit === '1') return;
+                el.dataset.fpInit = '1';
                 flatpickr(el, {
                     locale: 'id',
                     dateFormat: 'Y-m-d',
