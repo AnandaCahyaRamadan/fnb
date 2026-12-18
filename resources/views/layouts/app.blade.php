@@ -176,7 +176,8 @@
                         'route' => 'payrolls',
                         'label' => 'Gaji & Kasbon',
                         'permissions' => ['accounting.manage', 'settings.manage'],
-                        'icon' => 'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z',
+                        'icon' =>
+                            'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z',
                     ],
                     [
                         'route' => 'settings',
@@ -232,11 +233,26 @@
             font-weight: 600 !important;
             max-width: 22rem !important;
         }
-        .notyf__toast--success { background: #059669 !important; color: #ffffff !important; }
-        .notyf__toast--error { background: #dc2626 !important; color: #ffffff !important; }
-        .notyf__ripple { display: none !important; }
+
+        .notyf__toast--success {
+            background: #059669 !important;
+            color: #ffffff !important;
+        }
+
+        .notyf__toast--error {
+            background: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
+        .notyf__ripple {
+            display: none !important;
+        }
+
         .notyf__dismiss,
-        .notyf__dismiss-btn { background: transparent !important; color: rgba(255, 255, 255, 0.85) !important; }
+        .notyf__dismiss-btn {
+            background: transparent !important;
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
     </style>
     <style>
         main .grid {
@@ -338,12 +354,15 @@
             #app-sidebar {
                 transform: translateX(-100%);
             }
+
             #app-sidebar.sidebar-open {
                 transform: translateX(0);
             }
+
             #app-sidebar-backdrop {
                 display: none;
             }
+
             #app-sidebar-backdrop.sidebar-open {
                 display: block;
             }
@@ -353,19 +372,18 @@
 </head>
 
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
-    <div class="flex min-h-screen" x-data="{ sidebarOpen: false }" x-on:livewire:navigated.window="sidebarOpen = false">
+    <div class="flex min-h-screen">
         <!-- Mobile backdrop -->
-        <div id="app-sidebar-backdrop" onclick="window.__closeSidebar()"
-            style="display: none; z-index: 35;"
+        <div id="app-sidebar-backdrop" onclick="window.__closeSidebar()" style="display: none; z-index: 35;"
             class="fixed inset-0 bg-slate-900/25 backdrop-blur-xs lg:hidden"></div>
 
         <!-- Light Sidebar -->
-        <aside id="app-sidebar"
-            style="z-index: 40;"
+        <aside id="app-sidebar" style="z-index: 40;"
             class="fixed inset-y-0 left-0 flex w-72 sm:w-64 shrink-0 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
             <div class="flex h-16 items-center justify-between gap-3 border-b border-slate-100 px-5">
                 <div class="flex items-center gap-3 min-w-0">
-                    <img src="{{ asset('images/landing/icon.png') }}" alt="Raya POS" class="h-9 w-9 shrink-0 rounded-xl object-contain" />
+                    <img src="{{ asset('images/landing/icon.png') }}" alt="Raya POS"
+                        class="h-9 w-9 shrink-0 rounded-xl object-contain" />
                     <div class="min-w-0">
                         <div class="truncate text-base font-extrabold tracking-tight text-slate-900">Raya POS</div>
                         <div class="truncate text-[11px] font-medium text-slate-500">F&amp;B Multi-Branch SaaS</div>
@@ -392,7 +410,7 @@
                                     $isActive = $item['active'] ?? request()->routeIs($item['route'] ?? '');
                                     $href = $item['url'] ?? route($item['route']);
                                 @endphp
-                                <a href="{{ $href }}" wire:navigate onclick="window.__closeSidebar()"
+                                <a href="{{ $href }}" onclick="window.__closeSidebar()"
                                     style="{{ $isActive ? 'color:#1d4ed8;' : 'color:#475569;' }}"
                                     class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors {{ $isActive ? 'bg-blue-100/80 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
                                     <svg class="h-4.5 w-4.5 shrink-0 {{ $isActive ? 'text-blue-700' : 'text-slate-400' }}"
@@ -428,33 +446,33 @@
         <!-- Main Workspace -->
         <div class="flex min-w-0 flex-1 flex-col">
             <!-- Top Header -->
-            <header
-                style="z-index: 30;"
+            <header style="z-index: 30;"
                 class="sticky top-0 flex h-16 items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 sm:px-6">
                 <div class="flex shrink-0 items-center gap-2 lg:min-w-0 lg:flex-1">
-                    <button type="button" onclick="window.__openSidebar()"
-                        style="color:#334155;"
+                    <button type="button" onclick="window.__openSidebar()" style="color:#334155;"
                         class="shrink-0 rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
                         aria-label="Buka Menu">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
-                    <h1 class="hidden sm:block truncate text-base sm:text-lg font-bold text-slate-900">{{ $title ?? 'Dashboard' }}</h1>
+                    <h1 class="hidden sm:block truncate text-base sm:text-lg font-bold text-slate-900">
+                        {{ $title ?? 'Dashboard' }}</h1>
                 </div>
 
                 <div class="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:gap-2 lg:flex-initial">
                     <livewire:components.tenant-branch-switcher />
                     <form id="logout-form-header" method="POST" action="{{ route('logout') }}" class="shrink-0">
-                    @csrf
-                    <button type="button" onclick="confirmLogout()"
-                        class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 transition">
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                        </svg>
-                        <span class="hidden sm:inline">Keluar</span>
-                    </button>
+                        @csrf
+                        <button type="button" onclick="confirmLogout()"
+                            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 transition">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                            </svg>
+                            <span class="hidden sm:inline">Keluar</span>
+                        </button>
                     </form>
                 </div>
             </header>
@@ -667,7 +685,9 @@
         document.addEventListener('DOMContentLoaded', upgradeWireConfirm);
         document.addEventListener('livewire:navigated', upgradeWireConfirm);
         if (window.Livewire) {
-            Livewire.hook('commit', ({ succeed }) => succeed(() => setTimeout(upgradeWireConfirm, 50)));
+            Livewire.hook('commit', ({
+                succeed
+            }) => succeed(() => setTimeout(upgradeWireConfirm, 50)));
         }
 
         if (!window.__swalConfirmBound) {
@@ -913,8 +933,10 @@
                 });
 
                 document.querySelectorAll('main [data-datatable-list]').forEach((container) => {
-                    const items = Array.from(container.children).filter((el) => !el.classList.contains('dt-list-empty'));
-                    if (container.dataset.dtListInit === '1' && container.previousElementSibling?.classList.contains('dt-toolbar')) return;
+                    const items = Array.from(container.children).filter((el) => !el.classList.contains(
+                        'dt-list-empty'));
+                    if (container.dataset.dtListInit === '1' && container.previousElementSibling?.classList
+                        .contains('dt-toolbar')) return;
                     container.dataset.dtListInit = '1';
 
                     let searchTerm = '';
@@ -922,7 +944,8 @@
                     let currentPage = 1;
 
                     const toolbar = document.createElement('div');
-                    toolbar.className = 'dt-toolbar mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2';
+                    toolbar.className =
+                        'dt-toolbar mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2';
                     toolbar.innerHTML = `
                         <div class="relative flex-1 min-w-[160px] max-w-xs">
                             <input type="search" placeholder="Cari data..." class="dt-search w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none">
@@ -940,7 +963,8 @@
                     container.parentNode.insertBefore(toolbar, container);
 
                     const footer = document.createElement('div');
-                    footer.className = 'mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500';
+                    footer.className =
+                        'mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500';
                     footer.innerHTML = `
                         <div class="dt-info"></div>
                         <div class="flex items-center gap-1 shrink-0">
@@ -968,14 +992,17 @@
                         if (oldEmpty) oldEmpty.remove();
                         if (total === 0) {
                             const empty = document.createElement('div');
-                            empty.className = 'dt-list-empty rounded-xl border border-dashed border-slate-200 py-6 text-center text-xs font-medium text-slate-400';
-                            empty.textContent = q ? 'Tidak ada data yang cocok dengan pencarian.' : 'Belum ada data yang tersedia.';
+                            empty.className =
+                                'dt-list-empty rounded-xl border border-dashed border-slate-200 py-6 text-center text-xs font-medium text-slate-400';
+                            empty.textContent = q ? 'Tidak ada data yang cocok dengan pencarian.' :
+                                'Belum ada data yang tersedia.';
                             container.appendChild(empty);
                         }
 
                         const showStart = total === 0 ? 0 : start + 1;
                         const showEnd = Math.min(end, total);
-                        footer.querySelector('.dt-info').textContent = `Menampilkan ${showStart}–${showEnd} dari ${total} data`;
+                        footer.querySelector('.dt-info').textContent =
+                            `Menampilkan ${showStart}–${showEnd} dari ${total} data`;
                         footer.querySelector('.dt-page').textContent = `${currentPage} / ${totalPages}`;
                         footer.querySelector('.dt-prev').disabled = currentPage <= 1;
                         footer.querySelector('.dt-next').disabled = currentPage >= totalPages;
@@ -992,10 +1019,14 @@
                         renderList();
                     });
                     footer.querySelector('.dt-prev').addEventListener('click', () => {
-                        if (currentPage > 1) { currentPage--; renderList(); }
+                        if (currentPage > 1) {
+                            currentPage--;
+                            renderList();
+                        }
                     });
                     footer.querySelector('.dt-next').addEventListener('click', () => {
-                        currentPage++; renderList();
+                        currentPage++;
+                        renderList();
                     });
 
                     renderList();
@@ -1057,7 +1088,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
     <script>
-        window.__openSidebar = function () {
+        window.__openSidebar = function() {
             document.getElementById('app-sidebar')?.classList.add('sidebar-open');
             const bd = document.getElementById('app-sidebar-backdrop');
             if (bd) {
@@ -1065,7 +1096,7 @@
                 bd.style.display = 'block';
             }
         };
-        window.__closeSidebar = function () {
+        window.__closeSidebar = function() {
             document.getElementById('app-sidebar')?.classList.remove('sidebar-open');
             const bd = document.getElementById('app-sidebar-backdrop');
             if (bd) {
@@ -1074,11 +1105,11 @@
             }
         };
         document.addEventListener('livewire:navigated', window.__closeSidebar);
-        window.initIndonesianDatePickers = function () {
+        window.initIndonesianDatePickers = function() {
             if (typeof flatpickr === 'undefined') return;
             const inputs = document.querySelectorAll('input[type="date"]:not(.flatpickr-input)');
             if (!inputs.length) return;
-            inputs.forEach(function (el) {
+            inputs.forEach(function(el) {
                 el.setAttribute('type', 'text');
                 flatpickr(el, {
                     locale: 'id',
@@ -1086,37 +1117,53 @@
                     altInput: true,
                     altFormat: 'd F Y',
                     allowInput: true,
-                    onChange: function (selectedDates, dateStr) {
+                    onChange: function(selectedDates, dateStr) {
                         el.value = dateStr;
-                        el.dispatchEvent(new Event('input', { bubbles: true }));
-                        el.dispatchEvent(new Event('change', { bubbles: true }));
+                        el.dispatchEvent(new Event('input', {
+                            bubbles: true
+                        }));
+                        el.dispatchEvent(new Event('change', {
+                            bubbles: true
+                        }));
                     }
                 });
             });
         };
         document.addEventListener('DOMContentLoaded', window.initIndonesianDatePickers);
-        document.addEventListener('livewire:navigated', function () {
+        document.addEventListener('livewire:navigated', function() {
             setTimeout(window.initIndonesianDatePickers, 50);
         });
-        (function () {
+        (function() {
             function registerHooks() {
                 if (!window.Livewire || !Livewire.hook || window.__lwHooksRegistered) return;
                 window.__lwHooksRegistered = true;
-                Livewire.hook('morph.updated', function () {
+                Livewire.hook('morph.updated', function() {
                     setTimeout(window.initIndonesianDatePickers, 60);
                 });
-                Livewire.hook('request', function ({ fail }) {
-                    fail(function ({ status, content, preventDefault }) {
+                Livewire.hook('request', function({
+                    fail
+                }) {
+                    fail(function({
+                        status,
+                        content,
+                        preventDefault
+                    }) {
                         if (status === 422) {
                             try {
                                 const data = JSON.parse(content);
                                 if (data && data.message) {
                                     preventDefault();
                                     if (window.Toast) {
-                                        window.Toast.fire({ icon: 'error', title: data.message });
+                                        window.Toast.fire({
+                                            icon: 'error',
+                                            title: data.message
+                                        });
                                     } else {
                                         window.dispatchEvent(new CustomEvent('toast', {
-                                            detail: { icon: 'error', message: data.message }
+                                            detail: {
+                                                icon: 'error',
+                                                message: data.message
+                                            }
                                         }));
                                     }
                                 }
