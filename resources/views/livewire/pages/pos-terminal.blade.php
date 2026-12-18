@@ -1,4 +1,5 @@
 <div class="grid gap-6 lg:grid-cols-12">
+    @include('components.bluetooth-printer-script')
     <!-- Left: Menu Grid -->
     <div class="space-y-4 lg:col-span-7 xl:col-span-8">
         <div class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4">
@@ -430,9 +431,28 @@
                     </div>
                 @endif
 
-                <div class="mt-5 flex gap-2 print:hidden">
-                    <button type="button" onclick="window.printReceipt()" class="flex-1 rounded-xl border border-slate-300 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Cetak Struk</button>
-                    <button type="button" wire:click="closeReceipt" class="flex-1 rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Order Baru</button>
+                <div class="mt-5 flex flex-wrap gap-2 print:hidden">
+                    <button type="button"
+                            onclick="window.btPrinter.printReceipt({
+                                printerWidth: @js($completedOrder->branch?->setting('receipt_printer_width', '58mm') ?? '58mm'),
+                                title: @js(($completedOrder->tenant?->name ?? '') . ' - ' . ($completedOrder->branch?->name ?? '')),
+                                address: @js($completedOrder->branch?->address ?? ''),
+                                meta: @js($completedOrder->order_number . ' • ' . ($completedOrder->ordered_at?->translatedFormat('d F Y H:i') ?? '')),
+                                cashierLine: @js('Kasir: ' . ($completedOrder->cashier?->name ?? '-') . ' • Pelanggan: ' . ($completedOrder->customer?->name ?? $completedOrder->guest_name ?? 'Walk-in Guest')),
+                                tableName: @js($completedOrder->diningTable?->name ?? ''),
+                                items: @js($completedOrder->items->map(fn($i) => ['name' => $i->product_name, 'qty' => $i->quantity, 'total' => $i->subtotal])->values()),
+                                subtotal: {{ (float) $completedOrder->subtotal }},
+                                discount: {{ (float) $completedOrder->discount }},
+                                tax: {{ (float) $completedOrder->tax }},
+                                total: {{ (float) $completedOrder->total }},
+                                payments: @js($completedOrder->payments->map(fn($p) => ['method' => $p->payment_method, 'amount' => $p->amount])->values()),
+                                wifiPassword: @js($wifiPassword ?? ''),
+                                footer: @js($receiptFooter ?? '')
+                            })"
+                            class="flex-1 rounded-xl border border-slate-300 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                        Cetak Bluetooth
+                    </button>
+                    <button type="button" wire:click="closeReceipt" class="w-full sm:w-auto sm:flex-1 rounded-xl bg-blue-700 py-2.5 px-4 text-xs font-bold text-white hover:bg-blue-800">Order Baru</button>
                 </div>
             </div>
         </div>

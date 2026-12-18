@@ -1,4 +1,5 @@
 <div class="space-y-5">
+    @include('components.bluetooth-printer-script')
     @if($errorMessage)
         <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">{{ $errorMessage }}</div>
     @endif
@@ -128,11 +129,28 @@
                 </div>
                 </div>
 
-                <div class="mt-4 flex gap-2">
-                    <button type="button" onclick="const el = document.getElementById('order-history-print-receipt'); const w = window.open('', '_blank', 'width=420,height=640'); w.document.write('<!DOCTYPE html><html><head><meta charset=\'utf-8\'><title>Struk Order</title><style>body{font-family:sans-serif;padding:16px;font-size:12px;color:#0f172a;max-width:300px;margin:0 auto}.text-center{text-align:center}.flex{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.border-t{border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:8px}.font-bold,.font-extrabold{font-weight:700}.text-xs{font-size:11px;color:#64748b}img{max-height:36px;max-width:120px;width:auto;margin:0 auto 6px;display:block}</style></head><body>' + el.innerHTML + '</body></html>'); w.document.close(); w.focus(); setTimeout(() => { w.print(); w.close(); }, 250);" class="flex-1 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
-                        🖨️ Cetak Struk
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <button type="button"
+                            onclick="window.btPrinter.printReceipt({
+                                printerWidth: @js($selectedOrder->branch?->setting('receipt_printer_width', '58mm') ?? '58mm'),
+                                title: @js(($selectedOrder->tenant?->name ?? '') . ' - ' . ($selectedOrder->branch?->name ?? '')),
+                                address: @js($selectedOrder->branch?->address ?? ''),
+                                meta: @js($selectedOrder->order_number . ' • ' . ($selectedOrder->ordered_at?->translatedFormat('d F Y H:i') ?? '')),
+                                cashierLine: @js('Kasir: ' . ($selectedOrder->cashier?->name ?? 'System') . ' • Pelanggan: ' . ($selectedOrder->customer?->name ?? $selectedOrder->guest_name ?? 'Walk-in Guest')),
+                                tableName: @js($selectedOrder->diningTable?->name ?? ''),
+                                items: @js($selectedOrder->items->map(fn($i) => ['name' => $i->product_name, 'qty' => $i->quantity, 'total' => $i->subtotal])->values()),
+                                subtotal: {{ (float) $selectedOrder->subtotal }},
+                                discount: {{ (float) $selectedOrder->discount }},
+                                tax: {{ (float) $selectedOrder->tax }},
+                                total: {{ (float) $selectedOrder->total }},
+                                payments: @js($selectedOrder->payments->map(fn($p) => ['method' => $p->payment_method, 'amount' => $p->amount])->values()),
+                                wifiPassword: @js($selectedOrder->branch?->setting('wifi_password', '') ?? ''),
+                                footer: @js($selectedOrder->branch?->setting('receipt_footer', '') ?? '')
+                            })"
+                            class="flex-1 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                        Cetak Bluetooth
                     </button>
-                    <button type="button" wire:click="$set('selectedOrderId', null)" class="flex-1 rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">
+                    <button type="button" wire:click="$set('selectedOrderId', null)" class="w-full sm:w-auto sm:flex-1 rounded-xl bg-blue-700 py-2.5 px-4 text-xs font-bold text-white hover:bg-blue-800">
                         Tutup
                     </button>
                 </div>
@@ -142,12 +160,16 @@
                     <div class="text-center">
                         @php $receiptLogo = $selectedOrder->branch?->setting('receipt_logo_path'); @endphp
                         <img src="{{ $receiptLogo ? asset('storage/' . $receiptLogo) : asset('images/landing/logo.png') }}" alt="Logo" />
+                        <div class="font-extrabold" style="font-size:15px;margin-bottom:2px;">Pembayaran Berhasil</div>
                         <div class="font-extrabold" style="font-size:14px;">{{ $selectedOrder->tenant?->name }} — {{ $selectedOrder->branch?->name }}</div>
                         @if($selectedOrder->branch?->address)
                             <div class="text-xs">{{ $selectedOrder->branch->address }}</div>
                         @endif
                         <div class="text-xs" style="margin-top:4px;">{{ $selectedOrder->order_number }} • {{ $selectedOrder->ordered_at?->translatedFormat('d F Y H:i') }}</div>
                         <div class="text-xs">Kasir: {{ $selectedOrder->cashier?->name ?? 'System' }} • Pelanggan: {{ $selectedOrder->customer?->name ?? $selectedOrder->guest_name ?? 'Walk-in Guest' }}</div>
+                        @if($selectedOrder->diningTable)
+                            <div class="text-xs">Meja: {{ $selectedOrder->diningTable->name }}</div>
+                        @endif
                     </div>
                     <div class="border-t">
                         @foreach($selectedOrder->items as $item)
@@ -165,6 +187,13 @@
                         <div class="flex"><span>Pajak</span><span>Rp {{ number_format($selectedOrder->tax, 0, ',', '.') }}</span></div>
                         <div class="flex font-extrabold" style="margin-top:4px;font-size:13px;"><span>Total Dibayar</span><span>Rp {{ number_format($selectedOrder->total, 0, ',', '.') }}</span></div>
                     </div>
+                    @if($selectedOrder->payments->isNotEmpty())
+                        <div class="border-t">
+                            @foreach($selectedOrder->payments as $p)
+                                <div class="flex"><span style="text-transform:uppercase;">{{ $p->payment_method }}</span><span class="font-bold">Rp {{ number_format($p->amount, 0, ',', '.') }}</span></div>
+                            @endforeach
+                        </div>
+                    @endif
                     @php
                         $wifiPass = $selectedOrder->branch?->setting('wifi_password');
                         $receiptFooter = $selectedOrder->branch?->setting('receipt_footer');
