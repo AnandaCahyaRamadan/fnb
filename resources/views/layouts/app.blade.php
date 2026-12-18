@@ -338,7 +338,7 @@
 </head>
 
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
-    <div class="flex min-h-screen" x-data="{ sidebarOpen: false }" @livewire:navigated.window="sidebarOpen = false">
+    <div class="flex min-h-screen" x-data="{ sidebarOpen: false }" x-on:livewire:navigated.window="sidebarOpen = false">
         <!-- Mobile backdrop -->
         <div x-show="sidebarOpen" x-transition.opacity @click="sidebarOpen = false"
             class="fixed inset-0 z-30 bg-slate-900/25 backdrop-blur-xs lg:hidden" style="display: none;"></div>
