@@ -340,11 +340,11 @@
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
     <div class="flex min-h-screen" x-data="{ sidebarOpen: false }" x-on:livewire:navigated.window="sidebarOpen = false">
         <!-- Mobile backdrop -->
-        <div x-show="sidebarOpen" x-transition.opacity @click="sidebarOpen = false"
+        <div x-show="sidebarOpen" x-transition.opacity @click="sidebarOpen = false" onclick="window.__closeSidebar && window.__closeSidebar()"
             class="fixed inset-0 z-30 bg-slate-900/25 backdrop-blur-xs lg:hidden" style="display: none;"></div>
 
         <!-- Light Sidebar -->
-        <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+        <aside id="app-sidebar" :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
             class="fixed inset-y-0 left-0 z-40 flex w-72 sm:w-64 shrink-0 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
             <div class="flex h-16 items-center justify-between gap-3 border-b border-slate-100 px-5">
                 <div class="flex items-center gap-3 min-w-0">
@@ -354,7 +354,7 @@
                         <div class="truncate text-[11px] font-medium text-slate-500">F&amp;B Multi-Branch SaaS</div>
                     </div>
                 </div>
-                <button type="button" @click="sidebarOpen = false"
+                <button type="button" @click="sidebarOpen = false" onclick="window.__closeSidebar && window.__closeSidebar()"
                     class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 lg:hidden"
                     aria-label="Tutup Menu">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1035,12 +1035,22 @@
             }
         })();
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
     <script>
+        window.__closeSidebar = function () {
+            const root = document.querySelector('[x-data*="sidebarOpen"]');
+            if (root && root.__x && root.__x.$data) {
+                root.__x.$data.sidebarOpen = false;
+            } else if (window.Alpine && root) {
+                try { Alpine.$data(root).sidebarOpen = false; } catch (e) {}
+            }
+        };
         window.initIndonesianDatePickers = function () {
             if (typeof flatpickr === 'undefined') return;
-            document.querySelectorAll('input[type="date"]:not(.flatpickr-input)').forEach(function (el) {
+            const inputs = document.querySelectorAll('input[type="date"]:not(.flatpickr-input)');
+            if (!inputs.length) return;
+            inputs.forEach(function (el) {
                 el.setAttribute('type', 'text');
                 flatpickr(el, {
                     locale: 'id',
@@ -1048,7 +1058,7 @@
                     altInput: true,
                     altFormat: 'd F Y',
                     allowInput: true,
-                    onChange: function (selectedDates, dateStr, instance) {
+                    onChange: function (selectedDates, dateStr) {
                         el.value = dateStr;
                         el.dispatchEvent(new Event('input', { bubbles: true }));
                         el.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1057,14 +1067,16 @@
             });
         };
         document.addEventListener('DOMContentLoaded', window.initIndonesianDatePickers);
-        document.addEventListener('livewire:navigated', window.initIndonesianDatePickers);
-        new MutationObserver(function () {
-            window.initIndonesianDatePickers();
-        }).observe(document.body, { childList: true, subtree: true });
+        document.addEventListener('livewire:navigated', function () {
+            setTimeout(window.initIndonesianDatePickers, 50);
+        });
         (function () {
-            function registerLivewireDuplicateHandler() {
-                if (!window.Livewire || !Livewire.hook || window.__lwDupHookRegistered) return;
-                window.__lwDupHookRegistered = true;
+            function registerHooks() {
+                if (!window.Livewire || !Livewire.hook || window.__lwHooksRegistered) return;
+                window.__lwHooksRegistered = true;
+                Livewire.hook('morph.updated', function () {
+                    setTimeout(window.initIndonesianDatePickers, 60);
+                });
                 Livewire.hook('request', function ({ fail }) {
                     fail(function ({ status, content, preventDefault }) {
                         if (status === 422) {
@@ -1085,8 +1097,8 @@
                     });
                 });
             }
-            registerLivewireDuplicateHandler();
-            document.addEventListener('livewire:init', registerLivewireDuplicateHandler);
+            registerHooks();
+            document.addEventListener('livewire:init', registerHooks);
         })();
     </script>
 </body>
