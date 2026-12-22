@@ -58,6 +58,21 @@ class SettingsManager extends Component
 
     public ?int $staffBranchId = null;
 
+    // Edit staff modal
+    public ?int $editingUserRoleId = null;
+
+    public string $editStaffName = '';
+
+    public string $editStaffEmail = '';
+
+    public string $editStaffPhone = '';
+
+    public string $editStaffPassword = '';
+
+    public ?int $editStaffRoleId = null;
+
+    public ?int $editStaffBranchId = null;
+
     public bool $showCreateRoleModal = false;
 
     public string $newRoleName = '';
@@ -197,6 +212,95 @@ class SettingsManager extends Component
         } catch (\Throwable $e) {
             $this->dispatch('toast', icon: 'error', message: 'Cabang tidak dapat dihapus karena sudah memiliki data transaksi/stok.');
         }
+    }
+
+    public function editStaff(int $userRoleId, TenantContextService $ctx): void
+    {
+        $this->errorMessage = null;
+        $tenantId = $ctx->tenantId();
+        if (! $tenantId) {
+            return;
+        }
+
+        $userRole = UserRole::query()
+            ->with('user')
+            ->where('tenant_id', $tenantId)
+            ->findOrFail($userRoleId);
+
+        $this->editingUserRoleId = $userRole->id;
+        $this->editStaffName = $userRole->user->name;
+        $this->editStaffEmail = $userRole->user->email;
+        $this->editStaffPhone = $userRole->user->phone ?? '';
+        $this->editStaffPassword = '';
+        $this->editStaffRoleId = $userRole->role_id;
+        $this->editStaffBranchId = $userRole->branch_id;
+    }
+
+    public function cancelEditStaff(): void
+    {
+        $this->errorMessage = null;
+        $this->editingUserRoleId = null;
+        $this->editStaffName = '';
+        $this->editStaffEmail = '';
+        $this->editStaffPhone = '';
+        $this->editStaffPassword = '';
+        $this->editStaffRoleId = null;
+        $this->editStaffBranchId = null;
+    }
+
+    public function updateStaff(TenantContextService $ctx): void
+    {
+        $this->errorMessage = null;
+        $tenant = $ctx->tenant();
+        if (! $tenant || ! $this->editingUserRoleId) {
+            return;
+        }
+
+        $userRole = UserRole::query()
+            ->with(['user', 'role'])
+            ->where('tenant_id', $tenant->id)
+            ->findOrFail($this->editingUserRoleId);
+
+        $this->validate([
+            'editStaffName' => ['required', 'string', 'max:140'],
+            'editStaffEmail' => ['required', 'email', 'max:140', 'unique:users,email,' . $userRole->user_id],
+            'editStaffPhone' => ['nullable', 'string', 'max:30'],
+            'editStaffRoleId' => ['required', 'exists:roles,id'],
+            'editStaffPassword' => ['nullable', 'string', 'min:6'],
+        ]);
+
+        $role = Role::query()->where('tenant_id', $tenant->id)->findOrFail($this->editStaffRoleId);
+        if ($userRole->user_id === $ctx->user()?->id && $userRole->role?->name === 'Owner' && $role->name !== 'Owner') {
+            $this->errorMessage = 'Anda tidak dapat mengubah role Owner dari akun sendiri.';
+
+            return;
+        }
+
+        if ($this->editStaffBranchId) {
+            Branch::query()->where('tenant_id', $tenant->id)->findOrFail($this->editStaffBranchId);
+        }
+
+        DB::transaction(function () use ($userRole, $role): void {
+            $userData = [
+                'name' => $this->editStaffName,
+                'email' => $this->editStaffEmail,
+                'phone' => $this->editStaffPhone ?: null,
+            ];
+            if (filled($this->editStaffPassword)) {
+                $userData['password'] = $this->editStaffPassword;
+            }
+            $userRole->user->update($userData);
+
+            $userRole->update([
+                'role_id' => $role->id,
+                'branch_id' => $this->editStaffBranchId ?: null,
+            ]);
+        });
+
+        $ctx->clearPermissionCache();
+        $this->cancelEditStaff();
+        session()->flash('status', 'Data staf berhasil diperbarui.');
+        $this->dispatch('toast', type: 'success', message: 'Data staf berhasil diperbarui.');
     }
 
     public function addStaff(TenantContextService $ctx): void
@@ -339,14 +443,35 @@ class SettingsManager extends Component
 
         $userRole = UserRole::query()->with('role')->where('tenant_id', $tenantId)->findOrFail($userRoleId);
         if ($userRole->user_id === $ctx->user()?->id && $userRole->role?->name === 'Owner') {
-            $this->errorMessage = 'Anda tidak dapat mencabut role Owner dari akun sendiri.';
+            $this->errorMessage = 'Anda tidak dapat menghapus role Owner dari akun sendiri.';
 
             return;
         }
 
-        $userRole->delete();
+        $userId = $userRole->user_id;
+        DB::transaction(function () use ($userRole, $tenantId, $userId): void {
+            $userRole->delete();
+
+            $hasOtherRole = UserRole::query()
+                ->where('tenant_id', $tenantId)
+                ->where('user_id', $userId)
+                ->exists();
+
+            if (! $hasOtherRole) {
+                TenantUser::query()
+                    ->where('tenant_id', $tenantId)
+                    ->where('user_id', $userId)
+                    ->delete();
+            }
+        });
+
+        if ($this->editingUserRoleId === $userRoleId) {
+            $this->cancelEditStaff();
+        }
+
         $ctx->clearPermissionCache();
-        session()->flash('status', 'Penugasan role staf berhasil dicabut.');
+        session()->flash('status', 'Staf berhasil dihapus dari tenant.');
+        $this->dispatch('toast', type: 'success', message: 'Staf berhasil dihapus dari tenant.');
     }
 
     public function toggleRolePermission(int $roleId, int $permissionId, TenantContextService $ctx): void

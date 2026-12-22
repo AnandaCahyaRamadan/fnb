@@ -1,4 +1,39 @@
 <div class="space-y-6">
+    <!-- Ringkasan Absensi -->
+    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="rounded-2xl border border-emerald-200/80 bg-emerald-50/70 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-700">Hadir</div>
+            <div class="mt-1 text-2xl font-extrabold text-emerald-900">{{ $recapSummary['hadir'] }}</div>
+            <div class="mt-0.5 text-[11px] text-emerald-700/80">{{ $recapSummary['tepat_waktu'] }} tepat waktu</div>
+        </div>
+        <div class="rounded-2xl border border-amber-200/80 bg-amber-50/70 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wide text-amber-700">Terlambat</div>
+            <div class="mt-1 text-2xl font-extrabold text-amber-900">{{ $recapSummary['terlambat'] }}</div>
+            <div class="mt-0.5 text-[11px] text-amber-700/80">Melewati jam mulai shift</div>
+        </div>
+        <div class="rounded-2xl border border-sky-200/80 bg-sky-50/70 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wide text-sky-700">Izin / Sakit / Cuti</div>
+            <div class="mt-1 text-2xl font-extrabold text-sky-900">{{ $recapSummary['izin_sakit_cuti'] }}</div>
+            <div class="mt-0.5 text-[11px] text-sky-700/80">Izin {{ $recapSummary['izin'] }} · Sakit {{ $recapSummary['sakit'] }} · Cuti {{ $recapSummary['cuti'] }}</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            @if(!is_null($recapSummary['belum_absen']))
+                <div class="text-[11px] font-bold uppercase tracking-wide text-rose-600">Belum Absen</div>
+                <div class="mt-1 text-2xl font-extrabold text-slate-900">{{ $recapSummary['belum_absen'] }}</div>
+                <div class="mt-0.5 text-[11px] text-slate-500">
+                    {{ $recapSummary['is_owner'] ? 'Dari ' . $recapSummary['total_staff'] . ' pegawai cabang' : ($recapSummary['belum_absen'] === 0 ? 'Anda sudah tercatat hari ini' : 'Anda belum absen tanggal ini') }}
+                </div>
+            @else
+                <div class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Total Catatan</div>
+                <div class="mt-1 text-2xl font-extrabold text-slate-900">{{ $recapSummary['total_catatan'] }}</div>
+                <div class="mt-0.5 text-[11px] text-slate-500">
+                    {{ $recapSummary['is_owner'] ? 'Semua tanggal (' . $recapSummary['total_staff'] . ' pegawai)' : 'Riwayat absensi Anda' }}
+                </div>
+            @endif
+        </div>
+    </div>
+
+    @if(!$isOwner)
     <!-- Absensi Hari Ini -->
     <div class="rounded-2xl border border-slate-200 bg-white p-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
@@ -141,7 +176,7 @@
     <!-- Pengajuan Cuti / Sakit / Izin -->
     <div class="rounded-2xl border border-slate-200 bg-white p-6">
         <h3 class="text-base font-extrabold text-slate-900">Ajukan Cuti / Sakit / Izin</h3>
-        <form wire:submit="submitLeave" class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-4" style="align-items: end;">
+        <form wire:submit="submitLeave" class="mt-4 flex flex-col gap-3">
             <div>
                 <label class="mb-1 block text-xs font-semibold text-slate-600">Jenis Pengajuan</label>
                 <select wire:model="leaveType"
@@ -151,24 +186,22 @@
                     <option value="leave">Cuti</option>
                 </select>
             </div>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                    <label class="mb-1 block text-xs font-semibold text-slate-600">Dari Tanggal</label>
-                    <input type="date" wire:model="leaveDate" required
-                        class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
-                </div>
-                <div>
-                    <label class="mb-1 block text-xs font-semibold text-slate-600">Sampai Tanggal</label>
-                    <input type="date" wire:model="leaveEndDate" required
-                        class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
-                </div>
+            <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-600">Dari Tanggal</label>
+                <input type="date" wire:model="leaveDate" required
+                    class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+            </div>
+            <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-600">Sampai Tanggal</label>
+                <input type="date" wire:model="leaveEndDate" required
+                    class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
             </div>
             <div>
                 <label class="mb-1 block text-xs font-semibold text-slate-600">Alasan / Keterangan</label>
                 <input type="text" wire:model="leaveNotes" required placeholder="Contoh: Demam / Urusan keluarga"
                     class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
             </div>
-            <div class="flex justify-end">
+            <div class="flex justify-end pt-1">
                 <button type="submit" style="background-color:#d97706; color:#ffffff;"
                     class="w-full sm:w-auto rounded-xl px-6 py-2.5 text-xs font-bold hover:opacity-90 transition">
                     Kirim Pengajuan
@@ -176,88 +209,159 @@
             </div>
         </form>
     </div>
+    @endif
 
-    <!-- Rekap Absensi Pegawai -->
+    <!-- Rekap Absensi (2 Tab: Log Harian & Rekap Bulanan) -->
     <div class="rounded-2xl border border-slate-200 bg-white p-6">
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-base font-extrabold text-slate-900">Rekap Absensi Pegawai</h3>
-            <div class="flex items-center gap-2">
-                <input type="date" wire:model.live="filterDate"
-                    class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700">
-                <button type="button" wire:click="$set('filterDate', '')"
-                    class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Semua
-                    Tanggal</button>
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div class="flex flex-wrap gap-2">
+                <button type="button" wire:click="$set('recapTab', 'daily')"
+                    class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $recapTab === 'daily' ? 'bg-blue-700 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50' }}">
+                    Log Harian &amp; Approval
+                </button>
+                <button type="button" wire:click="$set('recapTab', 'monthly')"
+                    class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $recapTab === 'monthly' ? 'bg-blue-700 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50' }}">
+                    Rekap Bulanan ({{ $recapMonthLabel }})
+                </button>
             </div>
+
+            @if($recapTab === 'daily')
+                <div class="flex items-center gap-2">
+                    <input type="date" wire:model.live="filterDate"
+                        class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700">
+                    <button type="button" wire:click="$set('filterDate', '')"
+                        class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Semua
+                        Tanggal</button>
+                </div>
+            @else
+                <div class="flex flex-wrap items-center gap-2">
+                    <select wire:model.live="recapMonthNum" data-no-select2
+                        class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
+                        @foreach([1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April', 5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus', 9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'] as $mNum => $mName)
+                            <option value="{{ $mNum }}">{{ $mName }}</option>
+                        @endforeach
+                    </select>
+                    <select wire:model.live="recapYear" data-no-select2
+                        class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
+                        @for($y = now()->year - 2; $y <= now()->year + 1; $y++)
+                            <option value="{{ $y }}">{{ $y }}</option>
+                        @endfor
+                    </select>
+                    @if($isOwner)
+                        <button type="button" wire:click="exportMonthlyExcel"
+                            class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 transition">
+                            Download Excel
+                        </button>
+                    @endif
+                </div>
+            @endif
         </div>
 
-        <div class="mt-4 overflow-x-auto">
-            <table class="w-full min-w-[640px] text-left text-sm">
-                <thead>
-                    <tr class="border-b border-slate-200 text-xs uppercase text-slate-400">
-                        <th class="pb-3">Tanggal</th>
-                        <th class="pb-3">Pegawai</th>
-                        <th class="pb-3">Shift</th>
-                        <th class="pb-3">Masuk</th>
-                        <th class="pb-3">Pulang</th>
-                        <th class="pb-3">Status</th>
-                        <th class="pb-3">Catatan</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    @forelse($attendances as $att)
-                        <tr>
-                            <td class="py-3 text-xs font-semibold text-slate-600">
-                                {{ $att->attendance_date?->translatedFormat('d F Y') }}</td>
-                            <td class="py-3 font-bold text-slate-900">{{ $att->user?->name ?? '-' }}</td>
-                            <td class="py-3 text-xs text-slate-600">{{ $att->shift?->name ?? 'Fleksibel' }}</td>
-                            <td class="py-3 font-mono text-xs text-slate-800">
-                                {{ $att->clock_in?->format('H:i') ?? '-' }}</td>
-                            <td class="py-3 font-mono text-xs text-slate-800">
-                                {{ $att->clock_out?->format('H:i') ?? '-' }}</td>
-                            <td class="py-3">
-                                @php
-                                    $statusLabels = [
-                                        'present' => 'Hadir',
-                                        'late' => 'Terlambat',
-                                        'sick' => 'Sakit',
-                                        'permit' => 'Izin',
-                                        'leave' => 'Cuti',
-                                    ];
-                                    $statusLabel = $statusLabels[$att->status] ?? $att->status;
-                                    $badgeClass = match ($att->status) {
-                                        'present' => 'bg-emerald-100 text-emerald-800',
-                                        'late' => 'bg-amber-100 text-amber-800',
-                                        default => 'bg-blue-100 text-blue-800',
-                                    };
-                                @endphp
-                                <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $badgeClass }}">
-                                    {{ $statusLabel }}
-                                </span>
-                                @if (in_array($att->status, ['sick', 'permit', 'leave'], true))
-                                    <span
-                                        class="ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold {{ $att->approval_status === 'approved' ? 'bg-emerald-50 text-emerald-700' : ($att->approval_status === 'rejected' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-600') }}">
-                                        {{ $att->approval_status === 'approved' ? 'Disetujui' : ($att->approval_status === 'rejected' ? 'Ditolak' : 'Menunggu') }}
+        @if($recapTab === 'daily')
+            <div wire:key="attendance-daily-table" class="overflow-x-auto">
+                <table class="w-full min-w-[640px] text-left text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-xs uppercase text-slate-400">
+                            <th class="pb-3">Tanggal</th>
+                            <th class="pb-3">Pegawai</th>
+                            <th class="pb-3">Shift</th>
+                            <th class="pb-3">Masuk</th>
+                            <th class="pb-3">Pulang</th>
+                            <th class="pb-3">Status</th>
+                            <th class="pb-3">Catatan</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @forelse($attendances as $att)
+                            <tr>
+                                <td class="py-3 text-xs font-semibold text-slate-600">
+                                    {{ $att->attendance_date?->translatedFormat('d F Y') }}</td>
+                                <td class="py-3 font-bold text-slate-900">{{ $att->user?->name ?? '-' }}</td>
+                                <td class="py-3 text-xs text-slate-600">{{ $att->shift?->name ?? 'Fleksibel' }}</td>
+                                <td class="py-3 font-mono text-xs text-slate-800">
+                                    {{ $att->clock_in?->format('H:i') ?? '-' }}</td>
+                                <td class="py-3 font-mono text-xs text-slate-800">
+                                    {{ $att->clock_out?->format('H:i') ?? '-' }}</td>
+                                <td class="py-3">
+                                    @php
+                                        $statusLabels = [
+                                            'present' => 'Hadir',
+                                            'late' => 'Terlambat',
+                                            'sick' => 'Sakit',
+                                            'permit' => 'Izin',
+                                            'leave' => 'Cuti',
+                                        ];
+                                        $statusLabel = $statusLabels[$att->status] ?? $att->status;
+                                        $badgeClass = match ($att->status) {
+                                            'present' => 'bg-emerald-100 text-emerald-800',
+                                            'late' => 'bg-amber-100 text-amber-800',
+                                            default => 'bg-blue-100 text-blue-800',
+                                        };
+                                    @endphp
+                                    <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $badgeClass }}">
+                                        {{ $statusLabel }}
                                     </span>
-                                    @if ($canApprove && $att->approval_status === 'pending')
-                                        <div class="mt-1 inline-flex gap-1">
-                                            <button type="button" wire:click="approveLeave({{ $att->id }})"
-                                                class="rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-emerald-700">Setujui</button>
-                                            <button type="button" wire:click="rejectLeave({{ $att->id }})"
-                                                class="rounded bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-rose-700">Tolak</button>
-                                        </div>
+                                    @if (in_array($att->status, ['sick', 'permit', 'leave'], true))
+                                        <span
+                                            class="ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold {{ $att->approval_status === 'approved' ? 'bg-emerald-50 text-emerald-700' : ($att->approval_status === 'rejected' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-600') }}">
+                                            {{ $att->approval_status === 'approved' ? 'Disetujui' : ($att->approval_status === 'rejected' ? 'Ditolak' : 'Menunggu') }}
+                                        </span>
+                                        @if ($canApprove && $att->approval_status === 'pending')
+                                            <div class="mt-1 inline-flex gap-1">
+                                                <button type="button" wire:click="approveLeave({{ $att->id }})"
+                                                    class="rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-emerald-700">Setujui</button>
+                                                <button type="button" wire:click="rejectLeave({{ $att->id }})"
+                                                    class="rounded bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-rose-700">Tolak</button>
+                                            </div>
+                                        @endif
                                     @endif
-                                @endif
-                            </td>
-                            <td class="py-3 text-xs text-slate-500">{{ $att->notes ?? '-' }}</td>
+                                </td>
+                                <td class="py-3 text-xs text-slate-500">{{ $att->notes ?? '-' }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="py-8 text-center text-xs text-slate-400">Belum ada data absensi
+                                    pada tanggal ini.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        @else
+            <div wire:key="attendance-monthly-table" class="overflow-x-auto">
+                <table class="w-full min-w-[640px] text-left text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-xs uppercase text-slate-400">
+                            <th class="pb-3">Pegawai</th>
+                            <th class="pb-3 text-center">Tepat Waktu</th>
+                            <th class="pb-3 text-center">Terlambat</th>
+                            <th class="pb-3 text-center">Total Hadir</th>
+                            <th class="pb-3 text-center">Izin</th>
+                            <th class="pb-3 text-center">Sakit</th>
+                            <th class="pb-3 text-center">Cuti</th>
+                            <th class="pb-3 text-center">Total Hari</th>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="py-8 text-center text-xs text-slate-400">Belum ada data absensi
-                                pada tanggal ini.</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @forelse($monthlyRecap as $row)
+                            <tr>
+                                <td class="py-3 font-bold text-slate-900">{{ $row['name'] }}</td>
+                                <td class="py-3 text-center font-semibold text-emerald-700">{{ $row['present'] }}</td>
+                                <td class="py-3 text-center font-semibold text-amber-700">{{ $row['late'] }}</td>
+                                <td class="py-3 text-center font-extrabold text-slate-900">{{ $row['hadir_total'] }}</td>
+                                <td class="py-3 text-center font-semibold text-sky-700">{{ $row['permit'] }}</td>
+                                <td class="py-3 text-center font-semibold text-sky-700">{{ $row['sick'] }}</td>
+                                <td class="py-3 text-center font-semibold text-sky-700">{{ $row['leave'] }}</td>
+                                <td class="py-3 text-center font-bold text-slate-700">{{ $row['total_hari'] }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="8" class="py-8 text-center text-xs text-slate-400">Belum ada data pegawai pada bulan ini.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        @endif
     </div>
 </div>

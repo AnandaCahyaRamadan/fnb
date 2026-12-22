@@ -334,6 +334,89 @@
             margin-top: 1.25rem !important;
         }
 
+        button:not(:disabled),
+        [role="button"]:not(:disabled),
+        [wire\:click]:not(:disabled) {
+            transition: transform 90ms ease, opacity 90ms ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button:not(:disabled):active,
+        [role="button"]:not(:disabled):active,
+        [wire\:click]:not(:disabled):active {
+            transform: scale(0.97);
+        }
+
+        .space-y-2 > .select2-container:not(:last-child) { margin-bottom: 0.5rem !important; }
+        .space-y-2\.5 > .select2-container:not(:last-child) { margin-bottom: 0.625rem !important; }
+        .space-y-3 > .select2-container:not(:last-child) { margin-bottom: 0.75rem !important; }
+        .space-y-4 > .select2-container:not(:last-child) { margin-bottom: 1rem !important; }
+        .space-y-5 > .select2-container:not(:last-child) { margin-bottom: 1.25rem !important; }
+        .space-y-6 > .select2-container:not(:last-child) { margin-bottom: 1.5rem !important; }
+
+        .select2-container--default .select2-selection--single {
+            height: 38px !important;
+            border-radius: 0.75rem !important;
+            border: 1px solid #e2e8f0 !important;
+            background-color: #ffffff !important;
+            display: flex !important;
+            align-items: center !important;
+            padding: 0 0.5rem !important;
+            font-size: 0.8125rem !important;
+        }
+        .select2-container--default.select2-container--open .select2-selection--single {
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12) !important;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            color: #0f172a !important;
+            line-height: 36px !important;
+            padding-left: 0.25rem !important;
+            font-weight: 500 !important;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px !important;
+            right: 6px !important;
+        }
+        .select2-dropdown {
+            margin-top: 4px !important;
+            border-radius: 0.75rem !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12) !important;
+            overflow: hidden !important;
+            padding: 0.25rem !important;
+            background: #ffffff !important;
+            z-index: 9999 !important;
+        }
+        .select2-search--dropdown {
+            padding: 0.25rem 0.25rem 0.375rem !important;
+        }
+        .select2-search__field {
+            border-radius: 0.5rem !important;
+            border: 1px solid #e2e8f0 !important;
+            padding: 0.375rem 0.625rem !important;
+            font-size: 0.75rem !important;
+            outline: none !important;
+        }
+        .select2-search__field:focus {
+            border-color: #3b82f6 !important;
+        }
+        .select2-results__option {
+            border-radius: 0.5rem !important;
+            padding: 0.45rem 0.625rem !important;
+            font-size: 0.8125rem !important;
+            color: #334155 !important;
+            margin-bottom: 1px !important;
+        }
+        .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
+        }
+        .select2-container--default .select2-results__option--selected {
+            background-color: #eff6ff !important;
+            color: #1d4ed8 !important;
+            font-weight: 600 !important;
+        }
+
         @media (max-width: 1023px) {
             *, *::before, *::after {
                 backdrop-filter: none !important;
@@ -435,19 +518,6 @@
                     </div>
                 @endforeach
             </nav>
-
-            <div class="border-t border-slate-100 p-4">
-                <div class="flex items-center gap-3 rounded-xl bg-slate-50 p-2.5 border border-slate-200/70">
-                    <div
-                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700">
-                        {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 2)) }}
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <div class="truncate text-sm font-semibold text-slate-900">{{ auth()->user()->name }}</div>
-                        <div class="truncate text-xs text-slate-500">{{ $activeRole }}</div>
-                    </div>
-                </div>
-            </div>
         </aside>
 
         <!-- Main Workspace -->
@@ -470,16 +540,42 @@
 
                 <div class="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:gap-2 lg:flex-initial">
                     <livewire:components.tenant-branch-switcher />
-                    <form id="logout-form-header" method="POST" action="{{ route('logout') }}" class="shrink-0">
-                    @csrf
-                    <button type="button" onclick="confirmLogout()"
-                        class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 transition">
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                        </svg>
-                        <span class="hidden sm:inline">Keluar</span>
-                    </button>
+                    <div class="relative shrink-0" id="profile-menu-wrapper">
+                        <button type="button" onclick="event.stopPropagation(); window.__toggleProfileMenu()"
+                            class="flex items-center gap-2 rounded-xl p-1 pr-2 hover:bg-slate-100 transition"
+                            aria-label="Menu Profil" aria-expanded="false" id="profile-menu-btn">
+                            <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                                </svg>
+                            </div>
+                            <div class="hidden md:block min-w-0 max-w-[150px] text-left leading-tight">
+                                <div class="truncate text-xs font-semibold text-slate-900">{{ auth()->user()->name }}</div>
+                                <div class="truncate text-[10px] text-slate-500">{{ $activeRole }}</div>
+                            </div>
+                            <svg class="h-3.5 w-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <div id="profile-dropdown-menu"
+                            class="hidden absolute right-0 mt-2 w-56 origin-top-right rounded-2xl border border-slate-200 bg-white p-1.5 shadow-lg z-50">
+                            <div class="border-b border-slate-100 px-3 py-2">
+                                <div class="truncate text-xs font-bold text-slate-900">{{ auth()->user()->name }}</div>
+                                <div class="truncate text-[11px] text-slate-500">{{ $activeRole }}</div>
+                            </div>
+                            <button type="button" onclick="window.__closeProfileMenu(); confirmLogout();"
+                                class="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                </svg>
+                                <span>Logout</span>
+                            </button>
+                        </div>
+                    </div>
+                    <form id="logout-form-header" method="POST" action="{{ route('logout') }}" class="hidden">
+                        @csrf
                     </form>
                 </div>
             </header>
@@ -661,6 +757,32 @@
                 },
             });
         };
+
+        window.__toggleProfileMenu = function() {
+            const menu = document.getElementById('profile-dropdown-menu');
+            const btn = document.getElementById('profile-menu-btn');
+            if (!menu) return;
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isHidden);
+            if (btn) btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        };
+
+        window.__closeProfileMenu = function() {
+            const menu = document.getElementById('profile-dropdown-menu');
+            const btn = document.getElementById('profile-menu-btn');
+            if (menu) menu.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        };
+
+        if (!window.__profileMenuClickBound) {
+            window.__profileMenuClickBound = true;
+            document.addEventListener('click', function(e) {
+                const wrapper = document.getElementById('profile-menu-wrapper');
+                if (wrapper && !wrapper.contains(e.target)) {
+                    window.__closeProfileMenu();
+                }
+            });
+        }
 
         window.confirmLogout = function() {
             Swal.fire({

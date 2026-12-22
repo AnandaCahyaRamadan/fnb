@@ -13,6 +13,7 @@ use App\Models\StockTransfer;
 use App\Models\StockTransferItem;
 use App\Services\InventoryService;
 use App\Services\TenantContextService;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -140,6 +141,35 @@ class InventoryManager extends Component
     public function cancelEditIngredient(): void
     {
         $this->editIngId = null;
+    }
+
+    public function deleteIngredient(int $ingredientId, TenantContextService $ctx): void
+    {
+        if (! $ctx->hasPermission('inventory.manage')) {
+            return;
+        }
+        $tenantId = $ctx->tenantId();
+        $ing = Ingredient::query()->where('tenant_id', $tenantId)->findOrFail($ingredientId);
+
+        $inUse = DB::table('product_recipes')->where('ingredient_id', $ing->id)->exists()
+            || DB::table('purchase_order_items')->where('ingredient_id', $ing->id)->exists()
+            || DB::table('stock_movements')->where('ingredient_id', $ing->id)->exists()
+            || DB::table('stock_adjustment_items')->where('ingredient_id', $ing->id)->exists()
+            || DB::table('stock_transfer_items')->where('ingredient_id', $ing->id)->exists();
+
+        if ($inUse) {
+            $this->dispatch('toast', icon: 'error', message: 'Bahan tidak dapat dihapus karena sudah digunakan di resep atau transaksi stok.');
+
+            return;
+        }
+
+        DB::transaction(function () use ($ing): void {
+            DB::table('stocks')->where('ingredient_id', $ing->id)->delete();
+            DB::table('ingredient_costs')->where('ingredient_id', $ing->id)->delete();
+            $ing->delete();
+        });
+
+        $this->dispatch('toast', icon: 'success', message: "Bahan {$ing->name} berhasil dihapus.");
     }
 
     public function submitAdjustment(TenantContextService $ctx, InventoryService $inventory): void

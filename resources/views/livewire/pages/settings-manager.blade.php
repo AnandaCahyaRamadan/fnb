@@ -88,9 +88,12 @@
                                         <span class="rounded-lg bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-blue-700">{{ $ur->role->name }}</span>
                                         <div class="mt-0.5 text-[11px] text-slate-400">{{ $ur->branch?->name ?? 'Semua Cabang Tenant' }}</div>
                                     </div>
-                                    @if(!($ur->user_id === auth()->id() && $ur->role->name === 'Owner'))
-                                        <button type="button" wire:click="removeStaffRole({{ $ur->id }})" data-swal-confirm="Cabut penugasan role {{ $ur->role->name }} dari {{ $ur->user->name }}?" class="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Cabut</button>
-                                    @endif
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" wire:click="editStaff({{ $ur->id }})" class="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">Edit</button>
+                                        @if(!($ur->user_id === auth()->id() && $ur->role->name === 'Owner'))
+                                            <button type="button" wire:click="removeStaffRole({{ $ur->id }})" data-swal-confirm="Hapus staf {{ $ur->user->name }} ({{ $ur->role->name }})?" class="rounded-lg border border-rose-200 px-2.5 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-50">Hapus</button>
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
                         @endforeach
@@ -139,23 +142,27 @@
 
             <div class="rounded-2xl border border-slate-200 bg-white p-5 h-fit">
                 <h3 class="mb-3 text-base font-bold text-slate-900">Undang / Tambah Staf</h3>
-                <form wire:submit="addStaff" class="space-y-3">
+                <form wire:submit="addStaff" class="flex flex-col gap-3">
                     <input type="text" wire:model="staffName" required placeholder="Nama Lengkap" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
                     <input type="email" wire:model="staffEmail" required placeholder="Email Login" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
                     <input type="text" wire:model="staffPhone" placeholder="No. HP" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
                     <input type="password" wire:model="staffPassword" required placeholder="Password awal" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
-                    <select wire:model="staffRoleId" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
-                        <option value="">Pilih Role...</option>
-                        @foreach($roles as $role)
-                            <option value="{{ $role->id }}">{{ $role->name }}</option>
-                        @endforeach
-                    </select>
-                    <select wire:model="staffBranchId" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
-                        <option value="">Akses Semua Cabang</option>
-                        @foreach($branches as $b)
-                            <option value="{{ $b->id }}">Khusus {{ $b->name }}</option>
-                        @endforeach
-                    </select>
+                    <div>
+                        <select wire:model="staffRoleId" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+                            <option value="">Pilih Role...</option>
+                            @foreach($roles as $role)
+                                <option value="{{ $role->id }}">{{ $role->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <select wire:model="staffBranchId" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+                            <option value="">Akses Semua Cabang</option>
+                            @foreach($branches as $b)
+                                <option value="{{ $b->id }}">Khusus {{ $b->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                     <button type="submit" class="w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Simpan Staf</button>
                 </form>
             </div>
@@ -258,6 +265,66 @@
                 @endif
             </div>
         </form>
+    @endif
+
+    @if($editingUserRoleId)
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-xs">
+            <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+                <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">Edit Staf</h3>
+                        <p class="text-xs text-slate-500">Perbarui data akun, role, dan cakupan cabang staf.</p>
+                    </div>
+                    <button type="button" wire:click="cancelEditStaff" class="text-slate-400 hover:text-slate-700">✕</button>
+                </div>
+
+                <form wire:submit="updateStaff" wire:key="edit-staff-modal-{{ $editingUserRoleId }}" class="mt-4 flex flex-col gap-3">
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">Nama Lengkap</label>
+                        <input type="text" wire:model="editStaffName" required placeholder="Nama Lengkap" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                        @error('editStaffName') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">Email Login</label>
+                        <input type="email" wire:model="editStaffEmail" required placeholder="Email Login" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                        @error('editStaffEmail') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">No. HP</label>
+                        <input type="text" wire:model="editStaffPhone" placeholder="No. HP" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                        @error('editStaffPhone') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">Password Baru (Opsional)</label>
+                        <input type="password" wire:model="editStaffPassword" placeholder="Kosongkan jika tidak diubah" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                        @error('editStaffPassword') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">Role</label>
+                        <select wire:model="editStaffRoleId" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+                            <option value="">Pilih Role...</option>
+                            @foreach($roles as $role)
+                                <option value="{{ $role->id }}">{{ $role->name }}</option>
+                            @endforeach
+                        </select>
+                        @error('editStaffRoleId') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">Cakupan Cabang</label>
+                        <select wire:model="editStaffBranchId" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+                            <option value="">Akses Semua Cabang</option>
+                            @foreach($branches as $b)
+                                <option value="{{ $b->id }}">Khusus {{ $b->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-3">
+                        <button type="button" wire:click="cancelEditStaff" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
+                        <button type="submit" class="rounded-xl bg-blue-700 px-5 py-2 text-xs font-bold text-white hover:bg-blue-800">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     @endif
 
     @if($showCreateRoleModal)

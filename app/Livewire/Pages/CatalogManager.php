@@ -241,7 +241,13 @@ class CatalogManager extends Component
 
     public function deleteCategory(int $categoryId, TenantContextService $ctx): void
     {
-        Category::query()->where('tenant_id', $ctx->tenantId())->findOrFail($categoryId)->delete();
+        $category = Category::query()->where('tenant_id', $ctx->tenantId())->findOrFail($categoryId);
+        if ($category->products()->exists()) {
+            $this->dispatch('toast', icon: 'error', message: 'Kategori tidak dapat dihapus karena masih memiliki produk.');
+
+            return;
+        }
+        $category->delete();
         $msg = 'Kategori berhasil dihapus.';
         session()->flash('status', $msg);
         $this->dispatch('toast', icon: 'success', message: $msg);

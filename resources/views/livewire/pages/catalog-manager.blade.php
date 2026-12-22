@@ -120,7 +120,10 @@
                     @foreach($categories as $cat)
                         <div class="flex items-center justify-between py-2.5 text-sm">
                             <span class="font-semibold text-slate-800">{{ $cat->name }}</span>
-                            <span class="rounded-lg bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">{{ $cat->products_count }} produk</span>
+                            <div class="flex items-center gap-2">
+                                <span class="rounded-lg bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">{{ $cat->products_count }} produk</span>
+                                <button type="button" wire:click="deleteCategory({{ $cat->id }})" data-swal-confirm="Hapus kategori {{ $cat->name }}?" class="rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
+                            </div>
                         </div>
                     @endforeach
                 </div>

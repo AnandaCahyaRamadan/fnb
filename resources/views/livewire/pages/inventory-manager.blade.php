@@ -78,6 +78,7 @@
                                     <div class="flex items-center gap-2">
                                         <span class="rounded-lg bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">Satuan: {{ $ing->unit }}</span>
                                         <button type="button" wire:click="startEditIngredient({{ $ing->id }})" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-blue-500 hover:text-blue-700">Edit</button>
+                                        <button type="button" wire:click="deleteIngredient({{ $ing->id }})" data-swal-confirm="Hapus bahan {{ $ing->name }}?" class="rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
                                     </div>
                                 </div>
                             @endif

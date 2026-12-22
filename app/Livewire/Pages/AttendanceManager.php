@@ -2,16 +2,21 @@
 
 namespace App\Livewire\Pages;
 
+use App\Exports\AttendanceMonthlyExport;
 use App\Models\Attendance;
 use App\Models\Shift;
 use App\Models\ShiftSchedule;
+use App\Models\User;
+use App\Models\UserRole;
 use App\Services\TenantContextService;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 
 #[Layout('layouts::app')]
 #[Title('Absensi Pegawai — Raya POS')]
@@ -31,6 +36,12 @@ class AttendanceManager extends Component
 
     public string $filterDate = '';
 
+    public string $recapTab = 'daily';
+
+    public int $recapMonthNum = 1;
+
+    public int $recapYear = 2026;
+
     public ?float $userLat = null;
 
     public ?float $userLng = null;
@@ -38,6 +49,8 @@ class AttendanceManager extends Component
     public function mount(TenantContextService $ctx): void
     {
         $this->filterDate = now()->toDateString();
+        $this->recapMonthNum = (int) now()->month;
+        $this->recapYear = (int) now()->year;
         $this->leaveDate = now()->toDateString();
         $this->leaveEndDate = now()->toDateString();
 
@@ -277,6 +290,93 @@ class AttendanceManager extends Component
         return $path;
     }
 
+    public function exportMonthlyExcel(TenantContextService $ctx)
+    {
+        if ($ctx->activeRoleName() !== 'Owner') {
+            abort(403);
+        }
+
+        $data = $this->buildMonthlyRecapData($ctx);
+
+        $rows = $data['rows']->map(fn (array $row): array => [
+            $row['name'],
+            $row['present'],
+            $row['late'],
+            $row['hadir_total'],
+            $row['permit'],
+            $row['sick'],
+            $row['leave'],
+            $row['total_hari'],
+        ])->all();
+
+        $period = sprintf('%04d-%02d', $this->recapYear, $this->recapMonthNum);
+
+        return Excel::download(
+            new AttendanceMonthlyExport($rows, "Rekap {$data['label']}"),
+            "Rekap-Absensi-Bulanan-{$period}.xlsx"
+        );
+    }
+
+    /**
+     * @return array{rows: Collection<int, array<string, mixed>>, label: string}
+     */
+    private function buildMonthlyRecapData(TenantContextService $ctx): array
+    {
+        $tenantId = $ctx->tenantId();
+        $branchId = $ctx->branchId();
+        $user = $ctx->user();
+        $isOwner = $ctx->activeRoleName() === 'Owner';
+
+        $year = $this->recapYear ?: (int) now()->year;
+        $month = max(1, min(12, $this->recapMonthNum ?: (int) now()->month));
+        $monthStart = Carbon::createFromDate($year, $month, 1)->startOfMonth();
+        $monthEnd = $monthStart->copy()->endOfMonth();
+
+        $monthlyAttendances = Attendance::query()
+            ->where('tenant_id', $tenantId)
+            ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
+            ->when(! $isOwner, fn ($q) => $q->where('user_id', $user?->id))
+            ->whereBetween('attendance_date', [$monthStart->toDateString(), $monthEnd->toDateString()])
+            ->get()
+            ->groupBy('user_id');
+
+        $recapUsers = $isOwner
+            ? ($tenantId
+                ? User::query()
+                    ->whereHas('userRoles', fn ($q) => $q->where('tenant_id', $tenantId)
+                        ->whereHas('role', fn ($r) => $r->where('name', '!=', 'Owner'))
+                        ->when($branchId, fn ($sub) => $sub->where(fn ($b) => $b->where('branch_id', $branchId)->orWhereNull('branch_id'))))
+                    ->orderBy('name')
+                    ->get()
+                : collect())
+            : ($user ? collect([$user]) : collect());
+
+        $rows = $recapUsers->map(function ($u) use ($monthlyAttendances) {
+            $items = $monthlyAttendances->get($u->id, collect());
+            $present = $items->where('status', 'present')->count();
+            $late = $items->where('status', 'late')->count();
+            $permit = $items->where('status', 'permit')->count();
+            $sick = $items->where('status', 'sick')->count();
+            $leave = $items->where('status', 'leave')->count();
+
+            return [
+                'name' => $u->name,
+                'present' => $present,
+                'late' => $late,
+                'hadir_total' => $present + $late,
+                'permit' => $permit,
+                'sick' => $sick,
+                'leave' => $leave,
+                'total_hari' => $present + $late + $permit + $sick + $leave,
+            ];
+        })->values();
+
+        return [
+            'rows' => $rows,
+            'label' => $monthStart->translatedFormat('F Y'),
+        ];
+    }
+
     public function render(TenantContextService $ctx)
     {
         $tenantId = $ctx->tenantId();
@@ -297,14 +397,65 @@ class AttendanceManager extends Component
             ->whereDate('attendance_date', now()->toDateString())
             ->first();
 
-        $attendances = Attendance::query()
-            ->with(['user', 'shift', 'branch'])
+        $isOwner = $ctx->activeRoleName() === 'Owner';
+
+        $baseAttendanceQuery = Attendance::query()
             ->where('tenant_id', $tenantId)
             ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
-            ->when($this->filterDate !== '', fn ($q) => $q->whereDate('attendance_date', $this->filterDate))
+            ->when($this->filterDate !== '', fn ($q) => $q->whereDate('attendance_date', $this->filterDate));
+
+        $attendances = (clone $baseAttendanceQuery)
+            ->when(! $isOwner, fn ($q) => $q->where('user_id', $user?->id))
+            ->with(['user', 'shift', 'branch'])
             ->latest('clock_in')
             ->limit(100)
             ->get();
+
+        $nonOwnerUserIds = ($isOwner && $tenantId)
+            ? UserRole::query()
+                ->where('tenant_id', $tenantId)
+                ->whereHas('role', fn ($r) => $r->where('name', '!=', 'Owner'))
+                ->when($branchId, fn ($q) => $q->where(fn ($sub) => $sub->where('branch_id', $branchId)->orWhereNull('branch_id')))
+                ->distinct('user_id')
+                ->pluck('user_id')
+            : collect();
+
+        $summaryQuery = (clone $baseAttendanceQuery)
+            ->when($isOwner, fn ($q) => $q->whereIn('user_id', $nonOwnerUserIds))
+            ->when(! $isOwner, fn ($q) => $q->where('user_id', $user?->id));
+
+        $statusCounts = (clone $summaryQuery)
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        $onTimeCount = (int) ($statusCounts['present'] ?? 0);
+        $lateCount = (int) ($statusCounts['late'] ?? 0);
+        $permitCount = (int) ($statusCounts['permit'] ?? 0);
+        $sickCount = (int) ($statusCounts['sick'] ?? 0);
+        $cutiCount = (int) ($statusCounts['leave'] ?? 0);
+
+        $totalStaff = $isOwner
+            ? $nonOwnerUserIds->count()
+            : 1;
+
+        $recordedUserCount = $this->filterDate !== ''
+            ? (clone $summaryQuery)->distinct('user_id')->count('user_id')
+            : 0;
+
+        $recapSummary = [
+            'is_owner' => $isOwner,
+            'hadir' => $onTimeCount + $lateCount,
+            'tepat_waktu' => $onTimeCount,
+            'terlambat' => $lateCount,
+            'izin_sakit_cuti' => $permitCount + $sickCount + $cutiCount,
+            'izin' => $permitCount,
+            'sakit' => $sickCount,
+            'cuti' => $cutiCount,
+            'belum_absen' => $this->filterDate !== '' ? max(0, $totalStaff - $recordedUserCount) : null,
+            'total_staff' => $totalStaff,
+            'total_catatan' => (int) $statusCounts->sum(),
+        ];
 
         $todaySchedule = ($tenantId && $user)
             ? ShiftSchedule::query()
@@ -316,11 +467,17 @@ class AttendanceManager extends Component
                 ->first()
             : null;
 
+        $monthlyData = $this->buildMonthlyRecapData($ctx);
+
         return view('livewire.pages.attendance-manager', [
             'shifts' => $shifts,
             'todayAttendance' => $todayAttendance,
             'todaySchedule' => $todaySchedule,
             'attendances' => $attendances,
+            'recapSummary' => $recapSummary,
+            'monthlyRecap' => $monthlyData['rows'],
+            'recapMonthLabel' => $monthlyData['label'],
+            'isOwner' => $isOwner,
             'branch' => $ctx->branch(),
             'canApprove' => $ctx->hasPermission('settings.manage') || $ctx->hasPermission('users.manage'),
         ]);

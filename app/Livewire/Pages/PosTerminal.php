@@ -35,6 +35,8 @@ class PosTerminal extends Component
 
     public string $openBillName = '';
 
+    public ?int $targetOpenBillId = null;
+
     public string $orderType = 'dine_in';
 
     public string $orderNotes = '';
@@ -316,6 +318,45 @@ class PosTerminal extends Component
         }
     }
 
+    public function updatedTargetOpenBillId(?int $value): void
+    {
+        if (! $value) {
+            return;
+        }
+
+        $this->selectOpenBill($value);
+    }
+
+    public function selectOpenBill(int $orderId): void
+    {
+        $ctx = app(TenantContextService::class);
+        $order = Order::query()
+            ->where('tenant_id', $ctx->tenantId())
+            ->where('branch_id', $ctx->branchId())
+            ->where('status', 'pending_payment')
+            ->find($orderId);
+
+        if (! $order) {
+            $this->targetOpenBillId = null;
+
+            return;
+        }
+
+        $this->targetOpenBillId = $order->id;
+        $this->customerId = $order->customer_id;
+        $this->openBillName = $order->customer_id ? '' : ($order->guest_name ?? '');
+        $this->diningTableId = $order->dining_table_id;
+        $this->orderType = $order->order_type ?: $this->orderType;
+    }
+
+    public function clearTargetOpenBill(): void
+    {
+        $this->targetOpenBillId = null;
+        $this->openBillName = '';
+        $this->customerId = null;
+        $this->diningTableId = null;
+    }
+
     public function saveOpenBill(TenantContextService $ctx, PosOrderService $posService): void
     {
         $this->errorMessage = null;
@@ -338,7 +379,7 @@ class PosTerminal extends Component
         $customerId = $this->customerId;
         $billName = trim($this->openBillName);
 
-        if (! $customerId && $billName === '') {
+        if (! $this->targetOpenBillId && ! $customerId && $billName === '') {
             $this->errorMessage = 'Pilih pelanggan atau masukkan nama untuk Open Bill (contoh: Angga).';
 
             return;
@@ -348,15 +389,21 @@ class PosTerminal extends Component
         $taxRate = (float) ($ctx->tenantSetting('tax_rate', '11')) / 100;
 
         try {
-            $existingOpenBill = Order::query()
-                ->where('tenant_id', $tenantId)
-                ->where('branch_id', $branchId)
-                ->where('status', 'pending_payment')
-                ->where('dining_table_id', $this->diningTableId)
-                ->when($customerId, fn ($q) => $q->where('customer_id', $customerId))
-                ->when(! $customerId, fn ($q) => $q->whereNull('customer_id')->whereRaw('LOWER(guest_name) = ?', [mb_strtolower($billName)]))
-                ->latest('id')
-                ->first();
+            $existingOpenBill = $this->targetOpenBillId
+                ? Order::query()
+                    ->where('tenant_id', $tenantId)
+                    ->where('branch_id', $branchId)
+                    ->where('status', 'pending_payment')
+                    ->find($this->targetOpenBillId)
+                : Order::query()
+                    ->where('tenant_id', $tenantId)
+                    ->where('branch_id', $branchId)
+                    ->where('status', 'pending_payment')
+                    ->where('dining_table_id', $this->diningTableId)
+                    ->when($customerId, fn ($q) => $q->where('customer_id', $customerId))
+                    ->when(! $customerId, fn ($q) => $q->whereNull('customer_id')->whereRaw('LOWER(guest_name) = ?', [mb_strtolower($billName)]))
+                    ->latest('id')
+                    ->first();
 
             if ($existingOpenBill) {
                 $addedSubtotal = 0.0;
@@ -401,6 +448,7 @@ class PosTerminal extends Component
 
                 $customerLabel = $existingOpenBill->customer?->name ?? $existingOpenBill->guest_name ?? ($billName ?: 'Pelanggan');
                 $this->openBillName = '';
+                $this->targetOpenBillId = null;
                 $this->orderNotes = '';
                 $this->diningTableId = null;
                 $this->clearCart();
@@ -436,6 +484,7 @@ class PosTerminal extends Component
 
             $customerLabel = $order->customer?->name ?? $order->guest_name ?? ($billName ?: 'Pelanggan');
             $this->openBillName = '';
+            $this->targetOpenBillId = null;
             $this->orderNotes = '';
             $this->diningTableId = null;
             $this->clearCart();
@@ -495,12 +544,39 @@ class PosTerminal extends Component
         $tax = round($net * ($taxPercent / 100), 2);
         $grandTotal = round($net + $tax, 2);
 
+        $activeOpenBills = ($tenantId && $branchId)
+            ? Order::query()
+                ->with(['customer', 'diningTable'])
+                ->where('tenant_id', $tenantId)
+                ->where('branch_id', $branchId)
+                ->where('status', 'pending_payment')
+                ->latest('id')
+                ->limit(50)
+                ->get()
+            : collect();
+
+        $selectedOpenBill = $this->targetOpenBillId
+            ? $activeOpenBills->firstWhere('id', $this->targetOpenBillId)
+            : null;
+
+        $typedName = mb_strtolower(trim($this->openBillName));
+        $matchingOpenBills = (! $selectedOpenBill && ! $this->customerId && $typedName !== '')
+            ? $activeOpenBills->filter(function (Order $ob) use ($typedName): bool {
+                $name = mb_strtolower($ob->customer?->name ?? $ob->guest_name ?? '');
+
+                return $name !== '' && str_contains($name, $typedName);
+            })->values()
+            : collect();
+
         return view('livewire.pages.pos-terminal', [
             'categories' => $categories,
             'products' => $products,
             'customers' => $customers,
             'diningTables' => DiningTable::query()->where('tenant_id', $tenantId)->where('branch_id', $branchId)->where('is_active', true)->orderBy('name')->get(),
             'selectedCustomer' => $selectedCustomer,
+            'activeOpenBills' => $activeOpenBills,
+            'selectedOpenBill' => $selectedOpenBill,
+            'matchingOpenBills' => $matchingOpenBills,
             'branchId' => $branchId,
             'modalProduct' => $modalProduct,
             'completedOrder' => $completedOrder,

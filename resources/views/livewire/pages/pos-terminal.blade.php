@@ -20,9 +20,14 @@
 
         <div class="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
             @forelse($products as $product)
-                @php $branchPrice = $product->priceForBranch($branchId); @endphp
+                @php
+                    $branchPrice = $product->priceForBranch($branchId);
+                    $inCartQty = collect($cart)->where('product_id', $product->id)->sum('qty');
+                @endphp
                 <button type="button" wire:click="selectProduct({{ $product->id }})"
-                        class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-2xs hover:border-blue-400 hover:shadow-md transition">
+                        wire:loading.class="ring-2 ring-blue-400 bg-blue-50/40"
+                        wire:target="selectProduct({{ $product->id }})"
+                        class="group flex flex-col justify-between overflow-hidden rounded-2xl border {{ $inCartQty > 0 ? 'border-blue-400 bg-blue-50/20' : 'border-slate-200 bg-white' }} text-left shadow-2xs hover:border-blue-400 hover:shadow-md active:scale-[0.97] transition">
                     <div class="w-full">
                         @if($product->imageUrl())
                             <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" class="h-32 w-full object-cover border-b border-slate-100">
@@ -47,12 +52,18 @@
                         <div class="text-sm font-extrabold text-slate-900">
                             Rp {{ number_format($branchPrice, 0, ',', '.') }}
                         </div>
-                        <div class="flex items-center gap-1 text-[11px] font-semibold text-blue-700">
-                            @if($product->variants->isNotEmpty() || $product->addons->isNotEmpty())
-                                <span>Pilih Opsi</span>
-                            @else
-                                <span>+ Tambah</span>
+                        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-blue-700">
+                            @if($inCartQty > 0)
+                                <span class="rounded-full bg-blue-700 px-2 py-0.5 text-[10px] font-extrabold text-white">{{ $inCartQty }}x</span>
                             @endif
+                            <span wire:loading wire:target="selectProduct({{ $product->id }})" class="text-blue-600">Menambah...</span>
+                            <span wire:loading.remove wire:target="selectProduct({{ $product->id }})">
+                                @if($product->variants->isNotEmpty() || $product->addons->isNotEmpty())
+                                    Pilih Opsi
+                                @else
+                                    + Tambah
+                                @endif
+                            </span>
                         </div>
                     </div>
                 </button>
@@ -90,6 +101,29 @@
                 @endforeach
             </div>
 
+            @if($activeOpenBills->isNotEmpty())
+                <div>
+                    <label class="mb-1 block text-xs font-semibold text-amber-800">Tambah ke Open Bill Aktif (Opsional)</label>
+                    <select wire:model.live="targetOpenBillId"
+                        class="w-full rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-2 text-xs font-semibold text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none">
+                        <option value="">+ Buat Order / Open Bill Baru</option>
+                        @foreach($activeOpenBills as $ob)
+                            <option value="{{ $ob->id }}">
+                                {{ $ob->customer?->name ?? $ob->guest_name ?? 'Walk-in Guest' }}
+                                @if($ob->diningTable) • {{ $ob->diningTable->name }} @endif
+                                • {{ $ob->order_number }} (Rp {{ number_format($ob->grand_total, 0, ',', '.') }})
+                            </option>
+                        @endforeach
+                    </select>
+                    @if($selectedOpenBill)
+                        <div class="mt-1.5 flex items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-900">
+                            <span>Menambah item ke <strong>{{ $selectedOpenBill->order_number }}</strong> ({{ $selectedOpenBill->customer?->name ?? $selectedOpenBill->guest_name ?? 'Walk-in' }})</span>
+                            <button type="button" wire:click="clearTargetOpenBill" class="shrink-0 font-bold text-amber-700 hover:underline">Batal</button>
+                        </div>
+                    @endif
+                </div>
+            @endif
+
             <div>
                 <div class="mb-1 flex items-center justify-between">
                     <label class="text-xs font-semibold text-slate-600">Pelanggan / Member</label>
@@ -104,8 +138,19 @@
                     @endforeach
                 </select>
                 @if(!$customerId)
-                    <input type="text" wire:model="openBillName" placeholder="Nama Tamu / Walk-in (opsional, cth: Angga)"
+                    <input type="text" wire:model.live.debounce.300ms="openBillName" placeholder="Nama Tamu / Walk-in (opsional, cth: Angga)"
                            class="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none">
+                    @if($matchingOpenBills->isNotEmpty())
+                        <div class="mt-1.5 space-y-1 rounded-xl border border-amber-200 bg-amber-50 p-2 text-[11px] text-amber-900">
+                            <div class="font-bold">Ditemukan Open Bill aktif dengan nama mirip:</div>
+                            @foreach($matchingOpenBills->take(3) as $match)
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="truncate">{{ $match->guest_name ?? 'Walk-in' }} • {{ $match->order_number }} (Rp {{ number_format($match->grand_total, 0, ',', '.') }})</span>
+                                    <button type="button" wire:click="selectOpenBill({{ $match->id }})" class="shrink-0 rounded-lg bg-amber-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-amber-700">Gabungkan</button>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
                 @endif
                 @if(isset($diningTables) && $diningTables->isNotEmpty())
                     <select wire:model="diningTableId" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
@@ -265,7 +310,9 @@
                 <div class="pt-2 border-t border-slate-100">
                     <button type="button" wire:click="saveOpenBill" wire:loading.attr="disabled"
                             class="w-full rounded-xl border border-amber-300 bg-amber-50 py-2.5 text-xs font-bold text-amber-800 hover:bg-amber-100 disabled:opacity-50 transition">
-                        <span wire:loading.remove wire:target="saveOpenBill">Simpan Open Bill (Bayar Nanti)</span>
+                        <span wire:loading.remove wire:target="saveOpenBill">
+                            {{ $selectedOpenBill ? 'Tambahkan ke Open Bill (' . $selectedOpenBill->order_number . ')' : 'Simpan Open Bill (Bayar Nanti)' }}
+                        </span>
                         <span wire:loading wire:target="saveOpenBill">Menyimpan Open Bill...</span>
                     </button>
                 </div>
