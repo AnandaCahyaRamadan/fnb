@@ -1,32 +1,57 @@
 <div class="space-y-6">
     <!-- Ringkasan Absensi -->
-    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div class="rounded-2xl border border-emerald-200/80 bg-emerald-50/70 p-4">
-            <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-700">Hadir</div>
-            <div class="mt-1 text-2xl font-extrabold text-emerald-900">{{ $recapSummary['hadir'] }}</div>
-            <div class="mt-0.5 text-[11px] text-emerald-700/80">{{ $recapSummary['tepat_waktu'] }} tepat waktu</div>
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Hadir</span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </span>
+            </div>
+            <div class="mt-3 text-2xl font-extrabold text-emerald-700">{{ $recapSummary['hadir'] }}</div>
+            <div class="mt-1 text-xs text-slate-500">{{ $recapSummary['tepat_waktu'] }} tepat waktu</div>
         </div>
-        <div class="rounded-2xl border border-amber-200/80 bg-amber-50/70 p-4">
-            <div class="text-[11px] font-bold uppercase tracking-wide text-amber-700">Terlambat</div>
-            <div class="mt-1 text-2xl font-extrabold text-amber-900">{{ $recapSummary['terlambat'] }}</div>
-            <div class="mt-0.5 text-[11px] text-amber-700/80">Melewati jam mulai shift</div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Terlambat</span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                </span>
+            </div>
+            <div class="mt-3 text-2xl font-extrabold text-amber-700">{{ $recapSummary['terlambat'] }}</div>
+            <div class="mt-1 text-xs text-slate-500">Melewati jam mulai shift</div>
         </div>
-        <div class="rounded-2xl border border-sky-200/80 bg-sky-50/70 p-4">
-            <div class="text-[11px] font-bold uppercase tracking-wide text-sky-700">Izin / Sakit / Cuti</div>
-            <div class="mt-1 text-2xl font-extrabold text-sky-900">{{ $recapSummary['izin_sakit_cuti'] }}</div>
-            <div class="mt-0.5 text-[11px] text-sky-700/80">Izin {{ $recapSummary['izin'] }} · Sakit {{ $recapSummary['sakit'] }} · Cuti {{ $recapSummary['cuti'] }}</div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Izin / Sakit / Cuti</span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                </span>
+            </div>
+            <div class="mt-3 text-2xl font-extrabold text-slate-900">{{ $recapSummary['izin_sakit_cuti'] }}</div>
+            <div class="mt-1 text-xs text-slate-500">Izin {{ $recapSummary['izin'] }} · Sakit {{ $recapSummary['sakit'] }} · Cuti {{ $recapSummary['cuti'] }}</div>
         </div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-5 hover:border-slate-300 transition-colors">
             @if(!is_null($recapSummary['belum_absen']))
-                <div class="text-[11px] font-bold uppercase tracking-wide text-rose-600">Belum Absen</div>
-                <div class="mt-1 text-2xl font-extrabold text-slate-900">{{ $recapSummary['belum_absen'] }}</div>
-                <div class="mt-0.5 text-[11px] text-slate-500">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Belum Absen</span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg {{ $recapSummary['belum_absen'] > 0 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600' }}">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                    </span>
+                </div>
+                <div class="mt-3 text-2xl font-extrabold {{ $recapSummary['belum_absen'] > 0 ? 'text-rose-600' : 'text-slate-900' }}">{{ $recapSummary['belum_absen'] }}</div>
+                <div class="mt-1 text-xs text-slate-500">
                     {{ $recapSummary['is_owner'] ? 'Dari ' . $recapSummary['total_staff'] . ' pegawai cabang' : ($recapSummary['belum_absen'] === 0 ? 'Anda sudah tercatat hari ini' : 'Anda belum absen tanggal ini') }}
                 </div>
             @else
-                <div class="text-[11px] font-bold uppercase tracking-wide text-slate-600">Total Catatan</div>
-                <div class="mt-1 text-2xl font-extrabold text-slate-900">{{ $recapSummary['total_catatan'] }}</div>
-                <div class="mt-0.5 text-[11px] text-slate-500">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Total Catatan</span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                    </span>
+                </div>
+                <div class="mt-3 text-2xl font-extrabold text-slate-900">{{ $recapSummary['total_catatan'] }}</div>
+                <div class="mt-1 text-xs text-slate-500">
                     {{ $recapSummary['is_owner'] ? 'Semua tanggal (' . $recapSummary['total_staff'] . ' pegawai)' : 'Riwayat absensi Anda' }}
                 </div>
             @endif
