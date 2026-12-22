@@ -632,9 +632,11 @@
                             </div>
                             <div class="mt-4 flex items-baseline gap-1">
                                 <span class="text-3xl font-extrabold text-slate-900">
-                                    Rp {{ number_format($plan->price, 0, ',', '.') }}
+                                    {{ (float) $plan->price <= 0 ? 'Gratis' : 'Rp ' . number_format($plan->price, 0, ',', '.') }}
                                 </span>
-                                <span class="text-sm text-slate-500">/bulan</span>
+                                <span class="text-sm text-slate-500">
+                                    {{ (float) $plan->price <= 0 ? '/14 hari' : ($plan->billing_cycle === 'yearly' ? '/tahun' : '/bulan') }}
+                                </span>
                             </div>
                             <ul class="mt-6 space-y-3 text-sm text-slate-600">
                                 @foreach ($plan->features ?? [] as $feature)
