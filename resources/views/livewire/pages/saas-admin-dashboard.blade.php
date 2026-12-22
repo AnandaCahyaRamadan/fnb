@@ -398,23 +398,44 @@
         @foreach ($plans as $plan)
             <div class="rounded-2xl border border-slate-200 bg-white p-5">
                 @if ($editingPlanId === $plan->id)
-                    <form wire:submit="saveEditPlan" class="grid gap-3 sm:grid-cols-4 items-end">
-                        <div class="sm:col-span-2">
-                            <label class="mb-1 block text-[11px] font-semibold text-slate-500">Nama Paket</label>
-                            <input type="text" wire:model="editPlanName" required placeholder="Nama paket"
-                                class="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs">
+                    <form wire:submit="saveEditPlan" class="space-y-3">
+                        <div class="grid gap-3 sm:grid-cols-3">
+                            <div>
+                                <label class="mb-1 block text-[11px] font-semibold text-slate-500">Nama Paket</label>
+                                <input type="text" wire:model="editPlanName" required placeholder="Nama paket"
+                                    class="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs">
+                            </div>
+                            <div>
+                                <label class="mb-1 block text-[11px] font-semibold text-slate-500">Harga (Rp)</label>
+                                <input type="number" wire:model="editPlanPrice" required min="0"
+                                    placeholder="Harga paket"
+                                    class="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs">
+                            </div>
+                            <div>
+                                <label class="mb-1 block text-[11px] font-semibold text-slate-500">Siklus Tagihan</label>
+                                <select wire:model="editPlanBillingCycle" data-no-select2
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs">
+                                    <option value="monthly">Monthly</option>
+                                    <option value="yearly">Yearly</option>
+                                </select>
+                            </div>
                         </div>
-                        <div>
-                            <label class="mb-1 block text-[11px] font-semibold text-slate-500">Harga (Rp)</label>
-                            <input type="number" wire:model="editPlanPrice" required min="0"
-                                placeholder="Harga paket"
-                                class="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs">
-                        </div>
-                        <div class="flex gap-1.5">
-                            <button type="submit"
-                                class="flex-1 rounded-xl bg-indigo-600 py-2 text-xs font-bold text-white">Simpan</button>
+                        @if ($plan->features->isNotEmpty())
+                            <div class="grid gap-2 sm:grid-cols-2 rounded-xl border border-slate-100 bg-slate-50 p-3">
+                                @foreach ($plan->features as $feat)
+                                    <div>
+                                        <label class="mb-1 block text-[10px] font-bold text-slate-600">{{ $feat->feature_key }}</label>
+                                        <input type="text" wire:model="editPlanFeatures.{{ $feat->id }}" required
+                                            class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs">
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                        <div class="flex justify-end gap-1.5">
                             <button type="button" wire:click="$set('editingPlanId', null)"
-                                class="rounded-xl border border-slate-200 px-3 py-2 text-xs">Batal</button>
+                                class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+                            <button type="submit"
+                                class="rounded-xl bg-indigo-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-indigo-700">Simpan</button>
                         </div>
                     </form>
                 @else
@@ -428,8 +449,7 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <button type="button" wire:click="startEditPlan({{ $plan->id }})"
-                                class="rounded-lg border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">Edit
-                                Harga</button>
+                                class="rounded-lg border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">Edit</button>
                             <button type="button" wire:click="togglePlanActive({{ $plan->id }})"
                                 class="rounded-full px-3 py-1 text-xs font-bold {{ $plan->is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600' }}">
                                 {{ $plan->is_active ? 'AKTIF' : 'NONAKTIF' }}

@@ -83,6 +83,9 @@ class SaasAdminDashboard extends Component
 
     public string $editPlanBillingCycle = 'monthly';
 
+    /** @var array<int, string> */
+    public array $editPlanFeatures = [];
+
     // Plan feature form
     public ?int $featurePlanId = null;
 
@@ -380,11 +383,12 @@ class SaasAdminDashboard extends Component
 
     public function startEditPlan(int $planId): void
     {
-        $plan = Plan::query()->findOrFail($planId);
+        $plan = Plan::query()->with('features')->findOrFail($planId);
         $this->editingPlanId = $plan->id;
         $this->editPlanName = $plan->name;
         $this->editPlanPrice = (float) $plan->price;
         $this->editPlanBillingCycle = $plan->billing_cycle;
+        $this->editPlanFeatures = $plan->features->pluck('feature_value', 'id')->map(fn ($v) => (string) $v)->all();
     }
 
     public function saveEditPlan(): void
@@ -399,14 +403,25 @@ class SaasAdminDashboard extends Component
         ]);
 
         $plan = Plan::query()->findOrFail($this->editingPlanId);
-        $plan->update([
-            'name' => $this->editPlanName,
-            'price' => (float) ($this->editPlanPrice ?: 0),
-            'billing_cycle' => $this->editPlanBillingCycle,
-        ]);
+        DB::transaction(function () use ($plan): void {
+            $plan->update([
+                'name' => $this->editPlanName,
+                'price' => (float) ($this->editPlanPrice ?: 0),
+                'billing_cycle' => $this->editPlanBillingCycle,
+            ]);
+
+            foreach ($this->editPlanFeatures as $featureId => $featureValue) {
+                PlanFeature::query()
+                    ->where('plan_id', $plan->id)
+                    ->where('id', (int) $featureId)
+                    ->update(['feature_value' => trim((string) $featureValue)]);
+            }
+        });
 
         $this->editingPlanId = null;
+        $this->editPlanFeatures = [];
         session()->flash('status', "Paket {$plan->name} berhasil diperbarui.");
+        $this->dispatch('toast', icon: 'success', message: "Paket {$plan->name} berhasil diperbarui.");
     }
 
     public function togglePlanActive(int $planId): void
