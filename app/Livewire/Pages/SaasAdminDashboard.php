@@ -415,6 +415,32 @@ class SaasAdminDashboard extends Component
         $plan->update(['is_active' => ! $plan->is_active]);
     }
 
+    public function deletePlan(int $planId): void
+    {
+        $plan = Plan::query()->findOrFail($planId);
+
+        if ($plan->subscriptions()->exists()) {
+            $this->dispatch('toast', icon: 'error', message: "Paket {$plan->name} tidak bisa dihapus karena masih digunakan oleh tenant.");
+
+            return;
+        }
+
+        $planName = $plan->name;
+        DB::transaction(function () use ($plan): void {
+            $plan->features()->delete();
+            $plan->delete();
+        });
+
+        if ($this->editingPlanId === $planId) {
+            $this->editingPlanId = null;
+        }
+        if ($this->featurePlanId === $planId) {
+            $this->featurePlanId = null;
+        }
+
+        $this->dispatch('toast', icon: 'success', message: "Paket {$planName} berhasil dihapus.");
+    }
+
     public function savePlanFeature(): void
     {
         $this->validate([

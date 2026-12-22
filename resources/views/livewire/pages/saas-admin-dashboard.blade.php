@@ -434,6 +434,9 @@
                                 class="rounded-full px-3 py-1 text-xs font-bold {{ $plan->is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600' }}">
                                 {{ $plan->is_active ? 'AKTIF' : 'NONAKTIF' }}
                             </button>
+                            <button type="button" wire:click="deletePlan({{ $plan->id }})"
+                                data-swal-confirm="Hapus paket {{ $plan->name }} secara permanen?"
+                                class="rounded-lg border border-rose-200 px-3 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50">Hapus</button>
                         </div>
                     </div>
                 @endif
