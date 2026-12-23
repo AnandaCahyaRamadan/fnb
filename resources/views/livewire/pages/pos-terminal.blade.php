@@ -138,19 +138,37 @@
                     @endforeach
                 </select>
                 @if(!$customerId)
-                    <input type="text" wire:model.live.debounce.300ms="openBillName" placeholder="Nama Tamu / Walk-in (opsional, cth: Angga)"
-                           class="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none">
-                    @if($matchingOpenBills->isNotEmpty())
-                        <div class="mt-1.5 space-y-1 rounded-xl border border-amber-200 bg-amber-50 p-2 text-[11px] text-amber-900">
-                            <div class="font-bold">Ditemukan Open Bill aktif dengan nama mirip:</div>
-                            @foreach($matchingOpenBills->take(3) as $match)
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="truncate">{{ $match->guest_name ?? 'Walk-in' }} • {{ $match->order_number }} (Rp {{ number_format($match->grand_total, 0, ',', '.') }})</span>
-                                    <button type="button" wire:click="selectOpenBill({{ $match->id }})" class="shrink-0 rounded-lg bg-amber-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-amber-700">Gabungkan</button>
-                                </div>
-                            @endforeach
-                        </div>
-                    @endif
+                    @php
+                        $openBillLookup = $activeOpenBills->map(fn ($ob) => [
+                            'id' => $ob->id,
+                            'name' => $ob->customer?->name ?? $ob->guest_name ?? 'Walk-in',
+                            'order_number' => $ob->order_number,
+                            'total' => number_format($ob->grand_total, 0, ',', '.'),
+                        ])->values();
+                    @endphp
+                    <div x-data="{
+                        query: @entangle('openBillName'),
+                        bills: @js($openBillLookup),
+                        get matches() {
+                            const q = (this.query || '').trim().toLowerCase();
+                            if (!q || {{ $selectedOpenBill ? 'true' : 'false' }}) return [];
+                            return this.bills.filter(b => b.name.toLowerCase().includes(q)).slice(0, 3);
+                        }
+                    }">
+                        <input type="text" x-model="query" placeholder="Nama Tamu / Walk-in (opsional, cth: Angga)"
+                               class="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none">
+                        <template x-if="matches.length > 0">
+                            <div class="mt-1.5 space-y-1 rounded-xl border border-amber-200 bg-amber-50 p-2 text-[11px] text-amber-900">
+                                <div class="font-bold">Ditemukan Open Bill aktif dengan nama mirip:</div>
+                                <template x-for="m in matches" :key="m.id">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="truncate" x-text="m.name + ' • ' + m.order_number + ' (Rp ' + m.total + ')'"></span>
+                                        <button type="button" x-on:click="$wire.selectOpenBill(m.id)" class="shrink-0 rounded-lg bg-amber-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-amber-700">Gabungkan</button>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
                 @endif
                 @if(isset($diningTables) && $diningTables->isNotEmpty())
                     <select wire:model="diningTableId" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
