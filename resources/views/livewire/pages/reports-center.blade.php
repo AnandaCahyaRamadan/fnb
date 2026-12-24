@@ -101,7 +101,7 @@
             <div class="mx-auto max-w-xl rounded-2xl border border-amber-200 bg-white p-8 text-center shadow-2xs">
                 <h3 class="text-lg font-extrabold text-slate-900">Laporan Neraca &amp; Arus Kas Terkunci</h3>
                 <p class="mt-2 text-sm text-slate-600">Laporan Neraca dan Arus Kas rinci tersedia pada paket <strong>Growth</strong> dan <strong>Enterprise</strong>. Upgrade paket Anda untuk membuka akses penuh.</p>
-                <a href="{{ route('subscription') }}" wire:navigate class="mt-5 inline-block rounded-xl bg-blue-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Upgrade Paket →</a>
+                <a href="{{ route('subscription') }}" wire:navigate class="mt-5 inline-block rounded-xl bg-blue-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Upgrade Paket</a>
             </div>
         @else
         <div class="grid gap-6 lg:grid-cols-2">

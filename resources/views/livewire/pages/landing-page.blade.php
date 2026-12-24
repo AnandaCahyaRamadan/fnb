@@ -405,7 +405,7 @@
                     <div class="pt-2">
                         <a href="{{ route('register') }}"
                             class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-bold text-white hover:bg-slate-800 transition-colors">
-                            Buat Storefront Outlet Anda →
+                            Buat Storefront Outlet Anda
                         </a>
                     </div>
                 </div>
@@ -536,7 +536,7 @@
 
                                                     <span
                                                         class="shrink-0 rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-blue-700 shadow-sm transition-colors group-hover:bg-blue-700 group-hover:text-white">
-                                                        Buka ↗
+                                                        Buka
                                                     </span>
 
                                                 </a>

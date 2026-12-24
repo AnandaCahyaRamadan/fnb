@@ -8,7 +8,7 @@
             <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-700 font-extrabold">Rp</div>
             <h3 class="mt-4 text-lg font-extrabold text-slate-900">Modul Akuntansi Penuh Terkunci (Paket Basic)</h3>
             <p class="mt-2 text-sm text-slate-600">Paket Anda saat ini hanya mencakup akuntansi dasar (pencatatan otomatis latar belakang &amp; laporan Laba Rugi). Upgrade ke paket <strong>Growth</strong> atau <strong>Enterprise</strong> untuk mengakses Jurnal Umum, Jurnal Manual, Jurnal Pembalik, dan Bagan Akun (COA).</p>
-            <a href="{{ route('subscription') }}" wire:navigate class="mt-5 inline-block rounded-xl bg-blue-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Lihat &amp; Upgrade Paket →</a>
+            <a href="{{ route('subscription') }}" wire:navigate class="mt-5 inline-block rounded-xl bg-blue-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Lihat &amp; Upgrade Paket</a>
         </div>
     @else
     <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">

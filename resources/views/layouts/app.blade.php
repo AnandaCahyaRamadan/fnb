@@ -176,7 +176,8 @@
                         'route' => 'payrolls',
                         'label' => 'Gaji & Kasbon',
                         'permissions' => ['accounting.manage', 'settings.manage'],
-                        'icon' => 'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z',
+                        'icon' =>
+                            'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z',
                     ],
                     [
                         'route' => 'settings',
@@ -219,7 +220,8 @@
     <title>{{ $title ?? 'Raya POS - POS SaaS F&B' }}</title>
     <link rel="icon" type="image/png" href="{{ asset('images/landing/icon.png') }}">
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet" media="print" onload="this.media='all'" />
+    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet"
+        media="print" onload="this.media='all'" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
     <style>
@@ -232,11 +234,26 @@
             font-weight: 600 !important;
             max-width: 22rem !important;
         }
-        .notyf__toast--success { background: #059669 !important; color: #ffffff !important; }
-        .notyf__toast--error { background: #dc2626 !important; color: #ffffff !important; }
-        .notyf__ripple { display: none !important; }
+
+        .notyf__toast--success {
+            background: #059669 !important;
+            color: #ffffff !important;
+        }
+
+        .notyf__toast--error {
+            background: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
+        .notyf__ripple {
+            display: none !important;
+        }
+
         .notyf__dismiss,
-        .notyf__dismiss-btn { background: transparent !important; color: rgba(255, 255, 255, 0.85) !important; }
+        .notyf__dismiss-btn {
+            background: transparent !important;
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
     </style>
     <style>
         main .grid {
@@ -340,18 +357,36 @@
             transition: transform 90ms ease, opacity 90ms ease;
             -webkit-tap-highlight-color: transparent;
         }
+
         button:not(:disabled):active,
         [role="button"]:not(:disabled):active,
         [wire\:click]:not(:disabled):active {
             transform: scale(0.97);
         }
 
-        .space-y-2 > .select2-container:not(:last-child) { margin-bottom: 0.5rem !important; }
-        .space-y-2\.5 > .select2-container:not(:last-child) { margin-bottom: 0.625rem !important; }
-        .space-y-3 > .select2-container:not(:last-child) { margin-bottom: 0.75rem !important; }
-        .space-y-4 > .select2-container:not(:last-child) { margin-bottom: 1rem !important; }
-        .space-y-5 > .select2-container:not(:last-child) { margin-bottom: 1.25rem !important; }
-        .space-y-6 > .select2-container:not(:last-child) { margin-bottom: 1.5rem !important; }
+        .space-y-2>.select2-container:not(:last-child) {
+            margin-bottom: 0.5rem !important;
+        }
+
+        .space-y-2\.5>.select2-container:not(:last-child) {
+            margin-bottom: 0.625rem !important;
+        }
+
+        .space-y-3>.select2-container:not(:last-child) {
+            margin-bottom: 0.75rem !important;
+        }
+
+        .space-y-4>.select2-container:not(:last-child) {
+            margin-bottom: 1rem !important;
+        }
+
+        .space-y-5>.select2-container:not(:last-child) {
+            margin-bottom: 1.25rem !important;
+        }
+
+        .space-y-6>.select2-container:not(:last-child) {
+            margin-bottom: 1.5rem !important;
+        }
 
         .select2-container--default .select2-selection--single {
             height: 38px !important;
@@ -363,20 +398,24 @@
             padding: 0 0.5rem !important;
             font-size: 0.8125rem !important;
         }
+
         .select2-container--default.select2-container--open .select2-selection--single {
             border-color: #3b82f6 !important;
             box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12) !important;
         }
+
         .select2-container--default .select2-selection--single .select2-selection__rendered {
             color: #0f172a !important;
             line-height: 36px !important;
             padding-left: 0.25rem !important;
             font-weight: 500 !important;
         }
+
         .select2-container--default .select2-selection--single .select2-selection__arrow {
             height: 36px !important;
             right: 6px !important;
         }
+
         .select2-dropdown {
             margin-top: 4px !important;
             border-radius: 0.75rem !important;
@@ -387,9 +426,11 @@
             background: #ffffff !important;
             z-index: 9999 !important;
         }
+
         .select2-search--dropdown {
             padding: 0.25rem 0.25rem 0.375rem !important;
         }
+
         .select2-search__field {
             border-radius: 0.5rem !important;
             border: 1px solid #e2e8f0 !important;
@@ -397,9 +438,11 @@
             font-size: 0.75rem !important;
             outline: none !important;
         }
+
         .select2-search__field:focus {
             border-color: #3b82f6 !important;
         }
+
         .select2-results__option {
             border-radius: 0.5rem !important;
             padding: 0.45rem 0.625rem !important;
@@ -407,10 +450,12 @@
             color: #334155 !important;
             margin-bottom: 1px !important;
         }
+
         .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
             background-color: #1d4ed8 !important;
             color: #ffffff !important;
         }
+
         .select2-container--default .select2-results__option--selected {
             background-color: #eff6ff !important;
             color: #1d4ed8 !important;
@@ -418,28 +463,35 @@
         }
 
         @media (max-width: 1023px) {
-            *, *::before, *::after {
+
+            *,
+            *::before,
+            *::after {
                 backdrop-filter: none !important;
                 -webkit-backdrop-filter: none !important;
             }
+
             #app-sidebar {
                 transform: translateX(-100%);
                 transition: transform 200ms ease-out;
                 will-change: transform;
             }
+
             #app-sidebar.sidebar-open {
                 transform: translateX(0);
             }
+
             #app-sidebar-backdrop {
                 display: none;
             }
+
             #app-sidebar-backdrop.sidebar-open {
                 display: block;
             }
         }
     </style>
     <script>
-        window.__openSidebar = function () {
+        window.__openSidebar = function() {
             var sb = document.getElementById('app-sidebar');
             var bd = document.getElementById('app-sidebar-backdrop');
             if (sb) sb.classList.add('sidebar-open');
@@ -448,7 +500,7 @@
                 bd.style.display = 'block';
             }
         };
-        window.__closeSidebar = function () {
+        window.__closeSidebar = function() {
             var sb = document.getElementById('app-sidebar');
             var bd = document.getElementById('app-sidebar-backdrop');
             if (sb) sb.classList.remove('sidebar-open');
@@ -463,17 +515,16 @@
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
     <div class="flex min-h-screen">
         <!-- Mobile backdrop -->
-        <div id="app-sidebar-backdrop" onclick="window.__closeSidebar()"
-            style="display: none; z-index: 35;"
+        <div id="app-sidebar-backdrop" onclick="window.__closeSidebar()" style="display: none; z-index: 35;"
             class="fixed inset-0 bg-slate-900/25 lg:hidden"></div>
 
         <!-- Light Sidebar -->
-        <aside id="app-sidebar"
-            style="z-index: 40;"
+        <aside id="app-sidebar" style="z-index: 40;"
             class="fixed inset-y-0 left-0 flex w-72 sm:w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:sticky lg:top-0 lg:h-screen">
             <div class="flex h-16 items-center justify-between gap-3 border-b border-slate-100 px-5">
                 <div class="flex items-center gap-3 min-w-0">
-                    <img src="{{ asset('images/landing/icon.png') }}" alt="Raya POS" class="h-9 w-9 shrink-0 rounded-xl object-contain" />
+                    <img src="{{ asset('images/landing/icon.png') }}" alt="Raya POS"
+                        class="h-9 w-9 shrink-0 rounded-xl object-contain" />
                     <div class="min-w-0">
                         <div class="truncate text-base font-extrabold tracking-tight text-slate-900">Raya POS</div>
                         <div class="truncate text-[11px] font-medium text-slate-500">F&amp;B Multi-Branch SaaS</div>
@@ -523,19 +574,18 @@
         <!-- Main Workspace -->
         <div class="flex min-w-0 flex-1 flex-col">
             <!-- Top Header -->
-            <header
-                style="z-index: 30;"
+            <header style="z-index: 30;"
                 class="sticky top-0 flex h-16 items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 sm:px-6">
                 <div class="flex shrink-0 items-center gap-2 lg:min-w-0 lg:flex-1">
-                    <button type="button" onclick="window.__openSidebar()"
-                        style="color:#334155;"
+                    <button type="button" onclick="window.__openSidebar()" style="color:#334155;"
                         class="shrink-0 rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
                         aria-label="Buka Menu">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
-                    <h1 class="hidden sm:block truncate text-base sm:text-lg font-bold text-slate-900">{{ $title ?? 'Dashboard' }}</h1>
+                    <h1 class="hidden sm:block truncate text-base sm:text-lg font-bold text-slate-900">
+                        {{ $title ?? 'Dashboard' }}</h1>
                 </div>
 
                 <div class="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:gap-2 lg:flex-initial">
@@ -544,16 +594,21 @@
                         <button type="button" onclick="event.stopPropagation(); window.__toggleProfileMenu()"
                             class="flex items-center gap-2 rounded-xl p-1 pr-2 hover:bg-slate-100 transition"
                             aria-label="Menu Profil" aria-expanded="false" id="profile-menu-btn">
-                            <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                            <div
+                                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                                 </svg>
                             </div>
                             <div class="hidden md:block min-w-0 max-w-[150px] text-left leading-tight">
-                                <div class="truncate text-xs font-semibold text-slate-900">{{ auth()->user()->name }}</div>
+                                <div class="truncate text-xs font-semibold text-slate-900">{{ auth()->user()->name }}
+                                </div>
                                 <div class="truncate text-[10px] text-slate-500">{{ $activeRole }}</div>
                             </div>
-                            <svg class="h-3.5 w-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <svg class="h-3.5 w-3.5 text-slate-400" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                             </svg>
                         </button>
@@ -561,12 +616,14 @@
                         <div id="profile-dropdown-menu"
                             class="hidden absolute right-0 mt-2 w-56 origin-top-right rounded-2xl border border-slate-200 bg-white p-1.5 shadow-lg z-50">
                             <div class="border-b border-slate-100 px-3 py-2">
-                                <div class="truncate text-xs font-bold text-slate-900">{{ auth()->user()->name }}</div>
+                                <div class="truncate text-xs font-bold text-slate-900">{{ auth()->user()->name }}
+                                </div>
                                 <div class="truncate text-[11px] text-slate-500">{{ $activeRole }}</div>
                             </div>
                             <button type="button" onclick="window.__closeProfileMenu(); confirmLogout();"
                                 class="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                                 </svg>
@@ -600,7 +657,7 @@
                         @if ($ctx->hasPermission('subscription.manage'))
                             <a href="{{ route('subscription') }}"
                                 class="rounded-lg bg-amber-600 px-3 py-1 text-xs font-bold text-white hover:bg-amber-700">Pilih
-                                Paket →</a>
+                                Paket</a>
                         @endif
                     </div>
                 @elseif($subEval && $subEval['status'] === 'past_due')
@@ -610,7 +667,7 @@
                         @if ($ctx->hasPermission('subscription.manage'))
                             <a href="{{ route('subscription') }}"
                                 class="rounded-lg bg-rose-600 px-3 py-1 text-xs font-bold text-white hover:bg-rose-700">Bayar
-                                Tagihan →</a>
+                                Tagihan</a>
                         @endif
                     </div>
                 @endif
@@ -814,7 +871,9 @@
         document.addEventListener('DOMContentLoaded', upgradeWireConfirm);
         document.addEventListener('livewire:navigated', upgradeWireConfirm);
         if (window.Livewire) {
-            Livewire.hook('commit', ({ succeed }) => succeed(() => setTimeout(upgradeWireConfirm, 50)));
+            Livewire.hook('commit', ({
+                succeed
+            }) => succeed(() => setTimeout(upgradeWireConfirm, 50)));
         }
 
         if (!window.__swalConfirmBound) {
@@ -936,9 +995,9 @@
                     footer.innerHTML = `
                         <div class="dt-info"></div>
                         <div class="flex items-center gap-1 shrink-0">
-                            <button type="button" class="dt-prev whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">← Prev</button>
+                            <button type="button" class="dt-prev whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Prev</button>
                             <span class="dt-page whitespace-nowrap px-2 font-semibold text-slate-700"></span>
-                            <button type="button" class="dt-next whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Next →</button>
+                            <button type="button" class="dt-next whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Next</button>
                         </div>
                     `;
                     wrapper.parentNode.insertBefore(footer, wrapper.nextSibling);
@@ -1060,8 +1119,10 @@
                 });
 
                 document.querySelectorAll('main [data-datatable-list]').forEach((container) => {
-                    const items = Array.from(container.children).filter((el) => !el.classList.contains('dt-list-empty'));
-                    if (container.dataset.dtListInit === '1' && container.previousElementSibling?.classList.contains('dt-toolbar')) return;
+                    const items = Array.from(container.children).filter((el) => !el.classList.contains(
+                        'dt-list-empty'));
+                    if (container.dataset.dtListInit === '1' && container.previousElementSibling?.classList
+                        .contains('dt-toolbar')) return;
                     container.dataset.dtListInit = '1';
 
                     let searchTerm = '';
@@ -1069,7 +1130,8 @@
                     let currentPage = 1;
 
                     const toolbar = document.createElement('div');
-                    toolbar.className = 'dt-toolbar mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2';
+                    toolbar.className =
+                        'dt-toolbar mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2';
                     toolbar.innerHTML = `
                         <div class="relative flex-1 min-w-[160px] max-w-xs">
                             <input type="search" placeholder="Cari data..." class="dt-search w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none">
@@ -1087,13 +1149,14 @@
                     container.parentNode.insertBefore(toolbar, container);
 
                     const footer = document.createElement('div');
-                    footer.className = 'mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500';
+                    footer.className =
+                        'mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500';
                     footer.innerHTML = `
                         <div class="dt-info"></div>
                         <div class="flex items-center gap-1 shrink-0">
-                            <button type="button" class="dt-prev whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">← Prev</button>
+                            <button type="button" class="dt-prev whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Prev</button>
                             <span class="dt-page whitespace-nowrap px-2 font-semibold text-slate-700"></span>
-                            <button type="button" class="dt-next whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Next →</button>
+                            <button type="button" class="dt-next whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Next</button>
                         </div>
                     `;
                     container.parentNode.insertBefore(footer, container.nextSibling);
@@ -1115,14 +1178,17 @@
                         if (oldEmpty) oldEmpty.remove();
                         if (total === 0) {
                             const empty = document.createElement('div');
-                            empty.className = 'dt-list-empty rounded-xl border border-dashed border-slate-200 py-6 text-center text-xs font-medium text-slate-400';
-                            empty.textContent = q ? 'Tidak ada data yang cocok dengan pencarian.' : 'Belum ada data yang tersedia.';
+                            empty.className =
+                                'dt-list-empty rounded-xl border border-dashed border-slate-200 py-6 text-center text-xs font-medium text-slate-400';
+                            empty.textContent = q ? 'Tidak ada data yang cocok dengan pencarian.' :
+                                'Belum ada data yang tersedia.';
                             container.appendChild(empty);
                         }
 
                         const showStart = total === 0 ? 0 : start + 1;
                         const showEnd = Math.min(end, total);
-                        footer.querySelector('.dt-info').textContent = `Menampilkan ${showStart}–${showEnd} dari ${total} data`;
+                        footer.querySelector('.dt-info').textContent =
+                            `Menampilkan ${showStart}–${showEnd} dari ${total} data`;
                         footer.querySelector('.dt-page').textContent = `${currentPage} / ${totalPages}`;
                         footer.querySelector('.dt-prev').disabled = currentPage <= 1;
                         footer.querySelector('.dt-next').disabled = currentPage >= totalPages;
@@ -1139,10 +1205,14 @@
                         renderList();
                     });
                     footer.querySelector('.dt-prev').addEventListener('click', () => {
-                        if (currentPage > 1) { currentPage--; renderList(); }
+                        if (currentPage > 1) {
+                            currentPage--;
+                            renderList();
+                        }
                     });
                     footer.querySelector('.dt-next').addEventListener('click', () => {
-                        currentPage++; renderList();
+                        currentPage++;
+                        renderList();
                     });
 
                     renderList();
@@ -1181,22 +1251,34 @@
     </script>
     <script>
         document.addEventListener('livewire:navigated', window.__closeSidebar);
-        (function () {
+        (function() {
             function registerHooks() {
                 if (!window.Livewire || !Livewire.hook || window.__lwHooksRegistered) return;
                 window.__lwHooksRegistered = true;
-                Livewire.hook('request', function ({ fail }) {
-                    fail(function ({ status, content, preventDefault }) {
+                Livewire.hook('request', function({
+                    fail
+                }) {
+                    fail(function({
+                        status,
+                        content,
+                        preventDefault
+                    }) {
                         if (status === 422) {
                             try {
                                 const data = JSON.parse(content);
                                 if (data && data.message) {
                                     preventDefault();
                                     if (window.Toast) {
-                                        window.Toast.fire({ icon: 'error', title: data.message });
+                                        window.Toast.fire({
+                                            icon: 'error',
+                                            title: data.message
+                                        });
                                     } else {
                                         window.dispatchEvent(new CustomEvent('toast', {
-                                            detail: { icon: 'error', message: data.message }
+                                            detail: {
+                                                icon: 'error',
+                                                message: data.message
+                                            }
                                         }));
                                     }
                                 }

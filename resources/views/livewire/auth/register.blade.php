@@ -39,7 +39,7 @@
                     <img src="{{ asset('images/landing/logo.png') }}" alt="Raya POS" class="h-8 w-auto object-contain" />
                 </a>
                 <a href="{{ route('home') }}" class="ml-auto text-xs font-semibold text-slate-500 hover:text-blue-700 transition-colors">
-                    ← Kembali ke Beranda
+                    Kembali ke Beranda
                 </a>
             </div>
             <h1 class="mt-4 text-xl font-bold text-slate-900">Daftarkan Bisnis F&amp;B Anda</h1>
