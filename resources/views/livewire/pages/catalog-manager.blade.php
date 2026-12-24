@@ -139,46 +139,50 @@
     @elseif($tab === 'detail' && $selectedProduct)
         <div class="rounded-2xl border border-slate-200 bg-white p-5">
             <h3 class="mb-3 text-base font-bold text-slate-900">Edit Informasi Produk</h3>
-            <form wire:submit="updateProduct" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div>
-                    <label class="mb-1 block text-xs font-semibold text-slate-600">Nama Menu</label>
-                    <input type="text" wire:model="editProdName" required placeholder="Nama menu" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+            <form wire:submit="updateProduct" class="space-y-4">
+                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">Nama Menu</label>
+                        <input type="text" wire:model="editProdName" required placeholder="Nama menu" class="h-[38px] w-full rounded-xl border border-slate-200 px-3 text-xs">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">SKU</label>
+                        <input type="text" wire:model="editProdSku" required placeholder="Kode SKU" class="h-[38px] w-full rounded-xl border border-slate-200 px-3 text-xs uppercase">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">Kategori</label>
+                        <select wire:model="editProdCategoryId" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+                            <option value="">Tanpa Kategori</option>
+                            @foreach($categories as $c)
+                                <option value="{{ $c->id }}">{{ $c->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">Harga Dasar (Rp)</label>
+                        <input type="number" wire:model="editProdPrice" required min="0" placeholder="Harga jual" class="h-[38px] w-full rounded-xl border border-slate-200 px-3 text-xs">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">Deskripsi</label>
+                        <input type="text" wire:model="editProdDesc" placeholder="Deskripsi singkat menu..." class="h-[38px] w-full rounded-xl border border-slate-200 px-3 text-xs">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-600">Ganti Gambar (maks 2MB)</label>
+                        <input type="file" wire:model="editProdImage" accept="image/*" class="h-[38px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs">
+                    </div>
                 </div>
-                <div>
-                    <label class="mb-1 block text-xs font-semibold text-slate-600">SKU</label>
-                    <input type="text" wire:model="editProdSku" required placeholder="Kode SKU" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs uppercase">
-                </div>
-                <div>
-                    <label class="mb-1 block text-xs font-semibold text-slate-600">Kategori</label>
-                    <select wire:model="editProdCategoryId" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
-                        <option value="">Tanpa Kategori</option>
-                        @foreach($categories as $c)
-                            <option value="{{ $c->id }}">{{ $c->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div>
-                    <label class="mb-1 block text-xs font-semibold text-slate-600">Harga Dasar (Rp)</label>
-                    <input type="number" wire:model="editProdPrice" required min="0" placeholder="Harga jual" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
-                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
-                        <input type="checkbox" wire:model="editProdEarnsPoint" class="rounded border-slate-300 text-blue-700 focus:ring-blue-500">
-                        <span>Dapat poin loyalty</span>
-                    </label>
-                </div>
-                <div class="sm:col-span-2">
-                    <label class="mb-1 block text-xs font-semibold text-slate-600">Deskripsi</label>
-                    <input type="text" wire:model="editProdDesc" placeholder="Deskripsi singkat menu..." class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
-                </div>
-                <div>
-                    <label class="mb-1 block text-xs font-semibold text-slate-600">Ganti Gambar (maks 2MB)</label>
-                    <input type="file" wire:model="editProdImage" accept="image/*" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs">
-                </div>
-                <div class="flex items-end justify-between gap-2">
-                    <label class="flex items-center gap-2 text-xs font-medium text-slate-700">
-                        <input type="checkbox" wire:model="editProdTrackStock" class="rounded text-blue-700">
-                        <span>Lacak Stok</span>
-                    </label>
-                    <button type="submit" class="rounded-xl bg-blue-700 px-4 py-2 text-xs font-bold text-white hover:bg-blue-800">Simpan Perubahan</button>
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+                    <div class="flex flex-wrap items-center gap-5">
+                        <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+                            <input type="checkbox" wire:model="editProdEarnsPoint" class="rounded border-slate-300 text-blue-700 focus:ring-blue-500">
+                            <span>Dapat poin loyalty</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+                            <input type="checkbox" wire:model="editProdTrackStock" class="rounded border-slate-300 text-blue-700 focus:ring-blue-500">
+                            <span>Lacak Stok</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="h-[38px] rounded-xl bg-blue-700 px-5 text-xs font-bold text-white hover:bg-blue-800">Simpan Perubahan</button>
                 </div>
             </form>
         </div>
@@ -201,10 +205,10 @@
                             <div class="text-xs text-slate-400">Belum ada varian (menggunakan harga dasar).</div>
                         @endforelse
                     </div>
-                    <form wire:submit="addVariant" class="mt-4 flex gap-2">
-                        <input type="text" wire:model="variantName" required placeholder="Contoh: Large" class="flex-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs">
-                        <input type="number" wire:model="variantPrice" required min="0" placeholder="Harga" class="w-28 rounded-xl border border-slate-200 px-3 py-1.5 text-xs">
-                        <button type="submit" class="rounded-xl bg-blue-700 px-3.5 py-1.5 text-xs font-bold text-white">+ Varian</button>
+                    <form wire:submit="addVariant" class="mt-4 flex flex-wrap gap-2">
+                        <input type="text" wire:model="variantName" required placeholder="Contoh: Large" class="h-[38px] flex-1 min-w-[140px] rounded-xl border border-slate-200 px-3 text-xs">
+                        <input type="number" wire:model="variantPrice" required min="0" placeholder="Harga" class="h-[38px] w-28 rounded-xl border border-slate-200 px-3 text-xs">
+                        <button type="submit" class="h-[38px] rounded-xl bg-blue-700 px-4 text-xs font-bold text-white hover:bg-blue-800">Tambah Varian</button>
                     </form>
                 </div>
 
@@ -223,12 +227,12 @@
                             <div class="text-xs text-slate-400">Belum ada addon.</div>
                         @endforelse
                     </div>
-                    <form wire:submit="addAddon" class="mt-4 grid grid-cols-3 gap-2">
-                        <input type="text" wire:model="addonGroup" required placeholder="Grup" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs">
-                        <input type="text" wire:model="addonName" required placeholder="Nama Addon" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs">
-                        <div class="flex gap-1">
-                            <input type="number" wire:model="addonPrice" required min="0" placeholder="Harga" class="w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs">
-                            <button type="submit" class="rounded-xl bg-blue-700 px-3 py-1.5 text-xs font-bold text-white">+</button>
+                    <form wire:submit="addAddon" class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                        <input type="text" wire:model="addonGroup" required placeholder="Grup" class="h-[38px] rounded-xl border border-slate-200 px-3 text-xs">
+                        <input type="text" wire:model="addonName" required placeholder="Nama Addon" class="h-[38px] rounded-xl border border-slate-200 px-3 text-xs">
+                        <div class="flex gap-2">
+                            <input type="number" wire:model="addonPrice" required min="0" placeholder="Harga" class="h-[38px] w-full rounded-xl border border-slate-200 px-3 text-xs">
+                            <button type="submit" class="h-[38px] shrink-0 rounded-xl bg-blue-700 px-4 text-xs font-bold text-white hover:bg-blue-800">Tambah</button>
                         </div>
                     </form>
                 </div>
@@ -238,13 +242,13 @@
                     <form wire:submit="saveBranchPricing" class="mt-3 space-y-3">
                         <div>
                             <label class="mb-1 block text-xs font-semibold text-slate-600">Override Harga Cabang (Kosongkan untuk pakai harga dasar)</label>
-                            <input type="number" wire:model="branchOverridePrice" min="0" placeholder="Rp {{ number_format($selectedProduct->base_price, 0, ',', '.') }}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                            <input type="number" wire:model="branchOverridePrice" min="0" placeholder="Rp {{ number_format($selectedProduct->base_price, 0, ',', '.') }}" class="h-[38px] w-full rounded-xl border border-slate-200 px-3 text-xs">
                         </div>
                         <label class="flex items-center gap-2 text-xs font-medium text-slate-700">
                             <input type="checkbox" wire:model="branchIsAvailable" class="rounded text-blue-700">
                             <span>Menu tersedia dijual di cabang ini</span>
                         </label>
-                        <button type="submit" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800">Simpan Pengaturan Cabang</button>
+                        <button type="submit" class="h-[38px] rounded-xl bg-blue-700 px-4 text-xs font-bold text-white hover:bg-blue-800">Simpan Pengaturan Cabang</button>
                     </form>
                 </div>
             </div>
@@ -293,10 +297,10 @@
                         </div>
                         <div>
                             <label class="mb-1 block text-xs font-semibold text-slate-600">Qty per Porsi</label>
-                            <input type="number" step="0.01" min="0.01" wire:model="recipeQty" required placeholder="Qty resep" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                            <input type="number" step="0.01" min="0.01" wire:model="recipeQty" required placeholder="Qty resep" class="h-[38px] w-full rounded-xl border border-slate-200 px-3 text-xs">
                         </div>
                     </div>
-                    <button type="submit" class="w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Tambah Bahan ke Resep</button>
+                    <button type="submit" class="h-[38px] w-full rounded-xl bg-blue-700 text-xs font-bold text-white hover:bg-blue-800">Tambah Bahan ke Resep</button>
                 </form>
             </div>
         </div>
