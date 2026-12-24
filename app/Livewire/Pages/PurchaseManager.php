@@ -17,6 +17,8 @@ use Throwable;
 #[Title('Pembelian & Supplier — Raya POS')]
 class PurchaseManager extends Component
 {
+    use \App\Livewire\Concerns\FlashesErrorToast;
+
     public string $supName = '';
 
     public string $supPhone = '';

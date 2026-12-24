@@ -28,6 +28,7 @@ use Livewire\WithFileUploads;
 #[Title('Cabang, Staf & Pengaturan — Raya POS')]
 class SettingsManager extends Component
 {
+    use \App\Livewire\Concerns\FlashesErrorToast;
     use WithFileUploads;
     #[Url]
     public string $tab = 'branches';

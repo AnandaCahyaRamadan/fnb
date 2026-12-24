@@ -15,6 +15,7 @@ use App\Services\TenantContextService;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -22,6 +23,7 @@ use Maatwebsite\Excel\Facades\Excel;
 #[Title('Laporan Bisnis & Keuangan — Raya POS')]
 class ReportsCenter extends Component
 {
+    #[Url]
     public string $tab = 'pnl';
 
     public string $selectedMonth = '';

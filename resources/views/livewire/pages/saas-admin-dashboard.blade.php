@@ -1,9 +1,4 @@
 <div class="space-y-6">
-    @if ($errorMessage)
-        <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">
-            {{ $errorMessage }}</div>
-    @endif
-
     <!-- Top Context Header -->
     <div class="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
         <div>

@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -36,6 +37,7 @@ class AttendanceManager extends Component
 
     public string $filterDate = '';
 
+    #[Url]
     public string $recapTab = 'daily';
 
     public int $recapMonthNum = 1;

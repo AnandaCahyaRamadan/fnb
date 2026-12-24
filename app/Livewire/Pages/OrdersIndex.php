@@ -15,6 +15,8 @@ use Throwable;
 #[Title('Riwayat & Validasi Order — Raya POS')]
 class OrdersIndex extends Component
 {
+    use \App\Livewire\Concerns\FlashesErrorToast;
+
     public string $search = '';
 
     #[Url]

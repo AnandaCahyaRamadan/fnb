@@ -26,6 +26,8 @@ use Livewire\Component;
 #[Title('Manajemen Internal SaaS — Raya POS Platform')]
 class SaasAdminDashboard extends Component
 {
+    use \App\Livewire\Concerns\FlashesErrorToast;
+
     #[Url]
     public string $section = 'overview';
 

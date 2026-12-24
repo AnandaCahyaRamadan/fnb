@@ -1,9 +1,4 @@
 <div class="space-y-6">
-    @if ($errorMessage)
-        <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">
-            {{ $errorMessage }}</div>
-    @endif
-
     <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
         <button type="button" wire:click="$set('tab', 'branches')"
             class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $tab === 'branches' ? 'bg-blue-700 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">Cabang

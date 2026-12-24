@@ -85,12 +85,6 @@
                 @endif
             </div>
 
-            @if($errorMessage)
-                <div class="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
-                    {{ $errorMessage }}
-                </div>
-            @endif
-
             <!-- Order Type & Customer -->
             <div class="grid grid-cols-3 gap-1.5 rounded-xl bg-slate-100 p-1">
                 @foreach(['dine_in' => 'Dine In', 'take_away' => 'Take Away', 'delivery' => 'Delivery'] as $typeKey => $typeLabel)

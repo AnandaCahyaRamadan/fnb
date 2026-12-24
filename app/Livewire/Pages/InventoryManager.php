@@ -16,6 +16,7 @@ use App\Services\TenantContextService;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Throwable;
 
@@ -23,6 +24,9 @@ use Throwable;
 #[Title('Inventori, Opname & Transfer — Raya POS')]
 class InventoryManager extends Component
 {
+    use \App\Livewire\Concerns\FlashesErrorToast;
+
+    #[Url]
     public string $tab = 'stocks';
 
     // New Ingredient

@@ -1,8 +1,5 @@
 <div class="space-y-5">
     @include('components.bluetooth-printer-script')
-    @if($errorMessage)
-        <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">{{ $errorMessage }}</div>
-    @endif
 
     @if($pendingCount > 0)
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-900">

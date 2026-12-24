@@ -9,6 +9,7 @@ use App\Services\SubscriptionGuardService;
 use App\Services\TenantContextService;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Throwable;
 
@@ -16,6 +17,9 @@ use Throwable;
 #[Title('Akuntansi & Jurnal — Raya POS')]
 class AccountingManager extends Component
 {
+    use \App\Livewire\Concerns\FlashesErrorToast;
+
+    #[Url]
     public string $tab = 'journals';
 
     // Quick Expense / Balanced Journal

@@ -22,6 +22,8 @@ use Throwable;
 #[Title('Kasir POS — Raya POS')]
 class PosTerminal extends Component
 {
+    use \App\Livewire\Concerns\FlashesErrorToast;
+
     public string $search = '';
 
     public ?int $selectedCategoryId = null;

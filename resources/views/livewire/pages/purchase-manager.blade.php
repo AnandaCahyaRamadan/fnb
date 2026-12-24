@@ -1,8 +1,4 @@
 <div class="space-y-6">
-    @if($errorMessage)
-        <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">{{ $errorMessage }}</div>
-    @endif
-
     <div class="grid gap-6 lg:grid-cols-3">
         <!-- PO List -->
         <div class="space-y-4 lg:col-span-2">
