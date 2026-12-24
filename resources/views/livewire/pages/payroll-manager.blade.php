@@ -13,7 +13,7 @@
                         <option value="{{ $mNum }}">{{ $mName }}</option>
                     @endforeach
                 </select>
-                <input type="number" min="2000" max="2099" wire:model.live.debounce.300ms="filterYear" placeholder="Semua Tahun" class="w-28 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none">
+                <input type="number" min="2000" max="2099" wire:model.live.debounce.300ms="filterYear" placeholder="Semua Tahun" class="h-[38px] w-28 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none">
             </div>
         </div>
 

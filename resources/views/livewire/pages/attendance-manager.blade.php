@@ -241,11 +241,11 @@
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div class="flex flex-wrap gap-2">
                 <button type="button" wire:click="$set('recapTab', 'daily')"
-                    class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $recapTab === 'daily' ? 'bg-blue-700 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50' }}">
+                    class="h-[38px] rounded-xl px-4 text-xs font-bold transition {{ $recapTab === 'daily' ? 'bg-blue-700 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50' }}">
                     Log Harian &amp; Approval
                 </button>
                 <button type="button" wire:click="$set('recapTab', 'monthly')"
-                    class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $recapTab === 'monthly' ? 'bg-blue-700 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50' }}">
+                    class="h-[38px] rounded-xl px-4 text-xs font-bold transition {{ $recapTab === 'monthly' ? 'bg-blue-700 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50' }}">
                     Rekap Bulanan ({{ $recapMonthLabel }})
                 </button>
             </div>
@@ -253,28 +253,28 @@
             @if($recapTab === 'daily')
                 <div class="flex items-center gap-2">
                     <input type="date" wire:model.live="filterDate"
-                        class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700">
+                        class="h-[38px] rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-700">
                     <button type="button" wire:click="$set('filterDate', '')"
-                        class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Semua
+                        class="h-[38px] rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-600 hover:bg-slate-50">Semua
                         Tanggal</button>
                 </div>
             @else
                 <div class="flex flex-wrap items-center gap-2">
                     <select wire:model.live="recapMonthNum" data-no-select2
-                        class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
+                        class="h-[38px] rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700">
                         @foreach([1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April', 5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus', 9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'] as $mNum => $mName)
                             <option value="{{ $mNum }}">{{ $mName }}</option>
                         @endforeach
                     </select>
                     <select wire:model.live="recapYear" data-no-select2
-                        class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
+                        class="h-[38px] rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700">
                         @for($y = now()->year - 2; $y <= now()->year + 1; $y++)
                             <option value="{{ $y }}">{{ $y }}</option>
                         @endfor
                     </select>
                     @if($isOwner)
                         <button type="button" wire:click="exportMonthlyExcel"
-                            class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 transition">
+                            class="h-[38px] inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 text-xs font-bold text-white hover:bg-emerald-700 transition">
                             Download Excel
                         </button>
                     @endif

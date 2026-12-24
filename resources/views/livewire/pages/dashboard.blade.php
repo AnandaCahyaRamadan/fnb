@@ -11,7 +11,7 @@
         <div class="grid grid-cols-1 sm:flex sm:flex-wrap lg:flex-nowrap shrink-0 gap-2">
             @if($ctx->hasPermission('pos.access'))
                 <a href="{{ route('pos') }}" wire:navigate class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-blue-700 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-blue-800 transition">
-                    <span>+ Buka Kasir POS</span>
+                    <span>Buka Kasir POS</span>
                 </a>
             @endif
             @if($tenant && $branch)

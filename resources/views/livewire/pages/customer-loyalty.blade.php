@@ -148,7 +148,7 @@
                         <div>
                             <input type="date" wire:model="newEventEndsAt" placeholder="Selesai" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs">
                         </div>
-                        <button type="submit" class="rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-800">+ Buat Event</button>
+                        <button type="submit" class="rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-800">Buat Event</button>
                     </form>
                 </div>
 
@@ -258,7 +258,7 @@
                                 <option value="{{ $prod->id }}">Potong Stok: {{ $prod->name }}</option>
                             @endforeach
                         </select>
-                        <button type="submit" class="w-full rounded-xl border border-slate-300 bg-slate-50 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100">+ Tambah Reward</button>
+                        <button type="submit" class="w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Tambah Reward</button>
                     </form>
                 </div>
             </div>

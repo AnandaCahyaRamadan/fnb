@@ -61,7 +61,7 @@
                                 @if($product->variants->isNotEmpty() || $product->addons->isNotEmpty())
                                     Pilih Opsi
                                 @else
-                                    + Tambah
+                                    Tambah
                                 @endif
                             </span>
                         </div>
@@ -106,7 +106,7 @@
                     <label class="mb-1 block text-xs font-semibold text-amber-800">Tambah ke Open Bill Aktif (Opsional)</label>
                     <select wire:model.live="targetOpenBillId"
                         class="w-full rounded-xl border border-amber-300 bg-amber-50/70 px-3 py-2 text-xs font-semibold text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none">
-                        <option value="">+ Buat Order / Open Bill Baru</option>
+                        <option value="">Buat Order / Open Bill Baru</option>
                         @foreach($activeOpenBills as $ob)
                             <option value="{{ $ob->id }}">
                                 {{ $ob->customer?->name ?? $ob->guest_name ?? 'Walk-in Guest' }}
@@ -127,7 +127,7 @@
             <div>
                 <div class="mb-1 flex items-center justify-between">
                     <label class="text-xs font-semibold text-slate-600">Pelanggan / Member</label>
-                    <button type="button" wire:click="$set('showCustomerModal', true)" class="text-xs font-bold text-blue-700 hover:underline">+ Pelanggan Baru</button>
+                    <button type="button" wire:click="$set('showCustomerModal', true)" class="text-xs font-bold text-blue-700 hover:underline">Pelanggan Baru</button>
                 </div>
                 <select wire:model.live="customerId" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
                     <option value="">Walk-in Guest (Tanpa Profil)</option>

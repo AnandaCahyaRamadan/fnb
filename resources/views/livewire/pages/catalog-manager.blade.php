@@ -296,7 +296,7 @@
                             <input type="number" step="0.01" min="0.01" wire:model="recipeQty" required placeholder="Qty resep" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
                         </div>
                     </div>
-                    <button type="submit" class="w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">+ Tambah Bahan ke Resep</button>
+                    <button type="submit" class="w-full rounded-xl bg-blue-700 py-2.5 text-xs font-bold text-white hover:bg-blue-800">Tambah Bahan ke Resep</button>
                 </form>
             </div>
         </div>
