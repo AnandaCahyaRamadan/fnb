@@ -194,6 +194,32 @@ class CustomerLoyalty extends Component
         $this->eventEndsAt = $program->ends_at?->format('Y-m-d');
     }
 
+    public function deleteProgram(int $programId, TenantContextService $ctx): void
+    {
+        $this->errorMessage = null;
+        $tenantId = $ctx->tenantId();
+        $program = LoyaltyProgram::query()->where('tenant_id', $tenantId)->findOrFail($programId);
+
+        $name = $program->name;
+        DB::transaction(function () use ($program): void {
+            $rewardIds = $program->rewards()->pluck('id');
+            if ($rewardIds->isNotEmpty()) {
+                RewardRedemption::query()->whereIn('reward_id', $rewardIds)->delete();
+            }
+            $program->rewards()->delete();
+            $program->transactions()->delete();
+            $program->delete();
+        });
+
+        if ($this->selectedProgramId === $programId) {
+            $this->selectedProgramId = null;
+            $this->eventStartsAt = '';
+            $this->eventEndsAt = '';
+        }
+
+        $this->dispatch('toast', icon: 'success', message: "Event {$name} berhasil dihapus.");
+    }
+
     public function createEvent(TenantContextService $ctx, SubscriptionGuardService $subscriptionGuard): void
     {
         $this->errorMessage = null;
