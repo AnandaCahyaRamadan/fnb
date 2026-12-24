@@ -25,7 +25,7 @@
                     <option value="pending_payment">Pending Payment (Validasi Kasir)</option>
                     <option value="paid">Paid (Diproses)</option>
                     <option value="completed">Completed (Selesai)</option>
-                    <option value="cancelled">Cancelled</option>
+                    <option value="cancelled">Cancelled (Dibatalkan)</option>
                 </select>
                 @if($canManagePos)
                     <a href="{{ route('pos') }}" wire:navigate class="h-[38px] inline-flex items-center rounded-xl bg-blue-700 px-4 text-xs font-bold text-white hover:bg-blue-800">Order Baru</a>
